@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>운영자 화면 · 오류 신고 확인</title>
+<link rel="stylesheet" href="../tokens.css">
+<style>
+body{margin:0}
+a{color:#146E7A}a:hover{color:#0E525B}
+.rt{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;min-width:620px}
+.rt th,.rt td{text-align:left;vertical-align:middle;padding:14px 16px;border-bottom:1px solid #E4E4DE;font-size:14px}
+.rt tbody tr:last-child td{border-bottom:0}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; background: #F6F6F3; color: #002B49; font-family: HUFS, 'Apple SD Gothic Neo', sans-serif; font-weight: 500; display: flex; flex-direction: column">
+
+<header style="background: #002B49; color: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; padding: 10px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px">
+<div style="display: flex; align-items: center; gap: 28px; flex-wrap: wrap">
+<p style="margin: 0; font-size: 18px; font-weight: 700">외대 학과정보 <span style="font-weight: 500; opacity: 0.8">운영자</span></p>
+<nav aria-label="운영자 메뉴" style="display: flex; gap: 4px">
+<a href="#reports" aria-current="page" style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 14px; color: #FFFFFF; font-size: 15px; font-weight: 700; text-decoration: none; border-bottom: 2px solid #FFFFFF">오류 신고<span style="padding: 1px 8px; background: #FFFFFF; color: #002B49; border-radius: 10px; font-size: 12px">2</span></a>
+<a href="#manage" style="padding: 12px 14px; color: #FFFFFF; opacity: 0.85; font-size: 15px; text-decoration: none">학과 정보 관리</a>
+</nav>
+</div>
+<a href="compare.html" style="font-size: 14px; color: #FFFFFF">학생 화면 보기 ↗</a>
+</div>
+</header>
+
+<main id="reports" style="flex: 1; width: 100%; max-width: 1240px; margin: 0 auto; padding: 40px 32px 64px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font-size: 30px; font-weight: 700">오류 신고 확인</h1>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3D4A55">학생이 보낸 원본 연결 오류를 확인하고, 원본 홈페이지와 대조한 뒤 비교표의 내용과 링크를 갱신합니다.</p>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+
+<section aria-labelledby="list-title" style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap">
+<h2 id="list-title" style="margin: 0; font-size: 18px; font-weight: 700">접수된 신고</h2>
+<p style="margin: 0; font-size: 13px; color: #4A5A66">미처리 2건 · 전체 3건</p>
+</div>
+<div style="overflow-x: auto; background: #FFFFFF; border: 1px solid #DADAD3; border-radius: 12px">
+<table class="rt">
+<thead>
+<tr>
+<th scope="col" style="width: 14%; background: #FAFAF8; color: #4A5A66; font-size: 13px; font-weight: 700">접수일</th>
+<th scope="col" style="width: 18%; background: #FAFAF8; color: #4A5A66; font-size: 13px; font-weight: 700">학과</th>
+<th scope="col" style="width: 28%; background: #FAFAF8; color: #4A5A66; font-size: 13px; font-weight: 700">항목</th>
+<th scope="col" style="width: 24%; background: #FAFAF8; color: #4A5A66; font-size: 13px; font-weight: 700">문제 유형</th>
+<th scope="col" style="width: 16%; background: #FAFAF8; color: #4A5A66; font-size: 13px; font-weight: 700">상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="background: #E8EDF2; box-shadow: inset 3px 0 0 #002B49">12.08</td>
+<td style="background: #E8EDF2; font-weight: 700">예시학과 C</td>
+<td style="background: #E8EDF2">이중전공·부전공 신청 시기·정보</td>
+<td style="background: #E8EDF2">페이지가 열리지 않아요</td>
+<td style="background: #E8EDF2"><span style="padding: 3px 8px; background: #F5EDD8; color: #5C4300; border-radius: 6px; font-size: 12px; font-weight: 700">접수</span></td>
+</tr>
+<tr>
+<td>12.06</td>
+<td style="font-weight: 700">예시학과 B</td>
+<td>주요 커리큘럼</td>
+<td>다른 페이지가 열려요</td>
+<td><span style="padding: 3px 8px; background: #F5EDD8; color: #5C4300; border-radius: 6px; font-size: 12px; font-weight: 700">접수</span></td>
+</tr>
+<tr>
+<td style="color: #4A5A66">12.02</td>
+<td style="color: #4A5A66">예시학과 A</td>
+<td style="color: #4A5A66">졸업 요건</td>
+<td style="color: #4A5A66">페이지가 열리지 않아요</td>
+<td><span style="padding: 3px 8px; background: #ECECE7; color: #3D4A55; border-radius: 6px; font-size: 12px; font-weight: 700">갱신 완료</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div style="padding: 14px 16px; background: #FFFFFF; border: 1px solid #DADAD3; border-radius: 12px; font-size: 14px; line-height: 1.6; color: #3D4A55">
+<p style="margin: 0 0 4px; font-weight: 700; color: #002B49">신고 내용 · 예시학과 C</p>
+<p style="margin: 0">“링크를 누르면 404 오류 페이지가 나와요.”</p>
+</div>
+</section>
+
+<section id="manage" aria-labelledby="edit-title" style="flex: 1 1 400px; min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #DADAD3; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h2 id="edit-title" style="margin: 0; font-size: 18px; font-weight: 700">학과 정보·원본 링크 갱신</h2>
+<p style="margin: 0; font-size: 14px; color: #3D4A55">예시학과 C · 이중전공·부전공 신청 시기·정보</p>
+</div>
+
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; background: #F6F6F3; border-radius: 10px; flex-wrap: wrap">
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #3D4A55"><strong style="color: #002B49">1단계</strong> 원본 홈페이지에 직접 접속해 확인하세요</p>
+<a href="https://www.hufs.ac.kr/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; height: 44px; padding: 0 14px; border: 1.5px solid #146E7A; border-radius: 10px; font-size: 14px; font-weight: 700; text-decoration: none">현재 링크 열기 ↗</a>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="ed-url" style="font-size: 14px; font-weight: 700">원본 연결 주소</label>
+<input id="ed-url" type="url" value="https://www.hufs.ac.kr/" style="box-sizing: border-box; width: 100%; height: 44px; padding: 0 12px; border: 1px solid #A3A39A; border-radius: 8px; font-family: inherit; font-size: 14px; color: #002B49">
+</div>
+
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px">
+<legend style="padding: 0; margin-bottom: 6px; font-size: 14px; font-weight: 700">비교표 표시</legend>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<label style="flex: 1 1 140px; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border: 1.5px solid #002B49; background: #E8EDF2; border-radius: 8px; font-size: 14px"><input type="radio" name="show" checked style="margin: 0; width: 18px; height: 18px; accent-color: #146E7A">확인한 정보 표시</label>
+<label style="flex: 1 1 140px; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border: 1px solid #DADAD3; border-radius: 8px; font-size: 14px"><input type="radio" name="show" style="margin: 0; width: 18px; height: 18px; accent-color: #146E7A">‘확인 불가’ 유지</label>
+</div>
+</fieldset>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="ed-body" style="font-size: 14px; font-weight: 700">표시 내용</label>
+<textarea id="ed-body" rows="3" style="box-sizing: border-box; width: 100%; padding: 10px 12px; border: 1px solid #A3A39A; border-radius: 8px; font-family: inherit; font-size: 14px; line-height: 1.5; color: #002B49; resize: vertical">시기 매년 5월 / 대상 2개 학기 이상 이수자</textarea>
+</div>
+
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 6px">
+<label for="ed-basis" style="font-size: 14px; font-weight: 700">적용 기준</label>
+<input id="ed-basis" type="text" value="2024학년도 입학자" style="box-sizing: border-box; width: 100%; height: 44px; padding: 0 12px; border: 1px solid #A3A39A; border-radius: 8px; font-family: inherit; font-size: 14px; color: #002B49">
+</div>
+<div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 6px">
+<label for="ed-src" style="font-size: 14px; font-weight: 700">표시 근거</label>
+<input id="ed-src" type="text" value="학과 공지 › 이중전공 모집" style="box-sizing: border-box; width: 100%; height: 44px; padding: 0 12px; border: 1px solid #A3A39A; border-radius: 8px; font-family: inherit; font-size: 14px; color: #002B49">
+</div>
+</div>
+
+<label style="display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; background: #FBF7EC; border-radius: 10px; font-size: 14px; line-height: 1.5; cursor: pointer"><input type="checkbox" checked style="margin: 2px 0 0; width: 18px; height: 18px; flex-shrink: 0; accent-color: #146E7A">원본 홈페이지에 직접 접속해 표시 내용과 링크 도착 페이지를 대조했어요</label>
+
+<div style="display: flex; justify-content: flex-end; gap: 10px">
+<button type="button" style="height: 48px; padding: 0 20px; background: #FFFFFF; border: 1px solid #DADAD3; border-radius: 10px; font-family: inherit; font-size: 15px; font-weight: 700; color: #002B49; cursor: pointer">취소</button>
+<button type="button" style="height: 48px; padding: 0 24px; background: #146E7A; border: 0; border-radius: 10px; font-family: inherit; font-size: 15px; font-weight: 700; color: #FFFFFF; cursor: pointer">갱신 저장</button>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #4A5A66">저장하면 비교표의 내용과 링크가 함께 바뀌고, 원본 대조일이 오늘 날짜로 기록되며, 이 신고는 ‘갱신 완료’가 돼요.</p>
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

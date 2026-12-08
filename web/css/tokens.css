@@ -1,0 +1,67 @@
+/* 한국외대 학과정보 통합 조회 — 디자인 토큰
+   HUFS 공식 컬러시스템 값(Green·Gray)과 로고 원본에서 추출한 Navy 값을 기준으로 함.
+   역할: Navy = 메인(헤더·표 머리·강조 텍스트·선택 상태), Green = 포인트(버튼·링크·폼 컨트롤)만. */
+
+@font-face {
+  font-family: "HUFS";
+  src: url("../fonts/hufs-M.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "HUFS";
+  src: url("../fonts/hufs-B.woff2") format("woff2");
+  font-weight: 700 900;
+  font-display: swap;
+}
+
+:root {
+  /* 메인 */
+  --navy: #002B49;          /* HUFS Navy (Pantone 7463C) — 메인 */
+  --navy-deep: #001E33;     /* 표 머리 첫 열 */
+  --navy-tint: #E8EDF2;     /* 선택된 칩·행·옵션 배경 */
+
+  /* 포인트 — 버튼·링크·폼 컨트롤에만 사용 */
+  --green: #146E7A;         /* HUFS Green (Pantone 315C, R20 G110 B122) */
+  --green-hover: #0E525B;
+  --green-tint: #E3F0F1;    /* 완료 아이콘 원형 배경에만 사용 */
+
+  /* 중립 */
+  --gray: #DADAD3;          /* HUFS Gray (Cool Gray 5C) — 테두리 */
+  --line: #E4E4DE;          /* 표 내부 선 */
+  --bg: #F6F6F3;            /* 페이지 배경 */
+  --bg-subtle: #FAFAF8;     /* 표 행 머리 */
+  --surface: #FFFFFF;
+  --text: #002B49;
+  --text-body: #1F2D38;
+  --text-sub: #3D4A55;
+  --text-muted: #4A5A66;
+  --border-input: #A3A39A;
+
+  /* 상태 */
+  --basis-bg: #F5EDD8;      /* '기준 다름' 배지 */
+  --basis-text: #5C4300;
+  --basis-box: #FBF7EC;     /* 적용 기준·근거 박스 */
+  --unknown-bg: #ECECE7;    /* '확인 불가' */
+  --unknown-border: #A3A39A;/* dashed */
+
+  /* 형태 */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-dialog: 16px;
+  --touch: 44px;            /* 최소 터치 영역 */
+  --content-max: 1240px;
+
+  /* 서체 */
+  --font: "HUFS", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --fw-body: 500;           /* HUFS M */
+  --fw-bold: 700;           /* HUFS B */
+  --fs-h1: 36px;
+  --fs-h2: 18px;
+  --fs-body: 15px;
+  --fs-small: 13px;
+}
+
+/* 대비 확인(WCAG): 흰 글자/Navy 14.6:1, 흰 글자/Green 5.9:1, Green/흰 배경 5.7:1.
+   Green 글자를 Gray(#DADAD3) 위에 쓰면 4.2:1로 작은 글자 기준 미달 → 회색 위 글자는 Navy 사용. */

@@ -1,0 +1,422 @@
+/* 운영자 화면: 더미 로그인, UC-05 신고 확인, UC-03 정보·링크 갱신, 정오 점검 변경 후보 */
+(function () {
+  "use strict";
+  const $ = (s, el) => (el || document).querySelector(s);
+  const esc = (s) =>
+    String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const safeUrl = (u) => (/^https?:\/\//i.test(u || "") ? u : "#");
+  const fmt = (iso) => (iso ? new Date(iso).toLocaleString("ko-KR", { hour12: false }) : "-");
+  const md = (iso) => {
+    const d = new Date(iso);
+    return `${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`;
+  };
+  const today = () => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  };
+  const STATUS = { verified: ["원본 대조 완료", "ok"], unverified: ["원본 대조 전", "open"], unavailable: ["확인 불가", "closed"] };
+
+  // ---------- 더미 로그인 (시연용) ----------
+  const DEMO = { id: "operator1", pw: "demo1234", name: "운영자1(시연)" };
+  const SESSION_KEY = "hufs.adminSession.v1";
+  const FAIL_KEY = "hufs.loginFail.v1";
+  const mem = {};
+  const ss = {
+    getItem: (k) => { try { return window.sessionStorage.getItem(k) ?? mem[k] ?? null; } catch (e) { return mem[k] || null; } },
+    setItem: (k, v) => { try { window.sessionStorage.setItem(k, v); } catch (e) { mem[k] = v; } },
+    removeItem: (k) => { delete mem[k]; try { window.sessionStorage.removeItem(k); } catch (e) { /* 메모리만 */ } },
+  };
+  const loggedIn = () => ss.getItem(SESSION_KEY);
+  // 브라우저 확인 창(confirm)이 막힌 화면에서도 되도록: 같은 버튼을 한 번 더 누르면 실행
+  function twoStep(btn, label, run) {
+    if (btn.dataset.armed) {
+      delete btn.dataset.armed;
+      btn.textContent = btn.dataset.orig;
+      return run();
+    }
+    btn.dataset.armed = "1";
+    btn.dataset.orig = btn.textContent;
+    btn.textContent = label;
+    setTimeout(() => { if (btn.isConnected && btn.dataset.armed) { delete btn.dataset.armed; btn.textContent = btn.dataset.orig; } }, 5000);
+  }
+
+  function showApp() {
+    const name = loggedIn();
+    $("#login").classList.toggle("hidden", !!name);
+    $("#app").classList.toggle("hidden", !name);
+    $("#who").classList.toggle("hidden", !name);
+    $("#tabs").classList.toggle("hidden", !name);
+    if (name) {
+      $("#who-name").textContent = name;
+      refreshAll();
+    } else $("#uid").focus();
+  }
+  $("#login-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const fail = JSON.parse(ss.getItem(FAIL_KEY) || '{"n":0,"until":0}');
+    if (Date.now() < fail.until) {
+      $("#login-msg").textContent = `로그인 시도가 너무 많아요. ${Math.ceil((fail.until - Date.now()) / 1000)}초 후 다시 시도하세요.`;
+      return;
+    }
+    if ($("#uid").value.trim() === DEMO.id && $("#pw").value === DEMO.pw) {
+      ss.removeItem(FAIL_KEY);
+      ss.setItem(SESSION_KEY, DEMO.name);
+      $("#login-msg").textContent = "";
+      showApp();
+    } else {
+      fail.n += 1;
+      if (fail.n >= 5) {
+        fail.until = Date.now() + 30000;
+        fail.n = 0;
+      }
+      ss.setItem(FAIL_KEY, JSON.stringify(fail));
+      $("#login-msg").textContent = "아이디 또는 비밀번호가 올바르지 않아요.";
+    }
+  });
+  $("#logout").addEventListener("click", () => {
+    ss.removeItem(SESSION_KEY);
+    showApp();
+  });
+
+  // ---------- 탭 ----------
+  const TABS = ["reports", "manage", "changes"];
+  function selectTab(name, focus) {
+    TABS.forEach((t) => {
+      const on = t === name;
+      const b = $("#tab-" + t);
+      b.setAttribute("aria-selected", String(on));
+      b.tabIndex = on ? 0 : -1;
+      $("#panel-" + t).classList.toggle("hidden", !on);
+      if (on && focus) b.focus();
+    });
+  }
+  TABS.forEach((t, i) => {
+    const b = $("#tab-" + t);
+    b.addEventListener("click", () => selectTab(t));
+    b.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const n = (i + (e.key === "ArrowRight" ? 1 : TABS.length - 1)) % TABS.length;
+      selectTab(TABS[n], true);
+    });
+  });
+
+  // ---------- 데이터 ----------
+  let data = null;
+  let selReport = null; // 선택한 신고 id
+  let selCell = null; // 학과 정보 관리 탭에서 고른 칸 "dept|item"
+  const dept = (id) => data.departments.find((d) => d.id === id) || { name: id, cells: {} };
+  const item = (key) => data.items.find((i) => i.key === key) || { label: key };
+
+  function refreshAll() {
+    data = Store.loadData();
+    renderReports();
+    renderGrid();
+    renderChanges();
+  }
+
+  // ---------- UC-05 신고 목록 ----------
+  function renderReports() {
+    const list = Store.listReports().slice().reverse();
+    const open = list.filter((r) => r.status !== "갱신 완료").length;
+    $("#cnt-reports").textContent = open;
+    $("#tab-reports").setAttribute("aria-label", `오류 신고, 미처리 ${open}건`);
+    $("#report-sum").textContent = `미처리 ${open}건 · 전체 ${list.length}건`;
+    if (!list.length) {
+      $("#report-list").innerHTML = `<div class="empty"><strong style="color:var(--navy)">접수된 신고가 없어요</strong><span>학생이 '확인 불가' 칸에서 신고를 보내면 여기에 나타나요.</span></div>`;
+      $("#report-memo").innerHTML = "";
+      $("#edit-reports").innerHTML = "";
+      return;
+    }
+    if (!list.some((r) => r.id === selReport)) selReport = (list.find((r) => r.status !== "갱신 완료") || list[0]).id;
+    $("#report-list").innerHTML = `<table class="rows"><thead><tr>
+        <th scope="col">접수일</th><th scope="col">학과</th><th scope="col">항목</th><th scope="col">문제 유형</th><th scope="col">상태</th></tr></thead>
+      <tbody>${list
+        .map((r) => {
+          const done = r.status === "갱신 완료";
+          return `<tr data-rid="${esc(r.id)}" aria-selected="${r.id === selReport}"${done ? ' class="resolved"' : ""}>
+            <td>${esc(md(r.created_at))}</td>
+            <td><button type="button" class="row-btn" data-rid="${esc(r.id)}" aria-label="${esc(r.id)} ${esc(r.dept_name)} ${esc(r.item_label)} 신고 열기">${esc(r.dept_name)}</button></td>
+            <td>${esc(r.item_label)}</td><td>${esc(r.kind_label || r.kind || "-")}</td>
+            <td><span class="st ${done ? "closed" : "open"}">${done ? "갱신 완료" : "접수"}</span></td></tr>`;
+        })
+        .join("")}</tbody></table>`;
+    const r = list.find((x) => x.id === selReport);
+    $("#report-memo").innerHTML = `<div class="memo-box"><b>신고 내용 · ${esc(r.dept_name)} · ${esc(r.id)}</b>
+      <p>${r.memo ? "“" + esc(r.memo) + "”" : "(자세한 내용 없음)"}</p>
+      <p class="hint" style="margin-top:8px">신고된 연결 주소: <span class="url">${esc(r.url)}</span><br>접수 ${esc(fmt(r.created_at))}${
+        r.resolved_at ? ` · 갱신 ${esc(fmt(r.resolved_at))} (${esc(r.resolved_by)})` : ""
+      }</p></div>`;
+    renderEditor($("#edit-reports"), r.dept_id, r.item_key, r);
+  }
+  $("#report-list").addEventListener("click", (e) => {
+    const tr = e.target.closest("[data-rid]");
+    if (!tr) return;
+    selReport = tr.dataset.rid;
+    renderReports();
+    const b = document.querySelector(`button.row-btn[data-rid="${selReport}"]`);
+    if (b) b.focus();
+  });
+
+  // ---------- UC-03 학과 × 항목 상태 ----------
+  function renderGrid() {
+    const all = data.departments.flatMap((d) => data.items.map((it) => d.cells[it.key].status));
+    $("#grid-sum").textContent = `원본 대조 완료 ${all.filter((s) => s === "verified").length} · 대조 전 ${all.filter((s) => s === "unverified").length} · 확인 불가 ${
+      all.filter((s) => s === "unavailable").length
+    }`;
+    $("#grid").innerHTML = `<div style="overflow-x:auto"><table class="grid-status"><thead><tr><th scope="col">학과</th>${data.items
+      .map((it) => `<th scope="col">${esc(it.label)}</th>`)
+      .join("")}</tr></thead><tbody>${data.departments
+      .map(
+        (d) => `<tr><th scope="row">${esc(d.name)}</th>${data.items
+          .map((it) => {
+            const c = d.cells[it.key];
+            const [label, cls] = STATUS[c.status];
+            const key = `${d.id}|${it.key}`;
+            return `<td${selCell === key ? ' class="sel"' : ""}><button type="button" data-cell="${esc(key)}" aria-label="${esc(d.name)} ${esc(it.label)}: ${label}, 편집">
+              <span class="st ${cls}">${label}</span></button></td>`;
+          })
+          .join("")}</tr>`
+      )
+      .join("")}</tbody></table></div>`;
+    if (selCell) {
+      const [d, k] = selCell.split("|");
+      renderEditor($("#edit-manage"), d, k, null);
+    } else {
+      $("#edit-manage").innerHTML = `<div class="edit-panel"><h2>칸을 골라 주세요</h2><p class="hint">왼쪽 표에서 학과·항목 칸을 누르면 갱신 패널이 열려요.</p></div>`;
+    }
+  }
+  $("#grid").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-cell]");
+    if (!b) return;
+    selCell = b.dataset.cell;
+    renderGrid();
+    const p = $("#edit-manage-ed-url");
+    if (p) p.focus();
+  });
+
+  // ---------- 갱신 패널 (신고 탭·관리 탭 공용) ----------
+  const lines = (s) => s.split("\n").map((x) => x.trim()).filter(Boolean);
+  const factsToText = (fs) =>
+    (fs || []).map((f) => (f.unavailable ? `${f.label}: 확인 불가 | ${f.url || ""}` : `${f.label}: ${f.value}`)).join("\n");
+  const coursesToText = (cs) => (cs || []).map((c) => `${c.name} | ${c.credit == null ? "" : c.credit} | ${c.req || ""}`).join("\n");
+
+  function parseFacts(s) {
+    return lines(s).map((l) => {
+      const i = l.indexOf(":");
+      if (i < 1) throw new Error(`핵심 정보 형식이 올바르지 않아요: "${l}" (항목명: 값)`);
+      const label = l.slice(0, i).trim();
+      const rest = l.slice(i + 1).trim();
+      if (rest.startsWith("확인 불가")) {
+        const url = (rest.split("|")[1] || "").trim();
+        if (url && !/^https?:\/\//.test(url)) throw new Error(`'${label}' 확인 불가 링크가 http(s) 주소가 아니에요.`);
+        return { label, unavailable: true, url };
+      }
+      return { label, value: rest };
+    });
+  }
+  function parseCourses(s) {
+    return lines(s).map((l) => {
+      const [name, credit, req] = l.split("|").map((x) => (x || "").trim());
+      return { name, credit: credit === "" || credit == null ? null : isNaN(Number(credit)) ? credit : Number(credit), req: req || null };
+    });
+  }
+  function parseSources(s) {
+    return lines(s).map((l) => {
+      const [label, url] = l.split("|").map((x) => (x || "").trim());
+      if (!/^https?:\/\//.test(url || "")) throw new Error(`추가 근거 주소가 올바르지 않아요: "${l}" (이름 | https://...)`);
+      return { label, url };
+    });
+  }
+
+  function renderEditor(box, deptId, itemKey, report) {
+    const d = dept(deptId);
+    const it = item(itemKey);
+    const c = d.cells[itemKey];
+    if (!c) {
+      box.innerHTML = `<div class="edit-panel"><p class="err-text">학과·항목을 찾을 수 없어요.</p></div>`;
+      return;
+    }
+    const b = c.basis || {};
+    const src = b.sources || [];
+    const url = (report && report.url) || (src[0] || {}).url || d.home_url;
+    const show = c.status === "unavailable" ? "unavailable" : "verified";
+    const id = (x) => `${box.id}-${x}`;
+    const done = report && report.status === "갱신 완료";
+    box.innerHTML = `<section class="edit-panel" aria-labelledby="${id("t")}">
+      <div><h2 id="${id("t")}">학과 정보·원본 링크 갱신</h2><p class="ctx-line">${esc(d.name)} · ${esc(it.label)} · 현재 <span class="st ${STATUS[c.status][1]}">${STATUS[c.status][0]}</span></p></div>
+      ${done ? `<p class="msg-ok" role="status">이 신고는 갱신 완료되었어요. 다시 고치려면 아래에서 저장하세요.</p>` : ""}
+      <div class="step"><span><b>1단계</b> 원본 홈페이지에 직접 접속해 확인하세요</span>
+        <a class="btn outline sm" id="${id("open")}" href="${esc(safeUrl(url))}" target="_blank" rel="noopener">현재 링크 열기 ↗</a></div>
+      <form id="${id("f")}" style="display:flex;flex-direction:column;gap:16px" novalidate>
+        <div class="field"><label for="ed-url">원본 연결 주소</label><input id="ed-url" type="url" value="${esc(url)}" required></div>
+        <fieldset><legend>비교표 표시</legend><div class="radio-row">
+          <label class="radio"><input type="radio" name="${id("show")}" value="verified"${show === "verified" ? " checked" : ""}>확인한 정보 표시</label>
+          <label class="radio"><input type="radio" name="${id("show")}" value="unavailable"${show === "unavailable" ? " checked" : ""}>‘확인 불가’ 유지</label></div></fieldset>
+        <div class="field"><label for="ed-summary">표시 내용</label><textarea id="ed-summary" rows="3">${esc(c.summary || "")}</textarea></div>
+        <div class="two">
+          <div class="field"><label for="ed-applies">적용 기준</label><input id="ed-applies" value="${esc(b.applies || "")}" placeholder="예: 2025학번 이후"></div>
+          <div class="field"><label for="ed-label">표시 근거</label><input id="ed-label" value="${esc(b.source_label || "")}" placeholder="예: 학과 홈페이지 › 졸업요건"></div>
+        </div>
+        <details><summary>세부 내용 (태그·핵심 정보·과목·자세히·추가 근거)</summary>
+          <div class="field"><label for="ed-tags">태그 <span class="opt">(쉼표로 구분)</span></label><input id="ed-tags" value="${esc((c.tags || []).join(", "))}"></div>
+          <div class="field"><label for="ed-facts">핵심 정보 <span class="opt">(한 줄에 "항목명: 값", 없으면 "항목명: 확인 불가 | 주소")</span></label><textarea id="ed-facts">${esc(factsToText(c.facts))}</textarea></div>
+          <div class="field"><label for="ed-courses">과목 <span class="opt">(한 줄에 "과목명 | 학점 | 필수/선택")</span></label><textarea id="ed-courses">${esc(coursesToText(c.courses))}</textarea></div>
+          <div class="field"><label for="ed-details">자세히 보기 <span class="opt">(한 줄에 하나)</span></label><textarea id="ed-details">${esc((c.details || []).join("\n"))}</textarea></div>
+          <div class="field"><label for="ed-note">참고 문구</label><input id="ed-note" value="${esc(c.note || "")}"></div>
+          <div class="field"><label for="ed-src2">추가 근거 <span class="opt">(한 줄에 "이름 | 주소")</span></label><textarea id="ed-src2">${esc(src.slice(1).map((s) => `${s.label} | ${s.url}`).join("\n"))}</textarea></div>
+        </details>
+        <label class="check"><input type="checkbox" id="ed-confirm">원본 홈페이지에 직접 접속해 표시 내용과 링크 도착 페이지를 대조했어요</label>
+        <p class="err-text" id="ed-err" role="alert"></p>
+        <div class="dialog-actions"><button type="button" class="btn ghost" id="ed-cancel">취소</button>
+          <button type="submit" class="btn" id="ed-save" disabled>갱신 저장</button></div>
+        <p class="save-note">저장하면 비교표의 내용과 링크가 함께 바뀌고, 원본 대조일이 오늘 날짜로 기록되며${report ? ", 이 신고는 ‘갱신 완료’가 돼요" : "요"}.${
+          c._edited ? ` <button type="button" class="link-btn" id="ed-revert">처음 수집 내용으로 되돌리기</button>` : ""
+        }</p>
+      </form></section>`.replace(/(id|for)="ed-/g, `$1="${box.id}-ed-`);
+
+    const f = $("#" + id("f"), box);
+    const q = (s) => $(s.replace(/^#ed-/, `#${box.id}-ed-`), box);
+    q("#ed-confirm").addEventListener("change", (e) => (q("#ed-save").disabled = !e.target.checked));
+    q("#ed-url").addEventListener("input", (e) => (q("#" + id("open")).href = safeUrl(e.target.value.trim())));
+    q("#ed-cancel").addEventListener("click", () => renderEditor(box, deptId, itemKey, report));
+    const rv = q("#ed-revert");
+    if (rv)
+      rv.addEventListener("click", () =>
+        twoStep(rv, "한 번 더 누르면 되돌려요", () => {
+          Store.resetCell(deptId, itemKey);
+          refreshAll();
+        })
+      );
+    f.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const err = q("#ed-err");
+      err.textContent = "";
+      try {
+        if (!q("#ed-confirm").checked) throw new Error("원본 대조 확인에 체크해 주세요.");
+        const u = q("#ed-url").value.trim();
+        if (!/^https?:\/\/[^\s]+$/.test(u)) throw new Error("원본 연결 주소는 http:// 또는 https:// 로 시작해야 해요.");
+        const status = f.querySelector(`input[name="${id("show")}"]:checked`).value;
+        const facts = parseFacts(q("#ed-facts").value);
+        const summary = q("#ed-summary").value.trim();
+        if (status === "verified" && !summary && !facts.length) throw new Error("‘확인한 정보 표시’에는 표시 내용이나 핵심 정보가 필요해요.");
+        const label = q("#ed-label").value.trim() || "학과 홈페이지";
+        const cell = Object.assign({}, c, {
+          status,
+          summary,
+          tags: q("#ed-tags").value.split(",").map((x) => x.trim()).filter(Boolean),
+          facts,
+          courses: parseCourses(q("#ed-courses").value),
+          details: lines(q("#ed-details").value),
+          note: q("#ed-note").value.trim(),
+          basis: Object.assign({}, b, {
+            applies: q("#ed-applies").value.trim(),
+            source_label: label,
+            sources: [{ label, url: u }].concat(parseSources(q("#ed-src2").value)),
+            verified_at: today(),
+            verified_by: loggedIn(),
+          }),
+        });
+        Store.saveCell(deptId, itemKey, cell);
+        if (report) Store.updateReport(report.id, { status: "갱신 완료", resolved_at: new Date().toISOString(), resolved_by: loggedIn() });
+      } catch (ex) {
+        err.textContent = ex.message;
+        return;
+      }
+      refreshAll();
+      const ok = document.createElement("p");
+      ok.className = "msg-ok";
+      ok.setAttribute("role", "status");
+      ok.textContent = `저장했어요. 학생 화면 비교표에 바로 반영돼요 (원본 대조 ${today()}).`;
+      const panel = $(".edit-panel", box);
+      if (panel) panel.insertBefore(ok, panel.children[1]);
+    });
+  }
+
+  // ---------- 정오 점검 변경 후보 ----------
+  function renderChanges() {
+    const info = window.CRAWL_CHANGES || {};
+    $("#crawl-info").textContent = info.checked_at ? `마지막 실제 점검 ${fmt(info.checked_at)} (크롤러 실행 결과)` : "크롤러 실행 결과가 없어요.";
+    const list = Store.listChanges().slice().reverse();
+    const pending = list.filter((c) => c.status === "pending").length;
+    $("#cnt-changes").textContent = pending;
+    $("#tab-changes").setAttribute("aria-label", `변경 후보, 검토 대기 ${pending}건`);
+    if (!list.length) {
+      $("#changes").innerHTML = `<div class="empty"><strong style="color:var(--navy)">변경 후보가 없어요</strong><span>원본 페이지가 직전 수집 이후 바뀌지 않았어요.</span></div>`;
+      return;
+    }
+    const label = { pending: ["검토 대기", "open"], applied: ["반영 완료", "ok"], rejected: ["반려", "closed"] };
+    $("#changes").innerHTML = `<div style="overflow-x:auto"><table class="rows" style="min-width:760px"><thead><tr><th scope="col">감지 시각</th><th scope="col">학과 · 관련 항목</th><th scope="col">바뀐 내용</th><th scope="col">상태</th><th scope="col">처리</th></tr></thead><tbody>${list
+      .map((c) => {
+        const [l, cls] = label[c.status] || [c.status, "open"];
+        return `<tr style="cursor:default">
+        <td>${esc(fmt(c.detected_at))}${c.simulated ? ` <span class="tag-draft">시연</span>` : ""}</td>
+        <td><b>${esc(dept(c.dept).name)}</b><br><span class="hint">${(c.items || []).map((k) => esc(item(k).label)).join(", ")}</span><br>
+          <a href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener">원본 열기 ↗</a></td>
+        <td style="font-size:13px">${c.diff ? esc(c.diff) : `사본 비교: <code>${esc(c.old_snapshot)}</code> → <code>${esc(c.new_snapshot)}</code>`}</td>
+        <td><span class="st ${cls}">${esc(l)}</span>${c.handled_by ? `<br><span class="hint">${esc(c.handled_by)}</span>` : ""}</td>
+        <td>${
+          c.status === "pending"
+            ? `<div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn outline sm" data-edit="${esc(c.dept)}|${esc((c.items || [])[0])}">내용 고치기</button>
+             <button type="button" class="btn sm" data-apply="${esc(c.id)}">반영 완료</button>
+             <button type="button" class="btn ghost sm" data-reject="${esc(c.id)}">반려</button></div>`
+            : ""
+        }</td></tr>`;
+      })
+      .join("")}</tbody></table></div>`;
+  }
+  $("#changes").addEventListener("click", (e) => {
+    const a = e.target.closest("[data-apply]");
+    const r = e.target.closest("[data-reject]");
+    const ed = e.target.closest("[data-edit]");
+    if (ed) {
+      selCell = ed.dataset.edit;
+      renderGrid();
+      selectTab("manage", true);
+      return;
+    }
+    if (a) Store.setChangeState(a.dataset.apply, { status: "applied", handled_by: loggedIn(), handled_at: new Date().toISOString() });
+    if (r) Store.setChangeState(r.dataset.reject, { status: "rejected", handled_by: loggedIn(), handled_at: new Date().toISOString() });
+    if (a || r) renderChanges();
+  });
+  $("#sim-check").addEventListener("click", () => {
+    // 시연 시나리오: 중국외교통상학부 졸업요건 페이지에 26학번 기준이 새로 올라왔다고 가정
+    Store.addSimulatedChange({
+      url: "https://chufs2.hufs.ac.kr/chufs2/m03_s01.do",
+      dept: "chufs2",
+      items: ["graduation"],
+      detected_at: new Date().toISOString(),
+      diff: "[시연용 가정] 졸업요건 페이지에 '26학번 이후' 기준 표가 새로 추가됨. 실제 원본이 바뀐 것은 아닙니다.",
+    });
+    renderChanges();
+  });
+
+  // ---------- 데이터 관리 ----------
+  // 내보내기: 파일 내려받기가 막힌 화면도 있어 클립보드 복사, 실패하면 화면에 펼쳐 보여 줌
+  $("#export").addEventListener("click", async () => {
+    const json = JSON.stringify(Store.exportAll(), null, 2);
+    const out = $("#export-out");
+    try {
+      await navigator.clipboard.writeText(json);
+      out.innerHTML = `<p class="msg-ok" role="status">시연 데이터(JSON)를 클립보드에 복사했어요.</p>`;
+    } catch (e) {
+      out.innerHTML = `<label class="field-label" for="export-text">아래 내용을 직접 복사하세요</label><textarea id="export-text" readonly></textarea>`;
+      $("#export-text").value = json;
+      $("#export-text").select();
+    }
+  });
+  $("#reset").addEventListener("click", (e) =>
+    twoStep(e.currentTarget, "한 번 더 누르면 모두 지워요", () => {
+      Store.resetAll();
+      selReport = selCell = null;
+      $("#export-out").innerHTML = "";
+      refreshAll();
+    })
+  );
+
+  // 학생이 다른 탭에서 신고하면 목록을 다시 그림
+  window.addEventListener("storage", (e) => {
+    if (loggedIn() && e.key && e.key.startsWith("hufs.")) refreshAll();
+  });
+
+  showApp();
+})();

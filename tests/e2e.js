@@ -1,0 +1,251 @@
+/*
+ * 요구사항 검증 시험 (Playwright). 요구사항 정의서의 "준비 → 행동·검사 → 기대 결과"를 그대로 옮겼다.
+ * 실행: (web 폴더에서) python3 -m http.server 8765  →  node tests/e2e.js
+ * 학교 서버에 부담을 주지 않도록 hufs.ac.kr 요청은 가짜 응답으로 대신한다.
+ */
+const { chromium, devices } = require("playwright");
+const fs = require("fs");
+const path = require("path");
+
+const BASE = process.env.BASE || "http://127.0.0.1:8765";
+const OUT = path.join(__dirname, "results");
+fs.mkdirSync(OUT, { recursive: true });
+for (const f of fs.readdirSync(OUT)) if (f.endsWith(".png")) fs.unlinkSync(path.join(OUT, f));
+const results = [];
+function record(id, name, pass, detail) {
+  results.push({ id, name, pass: !!pass, detail });
+  console.log(`${pass ? "PASS" : "FAIL"}  ${id}  ${name}${detail ? "  — " + detail : ""}`);
+}
+const shot = (p, name, full = true) => p.screenshot({ path: path.join(OUT, name), fullPage: full });
+const now = new Date();
+const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, "0")}.${String(now.getDate()).padStart(2, "0")}`;
+
+(async () => {
+  const browser = await chromium.launch();
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const errors = [];
+  await ctx.route(/hufs\.ac\.kr/, (r) => r.fulfill({ status: 200, contentType: "text/html", body: "<title>학과 원본(시험용 가짜 응답)</title>" }));
+  const watch = (p) => {
+    p.on("pageerror", (e) => errors.push(e.message));
+    p.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+  };
+  const page = await ctx.newPage();
+  watch(page);
+
+  // ---------- UC-01 학과 선택 ----------
+  await page.goto(`${BASE}/index.html`);
+  const empty = await page.textContent("#table-area");
+  await page.click("#add-btn");
+  await page.click('[data-toggle="biz"]');
+  const one = await page.textContent("#table-area");
+  await page.click('[data-toggle="chufs2"]');
+  await page.keyboard.press("Escape");
+  const url = new URL(page.url());
+  const chips = await page.$$eval(".chip", (x) => x.map((c) => c.textContent.trim()));
+  record("UC-01a", "학과 추가 목록에서 2개 선택 → 비교표 표시, 주소에 선택 저장",
+    /비교할 학과를 골라/.test(empty) && /하나 더/.test(one) && (await page.$("table.compare")) && url.searchParams.get("d") === "biz,chufs2",
+    `칩 ${chips.join("/")} · ?d=${url.searchParams.get("d")}`);
+
+  // ---------- FR-01 / NFR-02 ----------
+  const heads = await page.$$eval("table.compare thead .col-head .name", (x) => x.map((t) => t.textContent.trim()));
+  const rows = await page.$$eval("table.compare tbody th[scope=row]", (x) => x.map((t) => t.querySelector("span").textContent.trim()));
+  record("FR-01", "두 학과가 한 표에 병렬 표시 (열=학과, 행=5개 항목)", heads.join(",") === "경영학부,중국외교통상학부" && rows.length === 5, `열=${heads.join("/")} 행=${rows.join("/")}`);
+  const basis = await page.$$eval("table.compare tbody td", (tds) =>
+    tds.map((td) => !!(td.querySelector(".basis-line a[href], .basis-box a[href]") || td.querySelector("a.btn-unknown")))
+  );
+  record("NFR-01a", "모든 칸에 근거·원본 링크(또는 확인 불가 원본 링크)", basis.length === 10 && basis.every(Boolean), `${basis.filter(Boolean).length}/10칸`);
+  const diffRows = await page.$$eval("table.compare tbody tr", (trs) =>
+    trs.filter((tr) => tr.querySelector(".tag-basis")).map((tr) => ({ name: tr.querySelector("th span").textContent.trim(), boxes: tr.querySelectorAll(".basis-box").length }))
+  );
+  record("FR-01/A-1", "적용 기준이 다른 행에 '기준 다름' + 학과별 적용 기준 상자", diffRows.some((r) => r.name === "졸업 요건" && r.boxes === 2), diffRows.map((r) => `${r.name}(${r.boxes})`).join(", "));
+  const drafts = await page.$$eval("table.compare .tag-draft", (x) => x.length);
+  record("NFR-01d", "운영자 미대조 칸은 '원본 대조 전'으로 구분 표시", drafts === 9, `${drafts}칸`);
+  const noYear = !(await page.$("#year, select"));
+  record("범위", "제외 기능(학번 선택·검색·필터) 없음", noYear && !(await page.$('input[type=search]')), "");
+  await shot(page, "01_compare_2depts.png");
+
+  // ---------- FR-02 / UC-02 ----------
+  const na = await page.$("a.btn-unknown");
+  const naHref = await na.getAttribute("href");
+  const naAttr = [await na.getAttribute("target"), await na.getAttribute("rel"), await na.getAttribute("aria-label")];
+  const [popup] = await Promise.all([ctx.waitForEvent("page"), na.click()]);
+  await popup.waitForLoadState();
+  const popupUrl = popup.url();
+  await popup.close();
+  const keep = [await page.$$eval("table.compare thead .name", (x) => x.length), await page.$$eval(".chip", (x) => x.length)];
+  record("FR-02", "'확인 불가' 클릭 → 학과 홈페이지가 새 탭으로 열림",
+    naAttr[0] === "_blank" && /noopener/.test(naAttr[1]) && /^확인 불가 — 경영학부 홈페이지에서 .+ 보기, 새 탭$/.test(naAttr[2]) && popupUrl === naHref && /biz\.hufs\.ac\.kr/.test(popupUrl),
+    `${popupUrl} · "${naAttr[2]}"`);
+  record("UC-02", "새 탭을 연 뒤에도 기존 탭의 학과 선택·비교표 유지", keep[0] === 2 && keep[1] === 2, `열 ${keep[0]}개, 칩 ${keep[1]}개`);
+  const subNa = await page.$$eval("dl.facts a.btn-unknown.sm", (x) => x.length);
+  record("E-1", "세부 항목(신청 시기) 미확인 시 '확인 불가'+원본 링크", subNa === 2, `${subNa}곳`);
+  const bad = await page.$$eval("table.compare tbody tr", (trs) => {
+    const out = [];
+    trs.forEach((tr) => tr.querySelectorAll("td").forEach((td, i) => {
+      const host = i === 0 ? "biz.hufs.ac.kr" : "chufs2.hufs.ac.kr";
+      td.querySelectorAll("a[href]").forEach((a) => { if (!a.href.includes(host)) out.push(a.href); });
+    }));
+    return out;
+  });
+  record("NFR-01b", "각 칸의 링크가 해당 학과 도메인으로 연결", bad.length === 0, bad.length ? bad.join(" ") : "불일치 0건");
+
+  // ---------- UC-04 신고 ----------
+  const trigger = 'td .unknown button[data-report]';
+  await page.click(trigger);
+  const dlg = await page.$('[role=dialog][aria-modal=true]');
+  const ctxText = await page.textContent(".dialog .ctx");
+  const defKind = await page.$eval("input[name=kind]:checked", (x) => x.value);
+  await page.check('input[name=kind][value="wrong_page"]');
+  await page.fill("#rp-memo", "<img src=x onerror=alert(1)> 시험: 교육과정이 아니라 학부 소개 페이지가 열려요.");
+  await shot(page, "02_report_form.png", false);
+  await page.click(".dialog button[type=submit]");
+  const doneText = await page.textContent(".dialog");
+  await shot(page, "03_report_done.png", false);
+  record("UC-04", "신고 창(학과·항목·주소 자동) → 유형 선택·제출 → 접수 완료",
+    dlg && /경영학부/.test(ctxText) && /주요 커리큘럼/.test(ctxText) && /biz\.hufs\.ac\.kr/.test(ctxText) && defKind === "not_open" && /신고가 접수되었어요/.test(doneText),
+    doneText.replace(/\s+/g, " ").trim().slice(0, 60));
+  await page.click("#rd-back");
+  const focusBack = await page.evaluate(() => document.activeElement && document.activeElement.matches("button[data-report]"));
+  const tableKept = !!(await page.$("table.compare"));
+  record("UC-04c", "닫으면 신고 버튼으로 초점 복귀, 비교표 유지", focusBack && tableKept, "");
+  await page.click(trigger);
+  await page.keyboard.press("Escape");
+  record("접근성", "Esc로 신고 창 닫힘", (await page.$(".dialog")) === null, "");
+  await page.click(trigger);
+  await page.fill("#rp-memo", "두 번째 신고");
+  await page.click(".dialog button[type=submit]");
+  const err2 = await page.textContent(".dialog");
+  const kept = await page.$eval("#rp-memo", (x) => x.value);
+  record("UC-04b", "짧은 시간 내 반복 신고 제한 — 창 유지·입력값 보존·재시도", /잠시 후 다시/.test(err2) && kept === "두 번째 신고" && /다시 보내기/.test(err2), "");
+  await page.keyboard.press("Escape");
+
+  // 칩 빼기
+  await page.click('[data-remove="chufs2"]');
+  const afterRemove = await page.textContent("#table-area");
+  record("UC-01b", "칩 ✕로 학과 빼기 → 2개 미만이면 표 대신 안내", /하나 더/.test(afterRemove) && new URL(page.url()).searchParams.get("d") === "biz", "");
+  await page.goto(`${BASE}/index.html?d=biz,chufs2`);
+
+  // ---------- 상한 3개 (학과 5개짜리 시험 데이터) ----------
+  const p3 = await ctx.newPage();
+  watch(p3);
+  await p3.route("**/data/departments.js", async (route) => {
+    const res = await route.fetch();
+    let body = await res.text();
+    body += `\n(function(){const D=window.BASE_DATA;const s=D.departments[1];["t1","t2","t3"].forEach((id,i)=>{const c=JSON.parse(JSON.stringify(s));c.id=id;c.name="시험학과"+(i+1);D.departments.push(c);});})();`;
+    route.fulfill({ response: res, body });
+  });
+  await p3.goto(`${BASE}/index.html?d=biz,chufs2,t1`);
+  await p3.click("#add-btn");
+  const t2Disabled = await p3.$eval('[data-toggle="t2"]', (b) => b.disabled);
+  const sel = await p3.$$eval(".chip", (x) => x.length);
+  await p3.goto(`${BASE}/index.html?d=biz,chufs2,t1,t2`);
+  const sel4 = await p3.$$eval(".chip", (x) => x.length);
+  record("상한 3개", "3개 선택 후 4번째 학과는 고를 수 없음 (주소로 4개 줘도 3개만)", sel === 3 && t2Disabled && sel4 === 3, `선택 ${sel}개, 4번째 비활성 ${t2Disabled}`);
+  const cols3 = await p3.$$eval("table.compare thead .name", (x) => x.length);
+  const rows3 = await p3.$$eval("table.compare tbody th[scope=row]", (x) => x.length);
+  record("NFR-02", "학과를 바꿔도 열=학과·행=항목 구조 유지", cols3 === 3 && rows3 === 5, `열 ${cols3}개 학과, 행 ${rows3}개`);
+  await shot(p3, "04_compare_3depts.png");
+  await p3.close();
+
+  // ---------- E-3 비교 실패 ----------
+  const p4 = await ctx.newPage();
+  watch(p4);
+  await p4.goto(`${BASE}/index.html?simulate=fail&d=biz,chufs2`);
+  const errTxt = await p4.textContent("#table-area");
+  const chipsKept = await p4.$$eval(".chip", (x) => x.length);
+  record("E-3", "데이터 오류 시 오류 안내·다시 시도, 선택한 학과는 유지", /불러오지 못했어요/.test(errTxt) && (await p4.$("#retry")) && chipsKept === 2, `칩 ${chipsKept}개`);
+  await shot(p4, "05_error.png", false);
+  await p4.close();
+
+  // ---------- 이용 안내 ----------
+  const g = await ctx.newPage();
+  watch(g);
+  await g.goto(`${BASE}/guide.html`);
+  record("안내", "이용 안내 화면 표시·비공식 안내 문구", /이 사이트는 이렇게 써요/.test(await g.textContent("h1")) && /공식 사이트가 아닙니다/.test(await g.textContent(".site-header")), "");
+  await g.close();
+
+  // ---------- 운영자: 더미 로그인, UC-05, UC-03 ----------
+  const a = await ctx.newPage();
+  watch(a);
+  await a.goto(`${BASE}/admin.html`);
+  await a.fill("#uid", "operator1");
+  await a.fill("#pw", "wrong");
+  await a.click('#login-form button[type="submit"]');
+  const lm = await a.textContent("#login-msg");
+  const appHidden = await a.$eval("#app", (x) => x.classList.contains("hidden"));
+  record("로그인a", "잘못된 비밀번호 → 운영자 화면 진입 불가", appHidden && /올바르지 않아요/.test(lm), lm.trim());
+  await a.fill("#pw", "demo1234");
+  await a.click('#login-form button[type="submit"]');
+  const repRows = await a.$$eval("#report-list tbody tr", (x) => x.map((r) => r.textContent.replace(/\s+/g, " ")));
+  const memo = await a.innerHTML("#report-memo");
+  record("UC-05", "운영자 화면에서 학생 신고 확인 (학과·항목·유형·내용)",
+    repRows.length === 1 && /주요 커리큘럼/.test(repRows[0]) && /다른 학과나/.test(repRows[0]) && /접수/.test(repRows[0]) && memo.includes("&lt;img") && !(await a.$("#report-memo img")),
+    repRows[0] && repRows[0].trim());
+  const ed = (s) => `#edit-reports-ed-${s}`;
+  const disabled0 = await a.$eval(ed("save"), (b) => b.disabled);
+  await a.check(ed("confirm"));
+  const disabled1 = await a.$eval(ed("save"), (b) => b.disabled);
+  record("UC-03a", "'직접 대조' 체크 전에는 갱신 저장 불가", disabled0 && !disabled1, "");
+  await a.fill(ed("url"), "javascript:alert(1)");
+  await a.click(ed("save"));
+  const em = await a.textContent(ed("err"));
+  record("NFR-01c", "올바르지 않은 링크 저장 거부", /http/.test(em), em.trim());
+  await a.fill(ed("url"), "https://biz.hufs.ac.kr/biz/7858/subview.do");
+  await a.check('#edit-reports input[value="verified"]');
+  await a.fill(ed("summary"), "<img src=x onerror=alert(1)> 시험: 학부 교육과정 페이지는 확인하지 못했습니다.");
+  await a.fill(ed("applies"), "시험용 기준");
+  await a.fill(ed("label"), "경영학부 › 소개");
+  await a.click(ed("save"));
+  await a.waitForSelector("#edit-reports .msg-ok");
+  const st = await a.textContent("#report-list tbody tr .st");
+  const cnt = await a.textContent("#cnt-reports");
+  record("UC-03", "갱신 저장 → 신고 '갱신 완료', 미처리 0건", /갱신 완료/.test(st) && cnt.trim() === "0", `상태 ${st}, 미처리 ${cnt}`);
+  await shot(a, "06_admin_reports.png");
+
+  // 학생 화면 자동 갱신 (다른 탭 storage 이벤트)
+  await page.waitForFunction(() => !document.querySelector("table.compare tbody tr:nth-child(4) td:nth-child(2) a.btn-unknown"), null, { timeout: 5000 }).catch(() => {});
+  const cell = await page.$eval("table.compare tbody tr:nth-child(4) td:nth-child(2)", (td) => td.innerHTML);
+  record("UC-03b", "운영자 저장 → 열려 있던 학생 화면이 자동 갱신 · 원본 대조일 표시", cell.includes(`원본 대조 ${todayDot}`) && !/btn-unknown/.test(cell), "");
+  record("보안", "운영자 입력의 HTML이 실행되지 않고 글자로 표시", !(await page.$("table.compare img")) && cell.includes("&lt;img"), "");
+  await shot(page, "07_student_after_update.png");
+
+  // 학과 정보 관리 탭
+  await a.click("#tab-manage");
+  const grid = await a.textContent("#grid-sum");
+  await a.click('[data-cell="chufs2|graduation"]');
+  const panel = await a.textContent("#edit-manage");
+  record("UC-03c", "학과×항목 상태표에서 칸 선택 → 같은 갱신 패널", /원본 대조 완료 1/.test(grid) && /중국외교통상학부 · 졸업 요건/.test(panel), grid);
+  await shot(a, "08_admin_manage.png");
+
+  // 변경 후보 (시연)
+  await a.click("#tab-changes");
+  await a.click("#sim-check");
+  const ch = await a.$$eval("#changes tbody tr", (x) => x.length);
+  const pend = await a.textContent("#cnt-changes");
+  await a.click("#changes [data-apply]");
+  const chSt = await a.textContent("#changes tbody tr .st");
+  record("정오점검", "'지금 점검 실행(시연)' → 변경 후보 등록, 운영자가 반영 완료 처리", ch === 1 && pend.trim() === "1" && /반영 완료/.test(chSt), `${ch}건 → ${chSt}`);
+  await shot(a, "09_admin_changes.png");
+
+  // ---------- 휴대전화 화면 ----------
+  const m = await browser.newContext({ ...devices["iPhone 13"] });
+  await m.route(/hufs\.ac\.kr/, (r) => r.fulfill({ status: 200, body: "ok" }));
+  const mp = await m.newPage();
+  watch(mp);
+  await mp.goto(`${BASE}/index.html?d=biz,chufs2`);
+  await mp.waitForSelector("table.compare");
+  const overflow = await mp.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+  const sticky = await mp.$eval("table.compare tbody th", (th) => getComputedStyle(th).position);
+  const small = await mp.$$eval("a.btn-unknown, .chip button, #add-btn, .link-btn", (els) => els.filter((e) => e.getBoundingClientRect().height < 44).length);
+  record("모바일", "휴대전화: 페이지 가로 넘침 없음(표만 스크롤), 첫 열 고정, 터치 영역 44px", !overflow && sticky === "sticky" && small === 0, `고정=${sticky}, 44px 미만 ${small}개`);
+  await shot(mp, "10_mobile.png", false);
+  await m.close();
+
+  record("콘솔", "자바스크립트 오류 없음", errors.length === 0, errors.join(" | "));
+
+  fs.writeFileSync(path.join(OUT, "results.json"), JSON.stringify({ run_at: new Date().toISOString(), results }, null, 2));
+  const fail = results.filter((r) => !r.pass).length;
+  console.log(`\n${results.length - fail}/${results.length} 통과`);
+  await browser.close();
+  process.exit(fail ? 1 : 0);
+})();

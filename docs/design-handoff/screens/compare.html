@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>관심 학과 비교</title>
+<link rel="stylesheet" href="../tokens.css">
+<style>
+body{margin:0}
+a{color:#146E7A}a:hover{color:#0E525B}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;min-width:980px}
+.t th,.t td{text-align:left;vertical-align:top;padding:20px;border-bottom:1px solid #E4E4DE;border-right:1px solid #E4E4DE}
+.t tr > *:last-child{border-right:0}
+.t tbody tr:last-child > *{border-bottom:0}
+.t thead th{border-bottom:0;border-right-color:rgba(255,255,255,0.2)}
+.t thead th:first-child,.t tbody th{position:sticky;left:0;z-index:1}
+.t thead a{color:#FFFFFF}.t thead a:hover{color:#DADAD3}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; background: #F6F6F3; color: #002B49; font-family: HUFS, 'Apple SD Gothic Neo', sans-serif; font-weight: 500; display: flex; flex-direction: column">
+
+<header style="background: #FFFFFF; border-bottom: 1px solid #DADAD3">
+<div style="max-width: 1240px; margin: 0 auto; padding: 12px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px">
+<div style="display: flex; align-items: center; gap: 28px; flex-wrap: wrap">
+<a href="compare.html" style="font-size: 20px; font-weight: 700; color: #002B49; text-decoration: none">외대 학과정보 한눈에</a>
+<nav aria-label="주 메뉴" style="display: flex; gap: 4px">
+<a href="compare.html" aria-current="page" style="padding: 12px 14px; font-size: 15px; font-weight: 700; color: #002B49; text-decoration: none; border-bottom: 2px solid #002B49">학과 비교</a>
+<a href="#guide" style="padding: 12px 14px; font-size: 15px; color: #4A5A66; text-decoration: none">이용 안내</a>
+</nav>
+</div>
+<p style="margin: 0; font-size: 13px; color: #4A5A66">서울캠퍼스 일부 학과 시범 운영 · 학교 공식 사이트가 아닙니다</p>
+</div>
+</header>
+
+<main style="flex: 1; width: 100%; max-width: 1240px; margin: 0 auto; padding: 40px 32px 64px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-size: 14px; font-weight: 700; color: #4A5A66">이중전공·부전공 탐색</p>
+<h1 style="margin: 0; font-size: 36px; line-height: 1.25; font-weight: 700; color: #002B49">관심 학과 비교</h1>
+<p style="margin: 0; max-width: 720px; font-size: 16px; line-height: 1.6; color: #3D4A55">학과마다 다른 홈페이지를 돌아다니지 않고, 같은 항목끼리 한 표에서 나란히 확인하세요. 어느 학과가 맞는지는 직접 판단하고, 정확한 내용은 각 학과 원본에서 다시 확인할 수 있어요.</p>
+</div>
+
+<div role="note" style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: #FFFFFF; border: 1px solid #DADAD3; border-radius: 10px; font-size: 14px; color: #3D4A55">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#002B49" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 8h.01"></path></svg>
+<span>화면의 학과와 내용은 시연용 예시입니다. 실제 학과 정보가 아닙니다.</span>
+</div>
+
+<section aria-labelledby="pick-title" style="background: #FFFFFF; border: 1px solid #DADAD3; border-radius: 12px; padding: 20px 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px">
+<h2 id="pick-title" style="margin: 0; font-size: 18px; font-weight: 700">비교할 학과</h2>
+<p style="margin: 0; font-size: 14px; color: #4A5A66">3개 학과 선택됨 · 시범 운영 학과 중에서 고를 수 있어요</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<span style="display: inline-flex; align-items: center; gap: 4px; height: 44px; padding: 0 4px 0 16px; background: #E8EDF2; color: #002B49; border-radius: 22px; font-size: 15px; font-weight: 700">예시학과 A<button type="button" aria-label="예시학과 A 빼기" style="width: 36px; height: 36px; border: 0; background: transparent; border-radius: 18px; color: #002B49; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></span>
+<span style="display: inline-flex; align-items: center; gap: 4px; height: 44px; padding: 0 4px 0 16px; background: #E8EDF2; color: #002B49; border-radius: 22px; font-size: 15px; font-weight: 700">예시학과 B<button type="button" aria-label="예시학과 B 빼기" style="width: 36px; height: 36px; border: 0; background: transparent; border-radius: 18px; color: #002B49; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></span>
+<span style="display: inline-flex; align-items: center; gap: 4px; height: 44px; padding: 0 4px 0 16px; background: #E8EDF2; color: #002B49; border-radius: 22px; font-size: 15px; font-weight: 700">예시학과 C<button type="button" aria-label="예시학과 C 빼기" style="width: 36px; height: 36px; border: 0; background: transparent; border-radius: 18px; color: #002B49; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></span>
+<button type="button" style="display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px; background: #FFFFFF; color: #146E7A; border: 1.5px solid #146E7A; border-radius: 22px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>학과 추가</button>
+</div>
+</section>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<h2 style="margin: 0; font-size: 18px; font-weight: 700">항목별 비교</h2>
+<ul aria-label="표시 안내" style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13px; color: #3D4A55">
+<li style="display: flex; align-items: center; gap: 8px"><span style="padding: 3px 8px; background: #F5EDD8; color: #5C4300; border-radius: 6px; font-weight: 700">기준 다름</span>학과마다 적용 기준이 다른 항목</li>
+<li style="display: flex; align-items: center; gap: 8px"><span style="padding: 3px 8px; background: #ECECE7; color: #3D4A55; border: 1px dashed #A3A39A; border-radius: 6px; font-weight: 700">확인 불가</span>누르면 학과 홈페이지가 새 탭에서 열려요</li>
+</ul>
+</div>
+
+<div style="overflow-x: auto; background: #FFFFFF; border: 1px solid #DADAD3; border-radius: 12px">
+<table class="t">
+<thead>
+<tr>
+<th scope="col" style="width: 16%; background: #001E33; color: #FFFFFF; font-size: 14px; font-weight: 700; vertical-align: bottom">비교 항목</th>
+<th scope="col" style="width: 28%; background: #002B49; color: #FFFFFF"><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 19px; font-weight: 700">예시학과 A</span><span style="font-size: 13px; font-weight: 500; opacity: 0.9">원본 대조 2026.12.07</span><a href="https://www.hufs.ac.kr/" target="_blank" rel="noopener" style="font-size: 13px; font-weight: 500">학과 홈페이지 열기 ↗</a></div></th>
+<th scope="col" style="width: 28%; background: #002B49; color: #FFFFFF"><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 19px; font-weight: 700">예시학과 B</span><span style="font-size: 13px; font-weight: 500; opacity: 0.9">원본 대조 2026.12.07</span><a href="https://www.hufs.ac.kr/" target="_blank" rel="noopener" style="font-size: 13px; font-weight: 500">학과 홈페이지 열기 ↗</a></div></th>
+<th scope="col" style="width: 28%; background: #002B49; color: #FFFFFF"><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 19px; font-weight: 700">예시학과 C</span><span style="font-size: 13px; font-weight: 500; opacity: 0.9">원본 대조 2026.12.05</span><a href="https://www.hufs.ac.kr/" target="_blank" rel="noopener" style="font-size: 13px; font-weight: 500">학과 홈페이지 열기 ↗</a></div></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="background: #FAFAF8; font-size: 15px; font-weight: 700; color: #002B49">학과 소개·인사말</th>
+<td style="font-size: 15px; line-height: 1.6; color: #1F2D38">언어와 문화 콘텐츠를 함께 다루는 학과입니다. 학과장 인사말은 현장 프로젝트 중심 수업을 소개합니다.</td>
+<td style="font-size: 15px; line-height: 1.6; color: #1F2D38">국제 무역과 지역 경제를 연구하는 학과입니다. 학과장 인사말은 해외 현장 실습 기회를 강조합니다.</td>
+<td style="font-size: 15px; line-height: 1.6; color: #1F2D38">데이터로 사회 현상을 해석하는 학과입니다. 학과장 인사말은 다른 전공과의 융합 학습을 강조합니다.</td>
+</tr>
+<tr>
+<th scope="row" style="background: #FAFAF8; font-size: 15px; font-weight: 700; color: #002B49">졸업 후 진로</th>
+<td><div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="padding: 5px 10px; background: #F6F6F3; border: 1px solid #DADAD3; border-radius: 6px; font-size: 14px">콘텐츠 기획</span><span style="padding: 5px 10px; background: #F6F6F3; border: 1px solid #DADAD3; border-radius: 6px; font-size: 14px">출판·미디어</span><span style="padding: 5px 10px; background: #F6F6F3; border: 1px solid #DADAD3; border-radius: 6px; font-size: 14px">문화재단·공공기관</span></div></td>
+<td><div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="padding: 5px 10px; background: #F6F6F3; border: 1px solid #DADAD3; border-radius: 6px; font-size: 14px">무역·물류</span><span style="padding: 5px 10px; background: #F6F6F3; border: 1px solid #DADAD3; border-radius: 6px; font-size: 14px">해외 영업</span><span style="padding: 5px 10px; background: #F6F6F3; border: 1px solid #DADAD3; border-radius: 6px; font-size: 14px">국제기구</span></div></td>
+<td><div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="padding: 5px 10px; background: #F6F6F3; border: 1px solid #DADAD3; border-radius: 6px; font-size: 14px">데이터 분석</span><span style="padding: 5px 10px; background: #F6F6F3; border: 1px solid #DADAD3; border-radius: 6px; font-size: 14px">시장 조사</span><span style="padding: 5px 10px; background: #F6F6F3; border: 1px solid #DADAD3; border-radius: 6px; font-size: 14px">정책 연구</span></div></td>
+</tr>
+<tr>
+<th scope="row" style="background: #FAFAF8; font-size: 15px; font-weight: 700; color: #002B49"><div style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px"><span>졸업 요건</span><span style="padding: 3px 8px; background: #F5EDD8; color: #5C4300; border-radius: 6px; font-size: 12px">기준 다름</span></div></th>
+<td><div style="display: flex; flex-direction: column; gap: 12px"><ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 15px; color: #1F2D38"><li>본전공 54학점 이상</li><li>이중전공 42학점 · 부전공 21학점</li><li>졸업논문 또는 대체 과목</li></ul><div style="padding: 10px 12px; background: #FBF7EC; border-radius: 8px; font-size: 13px; line-height: 1.55; color: #3D4A55"><strong style="color: #5C4300">적용 기준</strong> 2024학년도 입학자<br><strong style="color: #5C4300">근거</strong> 학과 홈페이지 › 학사안내 › 졸업요건 · <a href="https://www.hufs.ac.kr/" target="_blank" rel="noopener">원본 ↗</a></div></div></td>
+<td><div style="display: flex; flex-direction: column; gap: 12px"><ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 15px; color: #1F2D38"><li>본전공 60학점 이상</li><li>이중전공 42학점 · 부전공 21학점</li><li>졸업시험 통과</li></ul><div style="padding: 10px 12px; background: #FBF7EC; border-radius: 8px; font-size: 13px; line-height: 1.55; color: #3D4A55"><strong style="color: #5C4300">적용 기준</strong> 2023학년도 이후 입학자<br><strong style="color: #5C4300">근거</strong> 학과 공지 › 졸업요건 변경 안내 · <a href="https://www.hufs.ac.kr/" target="_blank" rel="noopener">원본 ↗</a></div></div></td>
+<td><div style="display: flex; flex-direction: column; gap: 12px"><ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 15px; color: #1F2D38"><li>본전공 54학점 이상</li><li>이중전공 42학점 · 부전공 21학점</li><li>졸업 프로젝트 제출</li></ul><div style="padding: 10px 12px; background: #FBF7EC; border-radius: 8px; font-size: 13px; line-height: 1.55; color: #3D4A55"><strong style="color: #5C4300">적용 기준</strong> 2024학년도 입학자<br><strong style="color: #5C4300">근거</strong> 학과 홈페이지 › 교육과정 › 졸업요건 · <a href="https://www.hufs.ac.kr/" target="_blank" rel="noopener">원본 ↗</a></div></div></td>
+</tr>
+<tr>
+<th scope="row" style="background: #FAFAF8; font-size: 15px; font-weight: 700; color: #002B49"><div style="display: flex; flex-direction: column; gap: 4px"><span>주요 커리큘럼</span><span style="font-size: 12px; font-weight: 500; color: #4A5A66">과목명 · 학점 · 필수/선택</span></div></th>
+<td><ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #1F2D38"><li style="display: flex; justify-content: space-between; gap: 8px"><span>콘텐츠 기획론</span><span style="color: #4A5A66">3 · <strong style="color: #002B49">필수</strong></span></li><li style="display: flex; justify-content: space-between; gap: 8px"><span>문화와 미디어</span><span style="color: #4A5A66">3 · <strong style="color: #002B49">필수</strong></span></li><li style="display: flex; justify-content: space-between; gap: 8px"><span>스토리텔링 실습</span><span style="color: #4A5A66">3 · 선택</span></li><li style="display: flex; justify-content: space-between; gap: 8px"><span>출판 산업의 이해</span><span style="color: #4A5A66">3 · 선택</span></li></ul></td>
+<td><div style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px"><a href="https://www.hufs.ac.kr/" target="_blank" rel="noopener" aria-label="확인 불가 — 예시학과 B 홈페이지에서 주요 커리큘럼 보기, 새 탭" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; background: #ECECE7; border: 1px dashed #A3A39A; border-radius: 8px; color: #1F2D38; font-size: 14px; text-decoration: none"><strong>확인 불가</strong><span style="color: #146E7A; font-weight: 700">학과 홈페이지에서 보기 ↗</span></a><p style="margin: 0; font-size: 13px; line-height: 1.5; color: #4A5A66">통합 사이트에서 확인하지 못한 정보예요.</p><a href="report.html" style="font-size: 13px; padding: 4px 0">연결이 안 되나요? 개발자에게 신고</a></div></td>
+<td><ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #1F2D38"><li style="display: flex; justify-content: space-between; gap: 8px"><span>통계학 입문</span><span style="color: #4A5A66">3 · <strong style="color: #002B49">필수</strong></span></li><li style="display: flex; justify-content: space-between; gap: 8px"><span>데이터 시각화</span><span style="color: #4A5A66">3 · <strong style="color: #002B49">필수</strong></span></li><li style="display: flex; justify-content: space-between; gap: 8px"><span>사회조사방법론</span><span style="color: #4A5A66">3 · 선택</span></li><li style="display: flex; justify-content: space-between; gap: 8px"><span>머신러닝 기초</span><span style="color: #4A5A66">3 · 선택</span></li></ul></td>
+</tr>
+<tr>
+<th scope="row" style="background: #FAFAF8; font-size: 15px; font-weight: 700; color: #002B49">이중전공·부전공<br>신청 시기·정보</th>
+<td><dl style="margin: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.5; color: #1F2D38"><div style="display: flex; gap: 10px"><dt style="min-width: 40px; color: #4A5A66">시기</dt><dd style="margin: 0">매년 5월·11월</dd></div><div style="display: flex; gap: 10px"><dt style="min-width: 40px; color: #4A5A66">대상</dt><dd style="margin: 0">2개 학기 이상 이수자</dd></div><div style="display: flex; gap: 10px"><dt style="min-width: 40px; color: #4A5A66">방법</dt><dd style="margin: 0">종합정보시스템 신청</dd></div></dl></td>
+<td><dl style="margin: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.5; color: #1F2D38"><div style="display: flex; gap: 10px"><dt style="min-width: 40px; color: #4A5A66">시기</dt><dd style="margin: 0">매년 11월</dd></div><div style="display: flex; gap: 10px"><dt style="min-width: 40px; color: #4A5A66">대상</dt><dd style="margin: 0">3개 학기 이상 이수자</dd></div><div style="display: flex; gap: 10px"><dt style="min-width: 40px; color: #4A5A66">비고</dt><dd style="margin: 0">부전공은 별도 모집 없음</dd></div></dl></td>
+<td><div style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px"><a href="https://www.hufs.ac.kr/" target="_blank" rel="noopener" aria-label="확인 불가 — 예시학과 C 홈페이지에서 신청 시기 보기, 새 탭" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; background: #ECECE7; border: 1px dashed #A3A39A; border-radius: 8px; color: #1F2D38; font-size: 14px; text-decoration: none"><strong>확인 불가</strong><span style="color: #146E7A; font-weight: 700">학과 홈페이지에서 보기 ↗</span></a><p style="margin: 0; font-size: 13px; line-height: 1.5; color: #4A5A66">통합 사이트에서 확인하지 못한 정보예요.</p><a href="report.html" style="font-size: 13px; padding: 4px 0">연결이 안 되나요? 개발자에게 신고</a></div></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: #4A5A66">표의 내용은 운영자가 각 학과 원본 홈페이지와 대조한 뒤 표시합니다. 원본이 바뀐 것이 확인되면 내용과 링크를 갱신해요. 학과 간 비교·판단은 학생이 직접 합니다.</p>
+</div>
+</main>
+
+<footer id="guide" style="background: #FFFFFF; border-top: 1px solid #DADAD3">
+<div style="max-width: 1240px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 13px; line-height: 1.6; color: #4A5A66">
+<p style="margin: 0">정보 출처 각 학과 홈페이지 · 운영 학생 개발자 · 한국외국어대학교의 공식 사이트가 아닙니다.</p>
+<p style="margin: 0">개인별 이수 분석·졸업 판정은 제공하지 않습니다.</p>
+</div>
+</footer>
+</div>
+</body>
+</html>

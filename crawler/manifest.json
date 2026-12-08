@@ -1,0 +1,126 @@
+{
+  "collected_at": "2026-12-09T06:42:05+09:00",
+  "pages": {
+    "https://biz.hufs.ac.kr/biz/7858/subview.do": {
+      "url": "https://biz.hufs.ac.kr/biz/7858/subview.do",
+      "dept": "biz",
+      "items": [
+        "intro",
+        "career"
+      ],
+      "status": "ok",
+      "snapshot": "snapshots/20261209_064205/biz_biz_7858_subview_do.txt",
+      "fetched_at": "2026-12-09T06:42:05+09:00",
+      "sha256": "7b5b0bb7aab45fb6b5315212f761facc6129792a03282f1d0cb4ceacacad1ae9",
+      "chars": 1025
+    },
+    "https://biz.hufs.ac.kr/biz/7859/subview.do": {
+      "url": "https://biz.hufs.ac.kr/biz/7859/subview.do",
+      "dept": "biz",
+      "items": [
+        "intro"
+      ],
+      "status": "ok",
+      "snapshot": "snapshots/20261209_064205/biz_biz_7859_subview_do.txt",
+      "fetched_at": "2026-12-09T06:42:05+09:00",
+      "sha256": "6af917d6fcd922edd4c087ee964730a1d7e56f95969e26e5df693a5a89ba704f",
+      "chars": 1004
+    },
+    "https://biz.hufs.ac.kr/biz/7865/subview.do": {
+      "url": "https://biz.hufs.ac.kr/biz/7865/subview.do",
+      "dept": "biz",
+      "items": [
+        "graduation"
+      ],
+      "status": "ok",
+      "snapshot": "snapshots/20261209_064205/biz_biz_7865_subview_do.txt",
+      "fetched_at": "2026-12-09T06:42:05+09:00",
+      "sha256": "bb95bbc9e9700b62e9a58ae6005f3b3bf29b305c1ccf236f2b4ff1bd508178b5",
+      "chars": 1696
+    },
+    "https://biz.hufs.ac.kr/biz/7870/subview.do": {
+      "url": "https://biz.hufs.ac.kr/biz/7870/subview.do",
+      "dept": "biz",
+      "items": [
+        "double"
+      ],
+      "status": "ok",
+      "snapshot": "snapshots/20261209_064205/biz_biz_7870_subview_do.txt",
+      "fetched_at": "2026-12-09T06:42:05+09:00",
+      "sha256": "37b3dc0e548fdb69dddccca9bb04709a9bcaa7ec2652babedae56d024aa597f2",
+      "chars": 2217
+    },
+    "https://chufs2.hufs.ac.kr/chufs2/m01_s01.do": {
+      "url": "https://chufs2.hufs.ac.kr/chufs2/m01_s01.do",
+      "dept": "chufs2",
+      "items": [
+        "intro"
+      ],
+      "status": "ok",
+      "snapshot": "snapshots/20261209_064205/chufs2_chufs2_m01_s01_do.txt",
+      "fetched_at": "2026-12-09T06:42:05+09:00",
+      "sha256": "6af2963ae436bead6d7f9cf6ae9c79cbd1fd0f4e3ba4bdc566d0a66cc60f2630",
+      "chars": 592
+    },
+    "https://chufs2.hufs.ac.kr/chufs2/m01_s02.do": {
+      "url": "https://chufs2.hufs.ac.kr/chufs2/m01_s02.do",
+      "dept": "chufs2",
+      "items": [
+        "intro"
+      ],
+      "status": "ok",
+      "snapshot": "snapshots/20261209_064205/chufs2_chufs2_m01_s02_do.txt",
+      "fetched_at": "2026-12-09T06:42:05+09:00",
+      "sha256": "15644836bb4f3be29eeea87536ae6c1fd2d250656a4706808c090dd7cae224d7",
+      "chars": 409
+    },
+    "https://chufs2.hufs.ac.kr/chufs2/4427/subview.do": {
+      "url": "https://chufs2.hufs.ac.kr/chufs2/4427/subview.do",
+      "dept": "chufs2",
+      "items": [
+        "career"
+      ],
+      "status": "ok",
+      "snapshot": "snapshots/20261209_064205/chufs2_chufs2_4427_subview_do.txt",
+      "fetched_at": "2026-12-09T06:42:05+09:00",
+      "sha256": "e059197913ebcf581c7d8bb2d7e79355eb4437d7c826f70c4ff98c7299397a00",
+      "chars": 1959
+    },
+    "https://chufs2.hufs.ac.kr/chufs2/m03_s01.do": {
+      "url": "https://chufs2.hufs.ac.kr/chufs2/m03_s01.do",
+      "dept": "chufs2",
+      "items": [
+        "graduation"
+      ],
+      "status": "ok",
+      "snapshot": "snapshots/20261209_064205/chufs2_chufs2_m03_s01_do.txt",
+      "fetched_at": "2026-12-09T06:42:05+09:00",
+      "sha256": "2c5753f815ccec4015e4f5855f37f0b076702a6e682a640d748b559f35043a8a",
+      "chars": 6831
+    },
+    "https://chufs2.hufs.ac.kr/chufs2/4426/subview.do": {
+      "url": "https://chufs2.hufs.ac.kr/chufs2/4426/subview.do",
+      "dept": "chufs2",
+      "items": [
+        "curriculum"
+      ],
+      "status": "ok",
+      "snapshot": "snapshots/20261209_064205/chufs2_chufs2_4426_subview_do.txt",
+      "fetched_at": "2026-12-09T06:42:05+09:00",
+      "sha256": "5d9adbaad03ddff0422ab50eb260f18db8b610cdad4247df09c383013dd062f2",
+      "chars": 713
+    },
+    "https://chufs2.hufs.ac.kr/chufs2/18902/subview.do": {
+      "url": "https://chufs2.hufs.ac.kr/chufs2/18902/subview.do",
+      "dept": "chufs2",
+      "items": [
+        "double"
+      ],
+      "status": "ok",
+      "snapshot": "snapshots/20261209_064205/chufs2_chufs2_18902_subview_do.txt",
+      "fetched_at": "2026-12-09T06:42:05+09:00",
+      "sha256": "bda145cc6a69c2eb488dcbb68b4a0588797acc101045ab2d8f7cc88647df953d",
+      "chars": 5554
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "_설명": "학과별로 5개 비교 항목의 원본 페이지를 지정한다. pages가 비어 있으면 해당 항목은 '확인 불가'이며 fallback_url로 연결한다. 크롤러는 robots.txt가 허용한 페이지만 가져온다.",
+  "items": [
+    { "key": "intro", "label": "학과 소개·인사말" },
+    { "key": "career", "label": "졸업 후 진로" },
+    { "key": "graduation", "label": "졸업 요건" },
+    { "key": "curriculum", "label": "주요 커리큘럼" },
+    { "key": "double", "label": "이중전공·부전공 신청 시기와 정보" }
+  ],
+  "departments": [
+    {
+      "id": "biz",
+      "name": "경영학부",
+      "college": "경영대학",
+      "campus": "서울",
+      "home_url": "https://biz.hufs.ac.kr/biz/7858/subview.do",
+      "sources": {
+        "intro": {
+          "pages": [
+            { "label": "경영학부 소개", "url": "https://biz.hufs.ac.kr/biz/7858/subview.do" },
+            { "label": "인사말", "url": "https://biz.hufs.ac.kr/biz/7859/subview.do" }
+          ]
+        },
+        "career": {
+          "pages": [
+            { "label": "경영학부 소개 > 졸업 후 진로 문단", "url": "https://biz.hufs.ac.kr/biz/7858/subview.do" }
+          ]
+        },
+        "graduation": {
+          "pages": [
+            { "label": "학사안내 > 졸업요건", "url": "https://biz.hufs.ac.kr/biz/7865/subview.do" }
+          ]
+        },
+        "curriculum": {
+          "pages": [],
+          "fallback_url": "https://biz.hufs.ac.kr/biz/7858/subview.do",
+          "note": "경영학부(학부) 메뉴에서 교육과정 페이지를 찾지 못함. 사이트의 '교과과정' 메뉴는 경영대학원(MBA)용."
+        },
+        "double": {
+          "pages": [
+            { "label": "학사안내 > 이중전공", "url": "https://biz.hufs.ac.kr/biz/7870/subview.do" }
+          ],
+          "fallback_url": "https://biz.hufs.ac.kr/biz/7862/subview.do",
+          "note": "이중전공 신청 기간은 '경영대학 홈페이지 공지사항 참조'로 안내됨. 공지사항은 게시판(/bbs/)이라 robots.txt상 수집 금지."
+        }
+      }
+    },
+    {
+      "id": "chufs2",
+      "name": "중국외교통상학부",
+      "college": "중국학대학",
+      "campus": "서울",
+      "home_url": "https://chufs2.hufs.ac.kr/chufs2/m01_s01.do",
+      "sources": {
+        "intro": {
+          "pages": [
+            { "label": "학부소개(학부장 인사)", "url": "https://chufs2.hufs.ac.kr/chufs2/m01_s01.do" },
+            { "label": "교육목표", "url": "https://chufs2.hufs.ac.kr/chufs2/m01_s02.do" }
+          ]
+        },
+        "career": {
+          "pages": [
+            { "label": "졸업 후 진로", "url": "https://chufs2.hufs.ac.kr/chufs2/4427/subview.do" }
+          ]
+        },
+        "graduation": {
+          "pages": [
+            { "label": "학사정보 > 졸업요건(제1전공)", "url": "https://chufs2.hufs.ac.kr/chufs2/m03_s01.do" }
+          ]
+        },
+        "curriculum": {
+          "pages": [
+            { "label": "주요 커리큘럼", "url": "https://chufs2.hufs.ac.kr/chufs2/4426/subview.do" }
+          ]
+        },
+        "double": {
+          "pages": [
+            { "label": "학사정보 > 이중(부)전공", "url": "https://chufs2.hufs.ac.kr/chufs2/18902/subview.do" }
+          ],
+          "fallback_url": "https://chufs2.hufs.ac.kr/chufs2/18902/subview.do",
+          "note": "이수 규정은 있으나 신청 시기는 학부 페이지에서 찾지 못함."
+        }
+      }
+    }
+  ]
+}

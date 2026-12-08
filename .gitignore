@@ -1,0 +1,8 @@
+# 학교 홈페이지 원본 사본: 재배포하지 않음 (대조 근거로 로컬에만 보관)
+snapshots/
+# HUFS 글꼴: 사용 허락 확인 전이라 공개 저장소에 올리지 않음 (없으면 Noto Sans KR로 표시)
+web/fonts/
+dist/
+__pycache__/
+*.pyc
+.DS_Store

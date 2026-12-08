@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>원본 연결 오류 신고</title>
+<link rel="stylesheet" href="../tokens.css">
+<style>
+body{margin:0}
+a{color:#146E7A}a:hover{color:#0E525B}
+</style>
+</head>
+<body>
+<div style="width: 640px; height: 820px; box-sizing: border-box; padding: 40px; background: rgba(0, 43, 73, 0.55); display: flex; align-items: center; justify-content: center; font-family: HUFS, 'Apple SD Gothic Neo', sans-serif; font-weight: 500; color: #002B49">
+<form role="dialog" aria-modal="true" aria-labelledby="rp-title" style="width: 560px; box-sizing: border-box; background: #FFFFFF; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 id="rp-title" style="margin: 0; font-size: 22px; font-weight: 700">원본 연결 오류 신고</h1>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #3D4A55">개발자가 확인한 뒤 연결 주소를 갱신합니다.</p>
+</div>
+<a href="compare.html" aria-label="닫기" style="width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 22px; color: #3D4A55"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+</div>
+
+<dl style="margin: 0; padding: 14px 16px; background: #F6F6F3; border-radius: 10px; display: flex; flex-direction: column; gap: 8px; font-size: 14px">
+<div style="display: flex; gap: 12px"><dt style="width: 64px; flex-shrink: 0; color: #4A5A66">학과</dt><dd style="margin: 0; font-weight: 700">예시학과 C</dd></div>
+<div style="display: flex; gap: 12px"><dt style="width: 64px; flex-shrink: 0; color: #4A5A66">항목</dt><dd style="margin: 0; font-weight: 700">이중전공·부전공 신청 시기·정보</dd></div>
+<div style="display: flex; gap: 12px"><dt style="width: 64px; flex-shrink: 0; color: #4A5A66">연결 주소</dt><dd style="margin: 0; color: #3D4A55; word-break: break-all">https://www.hufs.ac.kr/</dd></div>
+</dl>
+
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px">
+<legend style="padding: 0; margin-bottom: 8px; font-size: 15px; font-weight: 700">어떤 문제가 있었나요?</legend>
+<label style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border: 1.5px solid #002B49; background: #E8EDF2; border-radius: 10px; font-size: 15px; cursor: pointer"><input type="radio" name="kind" checked style="width: 18px; height: 18px; accent-color: #146E7A; margin: 0">페이지가 열리지 않아요</label>
+<label style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border: 1px solid #DADAD3; border-radius: 10px; font-size: 15px; cursor: pointer"><input type="radio" name="kind" style="width: 18px; height: 18px; accent-color: #146E7A; margin: 0">다른 학과나 다른 페이지가 열려요</label>
+<label style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border: 1px solid #DADAD3; border-radius: 10px; font-size: 15px; cursor: pointer"><input type="radio" name="kind" style="width: 18px; height: 18px; accent-color: #146E7A; margin: 0">기타</label>
+</fieldset>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="rp-memo" style="font-size: 15px; font-weight: 700">자세한 내용 <span style="font-weight: 500; color: #4A5A66">(선택)</span></label>
+<textarea id="rp-memo" rows="3" placeholder="예: 링크를 누르면 404 오류 페이지가 나와요" style="box-sizing: border-box; width: 100%; padding: 12px 14px; border: 1px solid #A3A39A; border-radius: 10px; font-family: inherit; font-size: 15px; line-height: 1.5; color: #002B49; resize: vertical"></textarea>
+</div>
+
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #4A5A66">신고해도 보던 비교표와 선택한 학과는 그대로 남아 있어요.</p>
+
+<div style="display: flex; justify-content: flex-end; gap: 10px">
+<a href="compare.html" style="display: inline-flex; align-items: center; height: 48px; padding: 0 20px; border: 1px solid #DADAD3; border-radius: 10px; color: #002B49; font-size: 15px; font-weight: 700; text-decoration: none">취소</a>
+<a href="report-done.html" style="display: inline-flex; align-items: center; height: 48px; padding: 0 24px; background: #146E7A; border-radius: 10px; color: #FFFFFF; font-size: 15px; font-weight: 700; text-decoration: none">신고 보내기</a>
+</div>
+</form>
+</div>
+</body>
+</html>
