@@ -342,3 +342,9 @@ table.compare .question { position:static; }
   table.compare thead th:first-child { width:64px; }
   table.compare thead th:nth-child(2) { width:108px; }
 }
+
+table.compare th.group { vertical-align:middle; }
+table.compare tbody:not(:last-child) tr:last-child > *,
+table.compare tbody:not(:last-child) th.group { border-bottom:1px solid var(--line); }
+.detail-manager { display:grid; gap:16px; margin-bottom:20px; }
+.detail-manager .criteria select { max-width:100%; }

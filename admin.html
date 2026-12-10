@@ -66,6 +66,16 @@
           <h1>학과 정보 관리</h1>
           <p class="lead">칸을 골라 원본과 대조한 뒤 내용·근거·링크를 갱신합니다. 갱신 저장 전에는 원본 대조 확인이 필요해요.</p>
         </div>
+        <section class="card detail-manager" aria-labelledby="detail-title">
+          <h2 id="detail-title">세부 비교 항목</h2>
+          <div class="criteria">
+            <label>학과<select id="row-dept"></select></label>
+            <label>적용 학번<select id="row-year"></select></label>
+            <label>이수 구분<select id="row-track"></select></label>
+            <label>비교 항목<select id="row-item"></select></label>
+          </div>
+          <div id="edit-row"></div>
+        </section>
         <div class="admin-cols">
           <section class="list-col" aria-labelledby="grid-title">
             <div class="list-head"><h2 id="grid-title">학과 × 항목 상태</h2><p id="grid-sum"></p></div>
@@ -106,6 +116,7 @@
 <script src="data/departments.js"></script>
 <script src="data/changes.js"></script>
 <script src="js/store.js"></script>
+<script src="js/compare-rows.js"></script>
 <script src="js/admin.js"></script>
 </body>
 </html>

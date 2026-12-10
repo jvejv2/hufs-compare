@@ -6,6 +6,7 @@
 (function () {
   "use strict";
   const KEYS = {
+    rowEdits: "hufs.overlay.rows.v1",
     overlay: "hufs.overlay.v1",
     reports: "hufs.reports.v1",
     changeState: "hufs.changeState.v1",
@@ -57,7 +58,9 @@
     }
     const data = clone(window.BASE_DATA);
     const overlay = read(KEYS.overlay, {});
+    const rowEdits = read(KEYS.rowEdits, {});
     for (const d of data.departments || []) {
+      d.rowEdits = Object.assign({}, d.rowEdits, rowEdits[d.id]);
       const patch = overlay[d.id];
       if (!patch) continue;
       for (const key of Object.keys(patch)) {
@@ -75,6 +78,15 @@
     overlay[deptId][itemKey] = c;
     write(KEYS.overlay, overlay);
   }
+  function saveRow(deptId, key, cell) {
+    const edits = read(KEYS.rowEdits, {});
+    const rows = edits[deptId] || {};
+    if (cell) rows[key] = cell;
+    else delete rows[key];
+    edits[deptId] = rows;
+    write(KEYS.rowEdits, edits);
+  }
+
   function resetCell(deptId, itemKey) {
     const overlay = read(KEYS.overlay, {});
     if (overlay[deptId]) {
@@ -137,6 +149,7 @@
   function exportAll() {
     return {
       exported_at: new Date().toISOString(),
+      rowEdits: read(KEYS.rowEdits, {}),
       overlay: read(KEYS.overlay, {}),
       reports: read(KEYS.reports, []),
       changeState: read(KEYS.changeState, {}),
@@ -151,6 +164,7 @@
     STATUS_LABEL,
     loadData,
     saveCell,
+    saveRow,
     resetCell,
     addReport,
     listReports,

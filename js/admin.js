@@ -111,6 +111,7 @@
     data = Store.loadData();
     renderReports();
     renderGrid();
+    renderRowManager();
     renderChanges();
   }
 
@@ -146,7 +147,10 @@
       <p class="hint" style="margin-top:8px">신고된 연결 주소: <span class="url">${esc(r.url)}</span><br>접수 ${esc(fmt(r.created_at))}${
         r.resolved_at ? ` · 갱신 ${esc(fmt(r.resolved_at))} (${esc(r.resolved_by)})` : ""
       }</p></div>`;
-    renderEditor($("#edit-reports"), r.dept_id, r.item_key, r);
+    const row = CompareRows.rows.find(row => row.id === r.row_id && row.key === r.item_key);
+    const scope = row && CompareRows.cohorts.includes(r.year) && CompareRows.tracks.includes(r.track)
+      ? {row, year:r.year, track:r.track} : null;
+    renderEditor($("#edit-reports"), r.dept_id, r.item_key, r, scope);
   }
   $("#report-list").addEventListener("click", (e) => {
     const tr = e.target.closest("[data-rid]");
@@ -194,6 +198,24 @@
     if (p) p.focus();
   });
 
+  function renderRowManager() {
+    if (!$("#row-item").options.length) {
+      $("#row-dept").innerHTML = data.departments.map(d => `<option value="${esc(d.id)}">${esc(d.name)}</option>`).join("");
+      const options = values => values.map(v => `<option>${esc(v)}</option>`).join("");
+      $("#row-year").innerHTML = options(CompareRows.cohorts);
+      $("#row-track").innerHTML = options(CompareRows.tracks);
+      const groups = [...new Set(CompareRows.rows.map(row => row.group))];
+      $("#row-item").innerHTML = groups.map(group => `<optgroup label="${esc(group)}">${CompareRows.rows
+        .filter(row => row.group === group).map(row => `<option value="${esc(row.id)}">${esc(row.label)}</option>`).join("")}</optgroup>`).join("");
+    }
+    const row = CompareRows.rows.find(row => row.id === $("#row-item").value);
+    const scope = {row, year: $("#row-year").value, track: $("#row-track").value};
+    renderEditor($("#edit-row"), $("#row-dept").value, row.key, null, scope);
+  }
+  for (const select of document.querySelectorAll(".detail-manager select")) {
+    select.addEventListener("change", renderRowManager);
+  }
+
   // ---------- 갱신 패널 (신고 탭·관리 탭 공용) ----------
   const lines = (s) => s.split("\n").map((x) => x.trim()).filter(Boolean);
   const factsToText = (fs) =>
@@ -228,22 +250,26 @@
     });
   }
 
-  function renderEditor(box, deptId, itemKey, report) {
+  function renderEditor(box, deptId, itemKey, report, scope = null) {
     const d = dept(deptId);
     const it = item(itemKey);
-    const c = d.cells[itemKey];
+    const result = scope && CompareRows.answer(d, scope.row, scope.year, scope.track);
+    const c = result ? {
+      status: result.text ? result.cell.status : "unavailable",
+      summary: result.text, basis: result.cell.basis, _edited: result.edited
+    } : d.cells[itemKey];
     if (!c) {
       box.innerHTML = `<div class="edit-panel"><p class="err-text">학과·항목을 찾을 수 없어요.</p></div>`;
       return;
     }
     const b = c.basis || {};
     const src = b.sources || [];
-    const url = (report && report.url) || (src[0] || {}).url || d.home_url;
+    const url = (result && result.url) || (report && report.url) || (src[0] || {}).url || d.home_url;
     const show = c.status === "unavailable" ? "unavailable" : "verified";
     const id = (x) => `${box.id}-${x}`;
     const done = report && report.status === "갱신 완료";
     box.innerHTML = `<section class="edit-panel" aria-labelledby="${id("t")}">
-      <div><h2 id="${id("t")}">학과 정보·원본 링크 갱신</h2><p class="ctx-line">${esc(d.name)} · ${esc(it.label)} · 현재 <span class="st ${STATUS[c.status][1]}">${STATUS[c.status][0]}</span></p></div>
+      <div><h2 id="${id("t")}">학과 정보·원본 링크 갱신</h2><p class="ctx-line">${esc(d.name)} · ${scope ? esc([scope.row.label,scope.year,scope.track].join(" · ")) : esc(it.label)} · 현재 <span class="st ${STATUS[c.status][1]}">${STATUS[c.status][0]}</span></p></div>
       ${done ? `<p class="msg-ok" role="status">이 신고는 갱신 완료되었어요. 다시 고치려면 아래에서 저장하세요.</p>` : ""}
       <div class="step"><span><b>1단계</b> 원본 홈페이지에 직접 접속해 확인하세요</span>
         <a class="btn outline sm" id="${id("open")}" href="${esc(safeUrl(url))}" target="_blank" rel="noopener">현재 링크 열기 ↗</a></div>
@@ -257,19 +283,19 @@
           <div class="field"><label for="ed-applies">적용 기준</label><input id="ed-applies" value="${esc(b.applies || "")}" placeholder="예: 2025학번 이후"></div>
           <div class="field"><label for="ed-label">표시 근거</label><input id="ed-label" value="${esc(b.source_label || "")}" placeholder="예: 학과 홈페이지 › 졸업요건"></div>
         </div>
-        <details><summary>세부 내용 (태그·핵심 정보·과목·자세히·추가 근거)</summary>
+        ${scope ? "" : `<details><summary>세부 내용 (태그·핵심 정보·과목·자세히·추가 근거)</summary>
           <div class="field"><label for="ed-tags">태그 <span class="opt">(쉼표로 구분)</span></label><input id="ed-tags" value="${esc((c.tags || []).join(", "))}"></div>
           <div class="field"><label for="ed-facts">핵심 정보 <span class="opt">(한 줄에 "항목명: 값", 없으면 "항목명: 확인 불가 | 주소")</span></label><textarea id="ed-facts">${esc(factsToText(c.facts))}</textarea></div>
           <div class="field"><label for="ed-courses">과목 <span class="opt">(한 줄에 "과목명 | 학점 | 필수/선택")</span></label><textarea id="ed-courses">${esc(coursesToText(c.courses))}</textarea></div>
           <div class="field"><label for="ed-details">자세히 보기 <span class="opt">(한 줄에 하나)</span></label><textarea id="ed-details">${esc((c.details || []).join("\n"))}</textarea></div>
           <div class="field"><label for="ed-note">참고 문구</label><input id="ed-note" value="${esc(c.note || "")}"></div>
           <div class="field"><label for="ed-src2">추가 근거 <span class="opt">(한 줄에 "이름 | 주소")</span></label><textarea id="ed-src2">${esc(src.slice(1).map((s) => `${s.label} | ${s.url}`).join("\n"))}</textarea></div>
-        </details>
+        </details>`}
         <label class="check"><input type="checkbox" id="ed-confirm">원본 홈페이지에 직접 접속해 표시 내용과 링크 도착 페이지를 대조했어요</label>
         <p class="err-text" id="ed-err" role="alert"></p>
         <div class="dialog-actions"><button type="button" class="btn ghost" id="ed-cancel">취소</button>
           <button type="submit" class="btn" id="ed-save" disabled>갱신 저장</button></div>
-        <p class="save-note">저장하면 비교표의 내용과 링크가 함께 바뀌고, 원본 대조일이 오늘 날짜로 기록되며${report ? ", 이 신고는 ‘갱신 완료’가 돼요" : "요"}.${
+        <p class="save-note">${scope ? "선택한 학과·학번·이수 구분의 이 항목에만 적용돼요. " : ""}저장하면 비교표의 내용과 링크가 함께 바뀌고, 원본 대조일이 오늘 날짜로 기록되며${report ? ", 이 신고는 ‘갱신 완료’가 돼요" : "요"}.${
           c._edited ? ` <button type="button" class="link-btn" id="ed-revert">처음 수집 내용으로 되돌리기</button>` : ""
         }</p>
       </form></section>`.replace(/(id|for)="ed-/g, `$1="${box.id}-ed-`);
@@ -278,12 +304,13 @@
     const q = (s) => $(s.replace(/^#ed-/, `#${box.id}-ed-`), box);
     q("#ed-confirm").addEventListener("change", (e) => (q("#ed-save").disabled = !e.target.checked));
     q("#ed-url").addEventListener("input", (e) => (q("#" + id("open")).href = safeUrl(e.target.value.trim())));
-    q("#ed-cancel").addEventListener("click", () => renderEditor(box, deptId, itemKey, report));
+    q("#ed-cancel").addEventListener("click", () => renderEditor(box, deptId, itemKey, report, scope));
     const rv = q("#ed-revert");
     if (rv)
       rv.addEventListener("click", () =>
         twoStep(rv, "한 번 더 누르면 되돌려요", () => {
-          Store.resetCell(deptId, itemKey);
+          if (scope) Store.saveRow(deptId, CompareRows.editKey(scope.row.id, scope.year, scope.track), null);
+          else Store.resetCell(deptId, itemKey);
           refreshAll();
         })
       );
@@ -296,27 +323,31 @@
         const u = q("#ed-url").value.trim();
         if (!/^https?:\/\/[^\s]+$/.test(u)) throw new Error("원본 연결 주소는 http:// 또는 https:// 로 시작해야 해요.");
         const status = f.querySelector(`input[name="${id("show")}"]:checked`).value;
-        const facts = parseFacts(q("#ed-facts").value);
+        const facts = scope ? [] : parseFacts(q("#ed-facts").value);
         const summary = q("#ed-summary").value.trim();
         if (status === "verified" && !summary && !facts.length) throw new Error("‘확인한 정보 표시’에는 표시 내용이나 핵심 정보가 필요해요.");
         const label = q("#ed-label").value.trim() || "학과 홈페이지";
-        const cell = Object.assign({}, c, {
-          status,
-          summary,
-          tags: q("#ed-tags").value.split(",").map((x) => x.trim()).filter(Boolean),
-          facts,
-          courses: parseCourses(q("#ed-courses").value),
-          details: lines(q("#ed-details").value),
-          note: q("#ed-note").value.trim(),
-          basis: Object.assign({}, b, {
-            applies: q("#ed-applies").value.trim(),
-            source_label: label,
-            sources: [{ label, url: u }].concat(parseSources(q("#ed-src2").value)),
-            verified_at: today(),
-            verified_by: loggedIn(),
-          }),
+        const basis = Object.assign({}, b, {
+          applies: q("#ed-applies").value.trim(),
+          source_label: label,
+          sources: [{ label, url: u }].concat(scope ? src.slice(1) : parseSources(q("#ed-src2").value)),
+          verified_at: today(), verified_by: loggedIn(),
         });
-        Store.saveCell(deptId, itemKey, cell);
+        if (scope) {
+          Store.saveRow(deptId, CompareRows.editKey(scope.row.id, scope.year, scope.track), {status, summary, basis});
+        } else {
+          const cell = Object.assign({}, c, {
+            status,
+            summary,
+            tags: q("#ed-tags").value.split(",").map((x) => x.trim()).filter(Boolean),
+            facts,
+            courses: parseCourses(q("#ed-courses").value),
+            details: lines(q("#ed-details").value),
+            note: q("#ed-note").value.trim(),
+            basis,
+          });
+          Store.saveCell(deptId, itemKey, cell);
+        }
         if (report) Store.updateReport(report.id, { status: "갱신 완료", resolved_at: new Date().toISOString(), resolved_by: loggedIn() });
       } catch (ex) {
         err.textContent = ex.message;
