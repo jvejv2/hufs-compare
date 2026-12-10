@@ -348,3 +348,8 @@ table.compare tbody:not(:last-child) tr:last-child > *,
 table.compare tbody:not(:last-child) th.group { border-bottom:1px solid var(--line); }
 .detail-manager { display:grid; gap:16px; margin-bottom:20px; }
 .detail-manager .criteria select { max-width:100%; }
+
+#row-matrix td { padding:0; }
+.matrix-cell { display:block; width:100%; min-height:var(--touch); padding:14px; text-align:left; font:inherit; color:var(--navy); background:var(--surface); border:0; cursor:pointer; }
+.matrix-cell:hover, .matrix-cell[aria-pressed="true"] { background:var(--navy-tint); }
+.matrix-cell:focus-visible { outline-offset:-3px; }

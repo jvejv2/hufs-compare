@@ -246,7 +246,8 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
   await shot(a, "08_admin_manage.png");
 
   record("세부 항목 목록", "운영자가 모든 학생 비교 항목을 선택 가능", await a.locator("#row-item option").count() === rows.length);
-  await a.selectOption("#row-item","alternative");
+  await a.click('#row-matrix [data-dept="biz"][data-question="alternative"]');
+  record("표에서 편집", "각 학과·항목 칸을 직접 선택해 편집", await a.locator(".matrix-cell").count() === rows.length * 2 && await a.inputValue("#row-item") === "alternative" && await a.inputValue("#row-dept") === "biz");
   await a.check('#edit-row input[value="verified"]');
   await a.fill("#edit-row-ed-summary","시험용 대체 방법");
   await a.check("#edit-row-ed-confirm");
