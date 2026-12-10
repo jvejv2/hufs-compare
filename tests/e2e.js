@@ -48,24 +48,45 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
 
   // ---------- FR-01 / NFR-02 ----------
   const heads = await page.$$eval("table.compare thead .col-head .name", (x) => x.map((t) => t.textContent.trim()));
-  const rows = await page.$$eval("table.compare tbody th[scope=row]", (x) => x.map((t) => t.querySelector("span").textContent.trim()));
-  record("FR-01", "두 학과가 한 표에 병렬 표시 (열=학과, 행=5개 항목)", heads.join(",") === "경영학부,중국외교통상학부" && rows.length === 5, `열=${heads.join("/")} 행=${rows.join("/")}`);
-  const basis = await page.$$eval("table.compare tbody td", (tds) =>
-    tds.map((td) => !!(td.querySelector(".basis-line a[href], .basis-box a[href]") || td.querySelector("a.btn-unknown")))
-  );
-  record("NFR-01a", "모든 칸에 근거·원본 링크(또는 확인 불가 원본 링크)", basis.length === 10 && basis.every(Boolean), `${basis.filter(Boolean).length}/10칸`);
-  const diffRows = await page.$$eval("table.compare tbody tr", (trs) =>
-    trs.filter((tr) => tr.querySelector(".tag-basis")).map((tr) => ({ name: tr.querySelector("th span").textContent.trim(), boxes: tr.querySelectorAll(".basis-box").length }))
-  );
-  record("FR-01/A-1", "적용 기준이 다른 행에 '기준 다름' + 학과별 적용 기준 상자", diffRows.some((r) => r.name === "졸업 요건" && r.boxes === 2), diffRows.map((r) => `${r.name}(${r.boxes})`).join(", "));
-  const drafts = await page.$$eval("table.compare .tag-draft", (x) => x.length);
-  record("NFR-01d", "운영자 미대조 칸은 '원본 대조 전'으로 구분 표시", drafts === 9, `${drafts}칸`);
-  const noYear = !(await page.$("#year, select"));
-  record("범위", "제외 기능(학번 선택·검색·필터) 없음", noYear && !(await page.$('input[type=search]')), "");
+  const rows = await page.locator("tbody tr[data-row]").evaluateAll(trs => trs.map(tr => tr.dataset.row));
+  record("FR-01", "학과별 세부 질문 · 신청 자격, 선발 방식, 이수학점 순서", heads.join(",") === "경영학부,중국외교통상학부" && rows.slice(0,3).join() === "eligibility,selection,credits", heads.join("/"));
+  const cells = page.locator("table.compare tbody td");
+  record("NFR-01a", "모든 답변에 공식 원문 링크", await cells.count() === rows.length * 2 && await cells.evaluateAll(tds => tds.every(td => td.querySelector('a[target="_blank"][rel="noopener"]'))));
+  record("FR-01/A-1", "근거 기준이 다른 행에 기준 표시", await page.locator('[data-row="language"] .basis-box').count() === 2);
+  record("NFR-01d", "등록 자료 대조 상태 표시", await page.locator(".compare .tag-draft").count() > 0);
+  const headerFixed = await page.locator(".table-wrap").evaluate(box => {
+    const header = box.querySelector(".col-head").parentElement;
+    const top = header.getBoundingClientRect().top;
+    box.scrollTop = 260;
+    const stayed = box.scrollTop > 0 && Math.abs(header.getBoundingClientRect().top - top) < 2;
+    box.scrollTop = 0;
+    return stayed;
+  });
+  record("표 머리글", "세로 스크롤 중 학과명 고정", headerFixed);
+  await page.click(".interest-panel summary");
+  const interest = id => page.locator(`#interest-options input[value="${id}"]`);
+  const visibleIds = () => page.locator("tr[data-row]").evaluateAll(trs => trs.map(tr => tr.dataset.row).join());
+  for (const id of ["alternative","foreignClass","credits"]) await interest(id).check();
+  record("관심 항목", "다중 선택한 세 행만 표시", await visibleIds() === "credits,alternative,foreignClass");
+  await page.check("#diff-only");
+  record("복합 필터", "자료가 부족한 행은 차이만 보기에서도 유지", await visibleIds() === "credits,alternative,foreignClass" && await page.locator(".compare .btn-unknown").count() === 5);
+  await page.selectOption("#track","부전공");
+  record("이수 구분", "부전공 이수학점의 상한 차이 강조", await page.locator('[data-row="credits"] .different').count() === 2);
+  await interest("total").check();
+  await page.selectOption("#year","15~24학번");
+  record("학번", "학번 변경 시 졸업 총학점 갱신", /134학점/.test(await page.locator('[data-row="total"]').innerText()));
+  // 같은 값의 공백 차이는 숨기고, 비교 불가 행은 유지하는지 브라우저 메모리에서만 시험한다.
+  await page.evaluate(() => {
+    const double = window.BASE_DATA.departments[0].cells.double;
+    double.facts.push({label:"부전공",value:"21 학점"});
+  });
+  await page.selectOption("#year","25학번 이후");
+  record("동일 조건", "같은 21학점 행은 숨기고 선택한 나머지 행만 유지", await visibleIds() === "alternative,foreignClass,total");
+  await page.reload();
   await shot(page, "01_compare_2depts.png");
 
   // ---------- FR-02 / UC-02 ----------
-  const na = await page.$("a.btn-unknown");
+  const na = await page.$('[data-row="courses"] a.btn-unknown');
   const naHref = await na.getAttribute("href");
   const naAttr = [await na.getAttribute("target"), await na.getAttribute("rel"), await na.getAttribute("aria-label")];
   const [popup] = await Promise.all([ctx.waitForEvent("page"), na.click()]);
@@ -77,7 +98,7 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
     naAttr[0] === "_blank" && /noopener/.test(naAttr[1]) && /^확인 불가 — 경영학부 홈페이지에서 .+ 보기, 새 탭$/.test(naAttr[2]) && popupUrl === naHref && /biz\.hufs\.ac\.kr/.test(popupUrl),
     `${popupUrl} · "${naAttr[2]}"`);
   record("UC-02", "새 탭을 연 뒤에도 기존 탭의 학과 선택·비교표 유지", keep[0] === 2 && keep[1] === 2, `열 ${keep[0]}개, 칩 ${keep[1]}개`);
-  const subNa = await page.$$eval("dl.facts a.btn-unknown.sm", (x) => x.length);
+  const subNa = await page.$$eval("[data-row=period] a.btn-unknown", (x) => x.length);
   record("E-1", "세부 항목(신청 시기) 미확인 시 '확인 불가'+원본 링크", subNa === 2, `${subNa}곳`);
   const bad = await page.$$eval("table.compare tbody tr", (trs) => {
     const out = [];
@@ -90,7 +111,7 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
   record("NFR-01b", "각 칸의 링크가 해당 학과 도메인으로 연결", bad.length === 0, bad.length ? bad.join(" ") : "불일치 0건");
 
   // ---------- UC-04 신고 ----------
-  const trigger = 'td .unknown button[data-report]';
+  const trigger = '[data-row="courses"] td .unknown button[data-report]';
   await page.click(trigger);
   const dlg = await page.$('[role=dialog][aria-modal=true]');
   const ctxText = await page.textContent(".dialog .ctx");
@@ -142,8 +163,8 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
   const sel4 = await p3.$$eval(".chip", (x) => x.length);
   record("상한 3개", "3개 선택 후 4번째 학과는 고를 수 없음 (주소로 4개 줘도 3개만)", sel === 3 && t2Disabled && sel4 === 3, `선택 ${sel}개, 4번째 비활성 ${t2Disabled}`);
   const cols3 = await p3.$$eval("table.compare thead .name", (x) => x.length);
-  const rows3 = await p3.$$eval("table.compare tbody th[scope=row]", (x) => x.length);
-  record("NFR-02", "학과를 바꿔도 열=학과·행=항목 구조 유지", cols3 === 3 && rows3 === 5, `열 ${cols3}개 학과, 행 ${rows3}개`);
+  const rows3 = await p3.$$eval("table.compare tbody tr[data-row]", (x) => x.length);
+  record("NFR-02", "학과를 바꿔도 열=학과·행=항목 구조 유지", cols3 === 3 && rows3 === rows.length, `열 ${cols3}개 학과, 행 ${rows3}개`);
   await shot(p3, "04_compare_3depts.png");
   await p3.close();
 
@@ -203,8 +224,8 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
   await shot(a, "06_admin_reports.png");
 
   // 학생 화면 자동 갱신 (다른 탭 storage 이벤트)
-  await page.waitForFunction(() => !document.querySelector("table.compare tbody tr:nth-child(4) td:nth-child(2) a.btn-unknown"), null, { timeout: 5000 }).catch(() => {});
-  const cell = await page.$eval("table.compare tbody tr:nth-child(4) td:nth-child(2)", (td) => td.innerHTML);
+  await page.waitForFunction(() => !document.querySelector("table.compare tr[data-row=courses] td:first-of-type a.btn-unknown"), null, { timeout: 5000 }).catch(() => {});
+  const cell = await page.$eval("table.compare tr[data-row=courses] td:first-of-type", (td) => td.innerHTML);
   record("UC-03b", "운영자 저장 → 열려 있던 학생 화면이 자동 갱신 · 원본 대조일 표시", cell.includes(`원본 대조 ${todayDot}`) && !/btn-unknown/.test(cell), "");
   record("보안", "운영자 입력의 HTML이 실행되지 않고 글자로 표시", !(await page.$("table.compare img")) && cell.includes("&lt;img"), "");
   await shot(page, "07_student_after_update.png");

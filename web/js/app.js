@@ -92,59 +92,14 @@
   }
 
   // ---------- 비교표 (정상 흐름 4, A-1, E-1, E-3) ----------
-  function sourceUrl(d, c) {
-    return ((c.basis && c.basis.sources && c.basis.sources[0]) || {}).url || d.home_url;
-  }
   function unknownBlock(d, it, url, label) {
     const what = label || it.label;
     return `<div class="unknown">
         <a class="btn-unknown" href="${esc(safeUrl(url))}" target="_blank" rel="noopener" aria-label="확인 불가 — ${esc(d.name)} 홈페이지에서 ${esc(what)} 보기, 새 탭">확인 불가 <span class="go">학과 홈페이지에서 보기 ${ICON.ext}</span></a>
-        <p>통합 사이트에서 확인하지 못한 정보예요.</p>
+
         <button type="button" class="link-btn" data-report="${esc(d.id)}|${esc(it.key)}|${esc(url)}|${esc(label || "")}">연결이 안 되나요? 개발자에게 신고</button>
       </div>`;
   }
-  function basisLinks(b) {
-    return (b.sources || []).map((s) => ext(s.url, (b.sources.length > 1 ? s.label + " " : "") + "원본", `${s.label} 원본 보기, 새 탭`)).join(" · ");
-  }
-
-  function renderCell(d, it, diff) {
-    const c = d.cells[it.key];
-    const b = c.basis || {};
-    if (c.status === "unavailable") {
-      return `<div class="cell">${unknownBlock(d, it, sourceUrl(d, c))}${c.note ? `<p class="note">${esc(c.note)}</p>` : ""}</div>`;
-    }
-    let h = `<div class="cell">`;
-    if (c.summary) h += `<p>${esc(c.summary)}</p>`;
-    if (c.tags && c.tags.length) h += `<div class="tags">${c.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>`;
-    if (c.courses && c.courses.length) {
-      h += `<ul class="courses">${c.courses
-        .map((x) => `<li><span>${esc(x.name)}</span><span class="meta">${esc(x.credit == null ? "–" : x.credit)} · ${x.req === "필수" ? "<strong>필수</strong>" : esc(x.req || "–")}</span></li>`)
-        .join("")}</ul>`;
-    }
-    if (c.facts && c.facts.length) {
-      h += `<dl class="facts">${c.facts
-        .map((f) =>
-          f.unavailable
-            ? `<div><dt>${esc(f.label)}</dt><dd>${unknownBlock(d, it, f.url || d.home_url, f.label).replace('class="btn-unknown"', 'class="btn-unknown sm"')}</dd></div>`
-            : `<div><dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd></div>`
-        )
-        .join("")}</dl>`;
-    }
-    if (c.details && c.details.length) {
-      h += `<details class="more"><summary>자세히 보기 (${c.details.length})</summary><ul>${c.details.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>`;
-    }
-    if (c.note) h += `<p class="note">참고: ${esc(c.note)}</p>`;
-
-    const state = c.status === "verified" ? `원본 대조 ${esc(dot(b.verified_at))}` : `<span class="tag-draft">원본 대조 전</span>`;
-    if (diff) {
-      h += `<div class="basis-box"><div><b>적용 기준</b>${esc(b.applies || "-")}</div><div><b>근거</b>${esc(b.source_label || "-")} · ${basisLinks(b)}</div></div>
-            <div class="basis-line">${state} · 수집 ${esc(dot(b.collected_at))}</div>`;
-    } else {
-      h += `<div class="basis-line">${state} · <b>근거</b>${esc(b.source_label || "-")} · ${basisLinks(b)}</div>`;
-    }
-    return h + `</div>`;
-  }
-
   function colMeta(d) {
     const cells = data.items.map((it) => d.cells[it.key]).filter((c) => c.status !== "unavailable");
     const done = cells.filter((c) => c.status === "verified" && c.basis.verified_at);
@@ -154,14 +109,58 @@
     return `원본 대조 전 · 수집 ${esc(dot(collected))}`;
   }
 
-  function isDiff(depts, it) {
-    // '기준 다름': 운영자가 입력한 적용 기준 값이 학과 간에 서로 다른가만 비교 (해석은 하지 않음)
-    const vals = depts.map((d) => d.cells[it.key]).filter((c) => c.status !== "unavailable").map((c) => (c.basis.applies || "").trim());
-    return new Set(vals).size > 1;
+  const interests = new Set();
+  const {rows, cohorts, answer} = window.CompareRows;
+
+  function setupControls() {
+    $("#year").innerHTML = cohorts.map(y => `<option>${esc(y)}</option>`).join("");
+    $("#interest-options").innerHTML = rows.map(row =>
+      `<label><input type="checkbox" value="${esc(row.id)}">${esc(row.label)}</label>`).join("");
+    $("#compare-controls").addEventListener("change", e => {
+      if (e.target.closest("#interest-options")) {
+        if (e.target.checked) interests.add(e.target.value);
+        else interests.delete(e.target.value);
+      }
+      $("#interest-count").textContent = interests.size ? interests.size + "개 선택" : "전체";
+      renderTable();
+    });
+  }
+
+  function cellHtml(d, row, result, highlight, basisDiff) {
+    const {cell, text, sources, url} = result;
+    const b = cell.basis;
+    if (!text) return unknownBlock(d, row, url, row.label);
+    const details = [];
+    let short = text;
+    if (row.id === "courses" || row.id === "career") {
+      const entries = text.split(", ");
+      if (entries.length > 3) {
+        short = entries.slice(0,3).join(", ") + " 등";
+        details.push(text);
+      }
+    }
+    if (row.id === "eligibility" && text.includes(" · ")) {
+      const parts = text.split(" · ");
+      short = parts.slice(0,2).join(" · ");
+      details.push(...parts.slice(2));
+    }
+    if (row.id === "intro" && text.includes(". ")) {
+      short = text.split(". ")[0] + ".";
+      details.push(text.slice(short.length).trim());
+    }
+    if (["courses","intro","career","language"].includes(row.id)) {
+      details.push(...(cell.details || []).filter(v => row.id !== "language" || v.startsWith("외국어 인증")));
+    }
+    const links = sources.length ? sources.map(s => ext(s.url,s.label + " 원문")).join(" · ") : ext(url,"학과 홈페이지");
+    const state = cell.status === "verified" ? "원본 대조 " + esc(dot(b.verified_at)) : '<span class="tag-draft">원본 대조 전</span>';
+    return `<div class="cell"><strong class="answer${highlight ? " different" : ""}">${esc(short)}</strong>
+      ${details.length ? `<details class="more"><summary>자세히 보기</summary><ul>${details.map(v => `<li>${esc(v)}</li>`).join("")}</ul></details>` : ""}
+      <div class="${basisDiff ? "basis-box" : "basis-line"}">${state} · ${esc(b.applies || "적용 기준 미표시")}<br>${links}</div></div>`;
   }
 
   function renderTable() {
     const area = $("#table-area");
+    $("#compare-controls").hidden = selected.length < MIN;
     if (selected.length < MIN) {
       area.innerHTML = `<div class="empty"><strong style="color:var(--navy)">${selected.length ? "학과를 하나 더 추가해 주세요" : "비교할 학과를 골라 주세요"}</strong>
         <span>'학과 추가'에서 시범 운영 학과를 2~${MAX}개 고르면 같은 항목끼리 나란히 보여 드려요.</span></div>`;
@@ -179,23 +178,33 @@
     }
     data = fresh;
     const depts = selected.map(dept).filter(Boolean);
-    const w = Math.floor(84 / depts.length);
-    area.innerHTML = `<div class="table-wrap"><table class="compare">
-      <caption class="sr-only">선택한 학과 비교표 — 열은 학과, 행은 정보 항목</caption>
-      <thead><tr><th scope="col">비교 항목</th>${depts
-        .map(
-          (d) => `<th scope="col" style="width:${w}%"><div class="col-head"><span class="name">${esc(d.name)}</span>
-            <span class="meta">${colMeta(d)}</span>${ext(d.home_url, "학과 홈페이지 열기", `${d.name} 홈페이지 열기, 새 탭`)}</div></th>`
-        )
-        .join("")}</tr></thead>
-      <tbody>${data.items
-        .map((it) => {
-          const diff = isDiff(depts, it);
-          return `<tr><th scope="row"><div class="row-head"><span>${esc(it.label)}</span>${it.sub ? `<span class="sub">${esc(it.sub)}</span>` : ""}${
-            diff ? `<span class="tag-basis">기준 다름</span>` : ""
-          }</div></th>${depts.map((d) => `<td>${renderCell(d, it, diff)}</td>`).join("")}</tr>`;
-        })
-        .join("")}</tbody></table></div>`;
+    const year = $("#year").value;
+    const track = $("#track").value;
+    const diffOnly = $("#diff-only").checked;
+    const body = [];
+    for (const row of rows) {
+      if (interests.size && !interests.has(row.id)) continue;
+      const values = depts.map(d => answer(d,row,year,track));
+      const known = values.filter(v => v.comparison !== null);
+      const counts = new Map();
+      for (const v of known) counts.set(v.comparison,(counts.get(v.comparison) || 0) + 1);
+      if (diffOnly && known.length === depts.length && counts.size === 1) continue;
+      const basisDiff = new Set(known.map(v => v.cell.basis.applies)).size > 1;
+      body.push(`<tr data-row="${esc(row.id)}"><th class="group" scope="row">${esc(row.group)}</th>
+        <th class="question" scope="row"><span>${esc(row.label)}</span>${basisDiff ? '<span class="tag-basis">기준 다름</span>' : ""}</th>
+        ${values.map((v,i) => `<td>${cellHtml(depts[i],row,v,diffOnly && counts.size > 1 && counts.get(v.comparison) === 1,basisDiff)}</td>`).join("")}</tr>`);
+    }
+    $("#compare-status").textContent = `${year} · ${track} 기준 · ${body.length}개 항목 표시`;
+    if (!body.length) {
+      area.innerHTML = '<div class="empty">선택한 항목은 모든 학과의 조건이 같아요. 전체 값을 보려면 차이만 보기를 꺼 주세요.</div>';
+      return;
+    }
+    area.innerHTML = `<div class="table-wrap" tabindex="0" role="region" aria-label="학과 비교표 스크롤 영역"><table class="compare">
+      <caption class="sr-only">학과별 세부 조건 비교</caption>
+      <thead><tr><th scope="col">구분</th><th scope="col">비교 항목</th>${depts.map(d =>
+        `<th scope="col"><div class="col-head"><span class="name">${esc(d.name)}</span>
+        <span class="meta">${colMeta(d)}</span>${ext(d.home_url,"학과 홈페이지 열기")}</div></th>`).join("")}</tr></thead>
+      <tbody>${body.join("")}</tbody></table></div>`;
   }
 
   // ---------- 원본 연결 오류 신고 (UC-04) ----------
@@ -280,7 +289,8 @@
         <button type="button" class="btn" onclick="location.reload()">다시 시도</button></div>`;
       return;
     }
-    selected = readUrl().filter((id) => dept(id)).slice(0, MAX);
+    setupControls();
+    selected = [...new Set(readUrl())].filter((id) => dept(id)).slice(0, MAX);
     renderChips();
     renderTable();
 

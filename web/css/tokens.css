@@ -2,19 +2,6 @@
    HUFS 공식 컬러시스템 값(Green·Gray)과 로고 원본에서 추출한 Navy 값을 기준으로 함.
    역할: Navy = 메인(헤더·표 머리·강조 텍스트·선택 상태), Green = 포인트(버튼·링크·폼 컨트롤)만. */
 
-@font-face {
-  font-family: "HUFS";
-  src: url("../fonts/hufs-M.woff2") format("woff2");
-  font-weight: 400 600;
-  font-display: swap;
-}
-@font-face {
-  font-family: "HUFS";
-  src: url("../fonts/hufs-B.woff2") format("woff2");
-  font-weight: 700 900;
-  font-display: swap;
-}
-
 :root {
   /* 메인 */
   --navy: #002B49;          /* HUFS Navy (Pantone 7463C) — 메인 */

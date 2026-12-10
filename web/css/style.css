@@ -310,3 +310,35 @@ table.rows button.row-btn { all: unset; cursor: pointer; font-weight: var(--fw-b
   a.btn-unknown.sm { min-height: 44px; }
   .link-btn { min-height: 44px; }
 }
+
+.compare-controls[hidden] { display:none; }
+.compare-controls { display:grid; gap:14px; }
+.criteria, #interest-options { display:flex; flex-wrap:wrap; align-items:center; gap:8px 22px; }
+.criteria label, #interest-options label { display:inline-flex; gap:8px; align-items:center; min-height:var(--touch); cursor:pointer; }
+.criteria select { min-height:var(--touch); border:1px solid var(--border-input); border-radius:var(--radius-sm); padding:0 10px; background:var(--surface); color:var(--navy); font:inherit; }
+.diff-control { margin-inline-start:auto; font-weight:bold; }
+.diff-control input { appearance:none; width:40px; height:24px; border:1px solid var(--border-input); background:var(--gray); border-radius:20px; cursor:pointer; }
+.diff-control input::before { content:""; display:block; margin:2px; width:18px; height:18px; border-radius:50%; background:var(--surface); }
+.diff-control input:checked { background:var(--green); }
+.diff-control input:checked::before { transform:translateX(16px); }
+.interest-panel { border-top:1px solid var(--line); }
+.interest-panel summary { cursor:pointer; padding:12px 0; min-height:var(--touch); color:var(--navy); font-weight:bold; }
+#interest-count, #compare-status, .interest-panel legend { font-size:var(--fs-small); color:var(--text-muted); }
+#interest-count { margin-left:6px; }
+#compare-status, .scope-note { margin:0; }
+.scope-note { color:var(--text-muted); font-size:var(--fs-small); }
+.table-wrap { max-height:72vh; overflow:auto; }
+table.compare { table-layout:fixed; min-width:760px; }
+table.compare:has(thead th:nth-child(5)) { min-width:1000px; }
+table.compare thead th { position:sticky; top:0; z-index:3; }
+table.compare thead th:first-child { width:86px; z-index:4; }
+table.compare thead th:nth-child(2) { width:150px; }
+table.compare .question { position:static; }
+.question .tag-basis { display:table; margin-top:6px; }
+.answer { color:var(--navy); overflow-wrap:anywhere; }
+.answer.different { background:var(--basis-bg); padding:2px 4px; border-radius:4px; }
+@media(max-width:640px) {
+  .diff-control { margin-inline-start:0; }
+  table.compare thead th:first-child { width:64px; }
+  table.compare thead th:nth-child(2) { width:108px; }
+}
