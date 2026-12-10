@@ -100,8 +100,8 @@
         <button type="button" class="link-btn" data-report="${esc(d.id)}|${esc(it.key)}|${esc(url)}|${esc(label || "")}">연결이 안 되나요? 개발자에게 신고</button>
       </div>`;
   }
-  function colMeta(d) {
-    const cells = data.items.map((it) => d.cells[it.key]).filter((c) => c.status !== "unavailable");
+  function colMeta(d, year, track) {
+    const cells = rows.map(row => answer(d,row,year,track)).filter(result => result.text).map(result => result.cell);
     const done = cells.filter((c) => c.status === "verified" && c.basis.verified_at);
     const collected = cells.map((c) => c.basis.collected_at).filter(Boolean).sort().pop() || "";
     if (cells.length && done.length === cells.length) return `원본 대조 ${esc(dot(done.map((c) => c.basis.verified_at).sort()[0]))}`;
@@ -181,7 +181,8 @@
     const year = $("#year").value;
     const track = $("#track").value;
     const diffOnly = $("#diff-only").checked;
-    const body = [];
+    const groups = new Map();
+    let visibleCount = 0;
     for (const row of rows) {
       if (interests.size && !interests.has(row.id)) continue;
       const values = depts.map(d => answer(d,row,year,track));
@@ -190,12 +191,14 @@
       for (const v of known) counts.set(v.comparison,(counts.get(v.comparison) || 0) + 1);
       if (diffOnly && known.length === depts.length && counts.size === 1) continue;
       const basisDiff = new Set(known.map(v => v.cell.basis.applies)).size > 1;
-      body.push(`<tr data-row="${esc(row.id)}"><th class="group" scope="row">${esc(row.group)}</th>
+      if (!groups.has(row.group)) groups.set(row.group, []);
+      visibleCount++;
+      groups.get(row.group).push({id:row.id, cells:`
         <th class="question" scope="row"><span>${esc(row.label)}</span>${basisDiff ? '<span class="tag-basis">기준 다름</span>' : ""}</th>
-        ${values.map((v,i) => `<td>${cellHtml(depts[i],row,v,diffOnly && counts.size > 1 && counts.get(v.comparison) === 1,basisDiff)}</td>`).join("")}</tr>`);
+        ${values.map((v,i) => `<td>${cellHtml(depts[i],row,v,diffOnly && counts.size > 1 && counts.get(v.comparison) === 1,basisDiff)}</td>`).join("")}`});
     }
-    $("#compare-status").textContent = `${year} · ${track} 기준 · ${body.length}개 항목 표시`;
-    if (!body.length) {
+    $("#compare-status").textContent = `${year} · ${track} 기준 · ${visibleCount}개 항목 표시`;
+    if (!visibleCount) {
       area.innerHTML = '<div class="empty">선택한 항목은 모든 학과의 조건이 같아요. 전체 값을 보려면 차이만 보기를 꺼 주세요.</div>';
       return;
     }
@@ -203,8 +206,10 @@
       <caption class="sr-only">학과별 세부 조건 비교</caption>
       <thead><tr><th scope="col">구분</th><th scope="col">비교 항목</th>${depts.map(d =>
         `<th scope="col"><div class="col-head"><span class="name">${esc(d.name)}</span>
-        <span class="meta">${colMeta(d)}</span>${ext(d.home_url,"학과 홈페이지 열기")}</div></th>`).join("")}</tr></thead>
-      <tbody>${body.join("")}</tbody></table></div>`;
+        <span class="meta">${colMeta(d,year,track)}</span>${ext(d.home_url,"학과 홈페이지 열기")}</div></th>`).join("")}</tr></thead>
+      ${Array.from(groups, ([group, entries]) => `<tbody>${entries.map(({id, cells}, i) =>
+        `<tr data-row="${esc(id)}">${i === 0 ? `<th class="group" scope="rowgroup" rowspan="${entries.length}">${esc(group)}</th>` : ""}${cells}</tr>`
+      ).join("")}</tbody>`).join("")}</table></div>`;
   }
 
   // ---------- 원본 연결 오류 신고 (UC-04) ----------
@@ -226,7 +231,7 @@
     const d = dept(deptId);
     const it = data.items.find((x) => x.key === itemKey);
     opener = btn;
-    ctx = { dept_id: deptId, dept_name: d.name, item_key: itemKey, item_label: it.label + (sub ? ` (${sub})` : ""), url };
+    ctx = { row_id: btn.closest("tr").dataset.row, year: $("#year").value, track: $("#track").value, dept_id: deptId, dept_name: d.name, item_key: itemKey, item_label: it.label + (sub ? ` (${sub})` : ""), url };
     renderForm();
     document.addEventListener("keydown", dialogKeydown);
   }

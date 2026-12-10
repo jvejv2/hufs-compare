@@ -63,15 +63,19 @@
       .replace(/^최대(\d+학점)$/, "$1이하")
       .replace(/토익/g, "toeic").replace(/토플/g, "toefl");
   }
+  const tracks = ["이중전공", "부전공"];
+  const editKey = (id, year, track) => JSON.stringify([id, year, track]);
+
   function answer(dept, row, year, track) {
-    const cell = dept.cells[row.key];
-    let text = cell.status === "unavailable" ? "" : (row.read(cell,year,track) || "").trim();
+    const edit = dept.rowEdits?.[editKey(row.id, year, track)];
+    const cell = edit || dept.cells[row.key];
+    let text = cell.status === "unavailable" ? "" : ((edit ? edit.summary : row.read(cell,year,track)) || "").trim();
     if (/^(미확인|확인\s*불가)$/.test(text)) text = "";
     if (text && canonical(text) === "의무없음") text = "의무 없음";
-    const period = row.id === "period" && (fact(cell,track+" 시기") || fact(cell,"시기"));
+    const period = !edit && row.id === "period" && (fact(cell,track+" 시기") || fact(cell,"시기"));
     const sources = (cell.basis.sources || []).filter(s => /^https?:\/\//i.test(s.url));
     const url = (period && period.url) || sources[0]?.url || dept.home_url;
-    return {cell, text, url, sources, comparison: text ? canonical(text) : null};
+    return {cell, text, url, sources, edited: !!edit, comparison: text ? canonical(text) : null};
   }
-  window.CompareRows = {rows, cohorts, answer};
+  window.CompareRows = {rows, cohorts, tracks, answer, editKey};
 })();
