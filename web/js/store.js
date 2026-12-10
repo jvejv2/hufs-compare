@@ -52,6 +52,32 @@
   }
 
   /** forCompare=true: 비교표 그리기용 호출. ?simulate=fail 시연은 이때만 실패시킨다 (학과 칩은 남김). */
+  let publishedRows = {};
+  let publishedVersion = "{}";
+  async function refreshPublishedRows() {
+    if (location.protocol !== "https:") return false;
+    const url = "https://raw.githubusercontent.com/jvejv2/hufs-compare/main/web/data/published-rows.json";
+    try {
+      const response = await fetch(url + "?v=" + Date.now(), {cache:"no-store", signal:AbortSignal.timeout(8000)});
+      if (!response.ok) return false;
+      const version = await response.text();
+      if (version === publishedVersion) return false;
+      publishedRows = JSON.parse(version);
+      publishedVersion = version;
+      return true;
+    } catch {
+      return false;
+    }
+  }
+  window.addEventListener("pageshow", async () => {
+    async function refresh() {
+      if (!document.hidden && await refreshPublishedRows()) window.dispatchEvent(new Event("comparison-published"));
+    }
+    await refresh();
+    setInterval(refresh, 20000);
+    document.addEventListener("visibilitychange", refresh);
+  }, {once:true});
+
   function loadData(forCompare) {
     if (forCompare && new URLSearchParams(location.search).get("simulate") === "fail") {
       throw new Error("시연용 비교 실패: 데이터 형식 오류를 일부러 발생시켰습니다 (?simulate=fail).");
@@ -60,7 +86,11 @@
     const overlay = read(KEYS.overlay, {});
     const rowEdits = read(KEYS.rowEdits, {});
     for (const d of data.departments || []) {
-      d.rowEdits = Object.assign({}, d.rowEdits, rowEdits[d.id]);
+      d.rowEdits = Object.assign({}, d.rowEdits, publishedRows[d.id]);
+      for (const [key, local] of Object.entries(rowEdits[d.id] || {})) {
+        const shared = publishedRows[d.id]?.[key];
+        if (!shared || Date.parse(local.updated_at) > Date.parse(shared.updated_at)) d.rowEdits[key] = local;
+      }
       const patch = overlay[d.id];
       if (!patch) continue;
       for (const key of Object.keys(patch)) {
@@ -81,7 +111,7 @@
   function saveRow(deptId, key, cell) {
     const edits = read(KEYS.rowEdits, {});
     const rows = edits[deptId] || {};
-    if (cell) rows[key] = cell;
+    if (cell) rows[key] = {...cell, updated_at:new Date().toISOString()};
     else delete rows[key];
     edits[deptId] = rows;
     write(KEYS.rowEdits, edits);
@@ -163,6 +193,7 @@
   window.Store = {
     STATUS_LABEL,
     loadData,
+    refreshPublishedRows,
     saveCell,
     saveRow,
     resetCell,

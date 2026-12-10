@@ -199,6 +199,7 @@
   });
 
   function renderRowManager() {
+    data = Store.loadData();
     if (!$("#row-item").options.length) {
       $("#row-dept").innerHTML = data.departments.map(d => `<option value="${esc(d.id)}">${esc(d.name)}</option>`).join("");
       const options = values => values.map(v => `<option>${esc(v)}</option>`).join("");
@@ -274,6 +275,62 @@
     });
   }
 
+  async function publishFromSource(panel, scope, department, url) {
+    const output = $(".publish-status", panel);
+    const secret = $(".publish-token", panel);
+    const button = $(".publish-action", panel);
+    const token = secret.value.trim();
+    if (!/^https:\/\/[^/]+\.hufs\.ac\.kr(?=\/|$)/i.test(url) || !token) {
+      output.textContent = "한국외대 HTTPS 원문 주소와 GitHub 실행 토큰을 입력해 주세요.";
+      return;
+    }
+    secret.value = "";
+    button.disabled = true;
+    output.textContent = "원문 수집을 요청하는 중이에요.";
+    const root = "https://api.github.com/repos/jvejv2/hufs-compare/actions";
+    const headers = {Authorization:"Bearer " + token, Accept:"application/vnd.github+json",
+      "X-GitHub-Api-Version":"2026-03-10", "Content-Type":"application/json"};
+    try {
+      const {row, year, track} = scope;
+      const response = await fetch(root + "/workflows/publish-comparison.yml/dispatches", {
+        method:"POST", headers, body:JSON.stringify({ref:"main", return_run_details:true, inputs:{
+          url, year, track, dept:department.name, item:row.label, dept_id:department.id, row_id:row.id
+        }})
+      });
+      if (!response.ok) throw new Error("실행 요청이 거절됐어요. 저장소의 Actions 쓰기 권한을 확인해 주세요.");
+      const link = document.createElement("a");
+      link.href = "https://github.com/jvejv2/hufs-compare/actions/workflows/publish-comparison.yml";
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = "GitHub에서 실행 상태 보기";
+      output.textContent = "실행을 요청했어요. 완료되면 학생 화면에 표시돼요. ";
+      output.append(link);
+      if (response.status === 204) return;
+      const {workflow_run_id: runId} = await response.json();
+      if (!Number.isSafeInteger(runId)) return;
+      link.href = "https://github.com/jvejv2/hufs-compare/actions/runs/" + runId;
+      for (let attempt = 0; attempt < 50; attempt++) {
+        await new Promise(resolve => setTimeout(resolve, 6000));
+        const status = await fetch(root + "/runs/" + runId, {headers});
+        if (!status.ok) return;
+        const run = await status.json();
+        if (run.status !== "completed") continue;
+        if (run.conclusion !== "success") {
+          output.textContent = "자동 갱신에 실패했어요. ";
+          output.append(link);
+          return;
+        }
+        await Store.refreshPublishedRows();
+        output.textContent = "공개 데이터에 반영했어요. 학생 화면은 열 때와 열려 있는 동안 새 값을 불러와요.";
+        return;
+      }
+    } catch (error) {
+      output.textContent = error.message;
+    } finally {
+      button.disabled = false;
+    }
+  }
+
   function renderEditor(box, deptId, itemKey, report, scope = null) {
     const d = dept(deptId);
     const it = item(itemKey);
@@ -299,6 +356,12 @@
         <a class="btn outline sm" id="${id("open")}" href="${esc(safeUrl(url))}" target="_blank" rel="noopener">현재 링크 열기 ↗</a></div>
       <form id="${id("f")}" style="display:flex;flex-direction:column;gap:16px" novalidate>
         <div class="field"><label for="ed-url">원본 연결 주소</label><input id="ed-url" type="url" value="${esc(url)}" required></div>
+        ${scope && !report ? `<details><summary>AI로 원문 수집하고 공개 표 갱신</summary>
+          <p class="hint">위 원문 주소를 사용해 이 칸만 갱신해요. 추출한 값은 ‘원본 대조 전’으로 표시돼요.</p>
+          <label class="field">GitHub 실행 토큰<input class="publish-token" type="password" autocomplete="off"></label>
+          <button class="btn outline publish-action" type="button">원문 수집 및 공개 반영</button>
+          <p class="publish-status" role="status"></p>
+        </details>` : ""}
         <fieldset><legend>비교표 표시</legend><div class="radio-row">
           <label class="radio"><input type="radio" name="${id("show")}" value="verified"${show === "verified" ? " checked" : ""}>확인한 정보 표시</label>
           <label class="radio"><input type="radio" name="${id("show")}" value="unavailable"${show === "unavailable" ? " checked" : ""}>‘확인 불가’ 유지</label></div></fieldset>
@@ -326,6 +389,9 @@
 
     const f = $("#" + id("f"), box);
     const q = (s) => $(s.replace(/^#ed-/, `#${box.id}-ed-`), box);
+    const publish = $(".publish-action", box);
+    if (publish) publish.addEventListener("click", () =>
+      publishFromSource(box, scope, d, q("#ed-url").value.trim()));
     q("#ed-confirm").addEventListener("change", (e) => (q("#ed-save").disabled = !e.target.checked));
     q("#ed-url").addEventListener("input", (e) => (q("#" + id("open")).href = safeUrl(e.target.value.trim())));
     q("#ed-cancel").addEventListener("click", () => renderEditor(box, deptId, itemKey, report, scope));
@@ -472,6 +538,7 @@
   window.addEventListener("storage", (e) => {
     if (loggedIn() && e.key && e.key.startsWith("hufs.")) refreshAll();
   });
+
 
   showApp();
 })();

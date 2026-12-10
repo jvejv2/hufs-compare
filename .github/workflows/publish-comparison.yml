@@ -1,0 +1,56 @@
+name: 원문 수집 및 비교표 갱신
+on:
+  workflow_dispatch:
+    inputs:
+      url: {type: string, required: true}
+      dept: {type: string, required: true}
+      item: {type: string, required: true}
+      year: {type: string, required: true}
+      track: {type: string, required: true}
+      dept_id: {type: string, required: true}
+      row_id: {type: string, required: true}
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 -m pip install beautifulsoup4
+      - run: python3 crawler/publish_row.py "$RUNNER_TEMP/row.json"
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          SOURCE_URL: ${{ inputs.url }}
+          DEPT: ${{ inputs.dept }}
+          ITEM: ${{ inputs.item }}
+          YEAR: ${{ inputs.year }}
+          TRACK: ${{ inputs.track }}
+          DEPT_ID: ${{ inputs.dept_id }}
+          ROW_ID: ${{ inputs.row_id }}
+      - name: Publish the comparison cell
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4; do
+            git fetch origin main
+            git checkout --detach origin/main
+            python3 - "$RUNNER_TEMP/row.json" <<'PYTHON'
+          import json, pathlib, sys
+          patch = json.loads(pathlib.Path(sys.argv[1]).read_text())
+          path = pathlib.Path("web/data/published-rows.json")
+          rows = json.loads(path.read_text())
+          rows.setdefault(patch["dept"], {})[patch["key"]] = patch["row"]
+          path.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n")
+          PYTHON
+            git add web/data/published-rows.json
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Publish comparison cell from official source"
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 3
+          done
+          exit 1

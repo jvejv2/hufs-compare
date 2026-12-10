@@ -130,7 +130,7 @@
     const {cell, text, sources, url} = result;
     const b = cell.basis;
     if (!text) return unknownBlock(d, row, url, row.label);
-    const details = [];
+    const details = b.quote ? ["원문 인용 · " + b.quote] : [];
     let short = text;
     if (row.id === "courses" || row.id === "career") {
       const entries = text.split(", ");
@@ -332,6 +332,7 @@
       }
     });
     // 운영자가 다른 탭에서 갱신하면 비교표를 다시 그림 (같은 브라우저)
+    window.addEventListener("comparison-published", renderTable);
     window.addEventListener("storage", (e) => {
       if (e.key && e.key.startsWith("hufs.overlay")) renderTable();
     });
