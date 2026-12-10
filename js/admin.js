@@ -210,8 +210,32 @@
     }
     const row = CompareRows.rows.find(row => row.id === $("#row-item").value);
     const scope = {row, year: $("#row-year").value, track: $("#row-track").value};
+    const matrix = $("#row-matrix");
+    const bodies = [];
+    for (const group of $("#row-item").querySelectorAll("optgroup")) {
+      const lines = Array.from(group.children, (option, index) => {
+        const question = CompareRows.rows.find(r => r.id === option.value);
+        const cells = data.departments.map(d => {
+          const answer = CompareRows.answer(d, question, scope.year, scope.track);
+          const selected = d.id === $("#row-dept").value && question.id === row.id;
+          return `<td><button type="button" class="matrix-cell" data-dept="${esc(d.id)}" data-question="${esc(question.id)}" aria-pressed="${selected}" aria-label="${esc(d.name)} ${esc(question.label)} 수정">${esc(answer.text || "확인 불가")}</button></td>`;
+        });
+        const heading = index === 0 ? `<th class="group" scope="rowgroup" rowspan="${group.children.length}">${esc(group.label)}</th>` : "";
+        return `<tr>${heading}<th scope="row" class="question">${esc(question.label)}</th>${cells.join("")}</tr>`;
+      });
+      bodies.push(`<tbody>${lines.join("")}</tbody>`);
+    }
+    matrix.innerHTML = `<table class="compare"><caption class="sr-only">학과별 세부 항목 편집</caption><thead><tr><th scope="col">구분</th><th scope="col">비교 항목</th>${data.departments.map(d => `<th scope="col">${esc(d.name)}</th>`).join("")}</tr></thead>${bodies.join("")}</table>`;
     renderEditor($("#edit-row"), $("#row-dept").value, row.key, null, scope);
   }
+  $("#row-matrix").addEventListener("click", event => {
+    const cell = event.target.closest("button[data-question]");
+    if (!cell) return;
+    $("#row-dept").value = cell.dataset.dept;
+    $("#row-item").value = cell.dataset.question;
+    renderRowManager();
+    $("#edit-row-ed-summary").focus();
+  });
   for (const select of document.querySelectorAll(".detail-manager select")) {
     select.addEventListener("change", renderRowManager);
   }
