@@ -110,7 +110,32 @@
   }
 
   const interests = new Set();
-  const {rows, cohorts, answer} = window.CompareRows;
+  const {rows: sourceRows, cohorts, answer: readAnswer} = window.CompareRows;
+  const graduation = {id:"graduation", group:"졸업 요건", label:"전체 졸업요건"};
+  const graduationRows = sourceRows.filter(row => row.group === graduation.group);
+  const rows = sourceRows.flatMap(row => row === graduationRows[0] ? [graduation] :
+    row.group === graduation.group ? [] : [row]);
+
+  function answer(dept, row, year, track) {
+    if (row !== graduation) return readAnswer(dept, row, year, track);
+    const results = graduationRows.map(item => ({item, result:readAnswer(dept, item, year, track)}));
+    const known = results.filter(({result}) => result.text);
+    const entries = known.map(({item, result}) => item.label + " · " + result.text);
+    const details = results.flatMap(({item, result}) => result.text
+      ? [item.label + " · " + result.text + " (" + result.cell.basis.applies + ")",
+         ...(result.cell.basis.quote ? ["원문 인용 · " + result.cell.basis.quote] : [])]
+      : [item.label + " · 확인 불가"]);
+    const sources = [...new Map(known.flatMap(({result}) => result.sources)
+      .map(source => [source.label + "|" + source.url, source])).values()];
+    const original = dept.cells.graduation;
+    const applies = [...new Set(known.map(({result}) => result.cell.basis.applies).filter(Boolean))].join(" / ");
+    const text = entries.join(" / ");
+    return {
+      cell:{status:"unverified", basis:{applies}, details},
+      text, comparison:text || null, hasUnknown:known.length !== results.length,
+      url:original.basis.sources?.[0]?.url || dept.home_url, sources
+    };
+  }
 
   function setupControls() {
     $("#year").innerHTML = cohorts.map(y => `<option>${esc(y)}</option>`).join("");
@@ -132,6 +157,10 @@
     if (!text) return unknownBlock(d, row, url, row.label);
     const details = b.quote ? ["원문 인용 · " + b.quote] : [];
     let short = text;
+    if (row === graduation) {
+      short = cell.details.find(line => line.startsWith("학부 졸업 총학점 · ") && !line.endsWith("확인 불가")) || "졸업요건 요약";
+      details.push(...cell.details);
+    }
     if (row.id === "courses" || row.id === "career") {
       const entries = text.split(", ");
       if (entries.length > 3) {
@@ -189,7 +218,7 @@
       const known = values.filter(v => v.comparison !== null);
       const counts = new Map();
       for (const v of known) counts.set(v.comparison,(counts.get(v.comparison) || 0) + 1);
-      if (diffOnly && known.length === depts.length && counts.size === 1) continue;
+      if (diffOnly && !values.some(v => v.hasUnknown) && known.length === depts.length && counts.size === 1) continue;
       const basisDiff = new Set(known.map(v => v.cell.basis.applies)).size > 1;
       if (!groups.has(row.group)) groups.set(row.group, []);
       visibleCount++;
