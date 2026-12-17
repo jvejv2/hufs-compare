@@ -173,7 +173,7 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
   // ---------- 상한 3개 (학과 5개짜리 시험 데이터) ----------
   const p3 = await ctx.newPage();
   watch(p3);
-  await p3.route("**/data/departments.js", async (route) => {
+  await p3.route("**/data/departments.js*", async (route) => {
     const res = await route.fetch();
     let body = await res.text();
     body += `\n(function(){const D=window.BASE_DATA;const s=D.departments[1];["t1","t2","t3"].forEach((id,i)=>{const c=JSON.parse(JSON.stringify(s));c.id=id;c.name="시험학과"+(i+1);D.departments.push(c);});})();`;
