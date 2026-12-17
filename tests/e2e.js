@@ -90,9 +90,16 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
   await page.check("#diff-only");
   record("필터 후 병합", "동일 학점 제외 후 졸업 요건만 병합", await mergedGroups() && await page.locator(".compare tbody").count() === 1);
   record("복합 필터", "자료가 부족한 행은 차이만 보기에서도 유지", await visibleIds() === "graduation");
-  await page.selectOption("#track","부전공");
-  record("이수 구분", "부전공 이수학점의 상한 차이 강조", await page.locator('[data-row="credits"] .different').count() === 2);
   await page.uncheck("#diff-only");
+  const creditsMatch = (tab, selector, expected) => tab.locator(selector).evaluateAll(
+    (cells, value) => cells.length === 2 && cells.every(cell => cell.textContent === value), expected);
+  const studentCredits = '[data-row="credits"] .answer';
+  const recentDoubleCredits = await creditsMatch(page, studentCredits, "42학점");
+  await page.selectOption("#track","부전공");
+  const recentMinorCredits = await creditsMatch(page, studentCredits, "21학점");
+  record("학과별 참고 기준", "기존 부전공 안내와 학과 출처를 펼쳐 볼 수 있음",
+    await page.locator('[data-row="credits"] details li').filter({hasText:"42학점 미만"}).count() === 1 &&
+    await page.locator('[data-row="credits"] a[href*="biz.hufs.ac.kr"]').count() === 1);
   const cohortOptions = async (tab, selector) =>
     (await tab.locator(selector + " option").evaluateAll(options => options.map(option => option.value))).join("|");
   record("학생 적용 학번", "비교 화면에서 두 학번 구간만 선택 가능",
@@ -103,11 +110,11 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
   const recentCredits = await graduationCredits("126학점");
   await page.selectOption("#year","15~24학번");
   record("학번", "학번 변경 시 졸업 총학점 갱신", recentCredits && await graduationCredits("134학점"));
-  // 같은 값의 공백 차이는 숨기고, 비교 불가 행은 유지하는지 브라우저 메모리에서만 시험한다.
-  await page.evaluate(() => {
-    const double = window.BASE_DATA.departments[0].cells.double;
-    double.facts.push({label:"부전공",value:"21 학점"});
-  });
+  const previousMinorCredits = await creditsMatch(page, studentCredits, "21학점");
+  await page.selectOption("#track","이중전공");
+  record("공통 이수학점", "두 학번과 두 학과에서 이중 42학점, 부 21학점 표시",
+    recentDoubleCredits && recentMinorCredits && previousMinorCredits && await creditsMatch(page, studentCredits, "42학점"));
+  await page.selectOption("#track","부전공");
   await page.selectOption("#year","25학번 이후");
   await page.check("#diff-only");
   record("동일 조건", "같은 21학점 행은 숨기고 선택한 나머지 행만 유지", await visibleIds() === "graduation");
@@ -277,6 +284,12 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
   record("운영자 신청 방법", "관리 표가 학생과 같은 이중전공 신청 방법 표시",
     await a.locator('#row-matrix [data-question="method"]').evaluateAll(cells =>
       cells.length === 2 && cells.every(cell => cell.textContent === "종합정보시스템")));
+  const operatorCredits = '#row-matrix [data-question="credits"]';
+  const adminDoubleCredits = await creditsMatch(a, operatorCredits, "42학점");
+  await a.selectOption("#row-track", "부전공");
+  record("운영자 공통 이수학점", "학생표와 동일하게 두 학과의 이수학점 표시",
+    adminDoubleCredits && await creditsMatch(a, operatorCredits, "21학점"));
+  await a.selectOption("#row-track", "이중전공");
   const editRows = await a.evaluate(() => window.CompareRows.rows.length);
   record("세부 항목 목록", "운영자가 모든 학생 비교 항목을 선택 가능", await a.locator("#row-item option").count() === editRows);
   await a.click('#row-matrix [data-dept="biz"][data-question="graduation"]');
