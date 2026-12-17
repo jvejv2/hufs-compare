@@ -54,7 +54,7 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
   // ---------- FR-01 / NFR-02 ----------
   const heads = await page.$$eval("table.compare thead .col-head .name", (x) => x.map((t) => t.textContent.trim()));
   const rows = await page.locator("tbody tr[data-row]").evaluateAll(trs => trs.map(tr => tr.dataset.row));
-  record("FR-01", "학과별 세부 질문을 신청·이수 구분별로 배치", heads.join(",") === "경영학부,중국외교통상학부" && rows.slice(0,6).join() === "eligibility,selection,period,method,allocation,credits", heads.join("/"));
+  record("FR-01", "학과별 세부 질문을 신청·이수 구분별로 배치", heads.join(",") === "경영학부,중국외교통상학부" && rows.slice(0,5).join() === "eligibility,selection,period,method,credits", heads.join("/"));
   const mergedGroups = () => page.locator(".compare tbody").evaluateAll(groups => {
     const labels = groups.map(group => group.querySelector(".group")?.textContent);
     return new Set(labels).size === groups.length && groups.every(group =>
