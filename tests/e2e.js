@@ -85,8 +85,16 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
   await page.selectOption("#track","부전공");
   record("이수 구분", "부전공 이수학점의 상한 차이 강조", await page.locator('[data-row="credits"] .different').count() === 2);
   await page.uncheck("#diff-only");
+  const cohortOptions = async (tab, selector) =>
+    (await tab.locator(selector + " option").evaluateAll(options => options.map(option => option.value))).join("|");
+  record("학생 적용 학번", "비교 화면에서 두 학번 구간만 선택 가능",
+    await cohortOptions(page, "#year") === "25학번 이후|15~24학번");
+  const graduationCredits = async total =>
+    await page.locator('[data-row="graduation"] td').evaluateAll(
+      (cells, expected) => cells.length === 2 && cells.every(cell => cell.innerText.includes(expected)), total);
+  const recentCredits = await graduationCredits("126학점");
   await page.selectOption("#year","15~24학번");
-  record("학번", "학번 변경 시 졸업 총학점 갱신", /134학점/.test(await page.locator('[data-row="graduation"]').innerText()));
+  record("학번", "학번 변경 시 졸업 총학점 갱신", recentCredits && await graduationCredits("134학점"));
   // 같은 값의 공백 차이는 숨기고, 비교 불가 행은 유지하는지 브라우저 메모리에서만 시험한다.
   await page.evaluate(() => {
     const double = window.BASE_DATA.departments[0].cells.double;
@@ -256,6 +264,8 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
 
   record("운영자 교과과정 제거", "관리 상태표와 비교 항목 목록에서 교과과정 제외",
     await a.locator('#grid button[data-cell$="|curriculum"], #row-item option[value="courses"], #row-item option[value="requiredCourses"], #row-matrix button[data-question="courses"], #row-matrix button[data-question="requiredCourses"]').count() === 0);
+  record("운영자 적용 학번", "운영자 화면에서도 두 학번 구간만 선택 가능",
+    await cohortOptions(a, "#row-year") === "25학번 이후|15~24학번");
   const editRows = await a.evaluate(() => window.CompareRows.rows.length);
   record("세부 항목 목록", "운영자가 모든 학생 비교 항목을 선택 가능", await a.locator("#row-item option").count() === editRows);
   await a.click('#row-matrix [data-dept="biz"][data-question="graduation"]');
