@@ -1,10 +1,9 @@
 {
-  "_설명": "학과별로 5개 비교 항목의 원본 페이지를 지정한다. pages가 비어 있으면 해당 항목은 '확인 불가'이며 fallback_url로 연결한다. 크롤러는 robots.txt가 허용한 페이지만 가져온다.",
+  "_설명": "학과별로 4개 비교 항목의 원본 페이지를 지정한다. pages가 비어 있으면 해당 항목은 '확인 불가'이며 fallback_url로 연결한다. 크롤러는 robots.txt가 허용한 페이지만 가져온다.",
   "items": [
     { "key": "intro", "label": "학과 소개·인사말" },
     { "key": "career", "label": "졸업 후 진로" },
     { "key": "graduation", "label": "졸업 요건" },
-    { "key": "curriculum", "label": "주요 커리큘럼" },
     { "key": "double", "label": "이중전공·부전공 신청 시기와 정보" }
   ],
   "departments": [
@@ -30,11 +29,6 @@
           "pages": [
             { "label": "학사안내 > 졸업요건", "url": "https://biz.hufs.ac.kr/biz/7865/subview.do" }
           ]
-        },
-        "curriculum": {
-          "pages": [],
-          "fallback_url": "https://biz.hufs.ac.kr/biz/7858/subview.do",
-          "note": "경영학부(학부) 메뉴에서 교육과정 페이지를 찾지 못함. 사이트의 '교과과정' 메뉴는 경영대학원(MBA)용."
         },
         "double": {
           "pages": [
@@ -66,11 +60,6 @@
         "graduation": {
           "pages": [
             { "label": "학사정보 > 졸업요건(제1전공)", "url": "https://chufs2.hufs.ac.kr/chufs2/m03_s01.do" }
-          ]
-        },
-        "curriculum": {
-          "pages": [
-            { "label": "주요 커리큘럼", "url": "https://chufs2.hufs.ac.kr/chufs2/4426/subview.do" }
           ]
         },
         "double": {

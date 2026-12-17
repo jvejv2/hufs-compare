@@ -132,7 +132,7 @@
     if (!text) return unknownBlock(d, row, url, row.label);
     const details = b.quote ? ["원문 인용 · " + b.quote] : [];
     let short = text;
-    if (row.id === "courses" || row.id === "career") {
+    if (row.id === "career") {
       const entries = text.split(", ");
       if (entries.length > 3) {
         short = entries.slice(0,3).join(", ") + " 등";
@@ -148,7 +148,7 @@
       short = text.split(". ")[0] + ".";
       details.push(text.slice(short.length).trim());
     }
-    if (["courses","intro","career","language"].includes(row.id)) {
+    if (["intro","career","language"].includes(row.id)) {
       details.push(...(cell.details || []).filter(v => row.id !== "language" || v.startsWith("외국어 인증")));
     }
     const links = sources.length ? sources.map(s => ext(s.url,s.label + " 원문")).join(" · ") : ext(url,"학과 홈페이지");

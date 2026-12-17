@@ -98,8 +98,11 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
   await page.reload();
   await shot(page, "01_compare_2depts.png");
 
+  record("교과과정 제거", "비교표와 관심 항목에서 교과과정 제외", !rows.some(id => ["courses", "requiredCourses"].includes(id)) &&
+    await page.locator('#interest-options input[value="courses"], #interest-options input[value="requiredCourses"]').count() === 0);
+
   // ---------- FR-02 / UC-02 ----------
-  const na = await page.$('[data-row="courses"] a.btn-unknown');
+  const na = await page.$('[data-row="required"] a.btn-unknown');
   const naHref = await na.getAttribute("href");
   const naAttr = [await na.getAttribute("target"), await na.getAttribute("rel"), await na.getAttribute("aria-label")];
   const [popup] = await Promise.all([ctx.waitForEvent("page"), na.click()]);
@@ -124,19 +127,19 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
   record("NFR-01b", "각 칸의 링크가 해당 학과 또는 해당 학기 편람으로 연결", bad.length === 0, bad.length ? bad.join(" ") : "불일치 0건");
 
   // ---------- UC-04 신고 ----------
-  const trigger = '[data-row="courses"] td .unknown button[data-report]';
+  const trigger = '[data-row="required"] td .unknown button[data-report]';
   await page.click(trigger);
   const dlg = await page.$('[role=dialog][aria-modal=true]');
   const ctxText = await page.textContent(".dialog .ctx");
   const defKind = await page.$eval("input[name=kind]:checked", (x) => x.value);
   await page.check('input[name=kind][value="wrong_page"]');
-  await page.fill("#rp-memo", "<img src=x onerror=alert(1)> 시험: 교육과정이 아니라 학부 소개 페이지가 열려요.");
+  await page.fill("#rp-memo", "<img src=x onerror=alert(1)> 시험: 전공 필수 과목 안내 대신 학부 소개 페이지가 열려요.");
   await shot(page, "02_report_form.png", false);
   await page.click(".dialog button[type=submit]");
   const doneText = await page.textContent(".dialog");
   await shot(page, "03_report_done.png", false);
   record("UC-04", "신고 창(학과·항목·주소 자동) → 유형 선택·제출 → 접수 완료",
-    dlg && /경영학부/.test(ctxText) && /주요 커리큘럼/.test(ctxText) && /biz\.hufs\.ac\.kr/.test(ctxText) && defKind === "not_open" && /신고가 접수되었어요/.test(doneText),
+    dlg && /경영학부/.test(ctxText) && /전공 필수 과목/.test(ctxText) && /biz\.hufs\.ac\.kr/.test(ctxText) && defKind === "not_open" && /신고가 접수되었어요/.test(doneText),
     doneText.replace(/\s+/g, " ").trim().slice(0, 60));
   await page.click("#rd-back");
   const focusBack = await page.evaluate(() => document.activeElement && document.activeElement.matches("button[data-report]"));
@@ -213,7 +216,7 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
   const repRows = await a.$$eval("#report-list tbody tr", (x) => x.map((r) => r.textContent.replace(/\s+/g, " ")));
   const memo = await a.innerHTML("#report-memo");
   record("UC-05", "운영자 화면에서 학생 신고 확인 (학과·항목·유형·내용)",
-    repRows.length === 1 && /주요 커리큘럼/.test(repRows[0]) && /다른 학과나/.test(repRows[0]) && /접수/.test(repRows[0]) && memo.includes("&lt;img") && !(await a.$("#report-memo img")),
+    repRows.length === 1 && /전공 필수 과목/.test(repRows[0]) && /다른 학과나/.test(repRows[0]) && /접수/.test(repRows[0]) && memo.includes("&lt;img") && !(await a.$("#report-memo img")),
     repRows[0] && repRows[0].trim());
   const ed = (s) => `#edit-reports-ed-${s}`;
   const disabled0 = await a.$eval(ed("save"), (b) => b.disabled);
@@ -226,7 +229,7 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
   record("NFR-01c", "올바르지 않은 링크 저장 거부", /http/.test(em), em.trim());
   await a.fill(ed("url"), "https://biz.hufs.ac.kr/biz/7858/subview.do");
   await a.check('#edit-reports input[value="verified"]');
-  await a.fill(ed("summary"), "<img src=x onerror=alert(1)> 시험: 학부 교육과정 페이지는 확인하지 못했습니다.");
+  await a.fill(ed("summary"), "<img src=x onerror=alert(1)> 시험: 전공 필수 과목을 확인했습니다.");
   await a.fill(ed("applies"), "시험용 기준");
   await a.fill(ed("label"), "경영학부 › 소개");
   await a.click(ed("save"));
@@ -237,8 +240,8 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
   await shot(a, "06_admin_reports.png");
 
   // 학생 화면 자동 갱신 (다른 탭 storage 이벤트)
-  await page.waitForFunction(() => !document.querySelector("table.compare tr[data-row=courses] td:first-of-type a.btn-unknown"), null, { timeout: 5000 }).catch(() => {});
-  const cell = await page.$eval("table.compare tr[data-row=courses] td:first-of-type", (td) => td.innerHTML);
+  await page.waitForFunction(() => !document.querySelector("table.compare tr[data-row=required] td:first-of-type a.btn-unknown"), null, { timeout: 5000 }).catch(() => {});
+  const cell = await page.$eval("table.compare tr[data-row=required] td:first-of-type", (td) => td.innerHTML);
   record("UC-03b", "운영자 저장 → 열려 있던 학생 화면이 자동 갱신 · 원본 대조일 표시", cell.includes(`원본 대조 ${todayDot}`) && !/btn-unknown/.test(cell), "");
   record("보안", "운영자 입력의 HTML이 실행되지 않고 글자로 표시", !(await page.$("table.compare img")) && cell.includes("&lt;img"), "");
   await shot(page, "07_student_after_update.png");
@@ -251,6 +254,8 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
   record("UC-03c", "학과×항목 상태표에서 칸 선택 → 같은 갱신 패널", /원본 대조 완료 0/.test(grid) && /중국외교통상학부 · 졸업 요건/.test(panel), grid);
   await shot(a, "08_admin_manage.png");
 
+  record("운영자 교과과정 제거", "관리 상태표와 비교 항목 목록에서 교과과정 제외",
+    await a.locator('#grid button[data-cell$="|curriculum"], #row-item option[value="courses"], #row-item option[value="requiredCourses"], #row-matrix button[data-question="courses"], #row-matrix button[data-question="requiredCourses"]').count() === 0);
   const editRows = await a.evaluate(() => window.CompareRows.rows.length);
   record("세부 항목 목록", "운영자가 모든 학생 비교 항목을 선택 가능", await a.locator("#row-item option").count() === editRows);
   await a.click('#row-matrix [data-dept="biz"][data-question="graduation"]');
@@ -272,7 +277,7 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
   await a.click("#edit-row-ed-revert");
   await a.click("#edit-row-ed-revert");
   await page.waitForFunction(() => !document.querySelector('[data-row="graduation"] td:first-of-type')?.textContent.includes("시험용 대체 방법"));
-  record("세부 항목 복원", "선택한 기준의 수정만 취소", await a.inputValue("#edit-row-ed-summary") === "");
+  record("세부 항목 복원", "선택한 기준의 수정만 취소", /126학점/.test(await a.inputValue("#edit-row-ed-summary")));
   // 변경 후보 (시연)
   await a.click("#tab-changes");
   await a.click("#sim-check");
