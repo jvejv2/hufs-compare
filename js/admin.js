@@ -117,7 +117,7 @@
 
   // ---------- UC-05 신고 목록 ----------
   function renderReports() {
-    const list = Store.listReports().slice().reverse();
+    const list = Store.listReports().filter(report => report.item_key !== "curriculum" && report.row_id !== "requiredCourses").reverse();
     const open = list.filter((r) => r.status !== "갱신 완료").length;
     $("#cnt-reports").textContent = open;
     $("#tab-reports").setAttribute("aria-label", `오류 신고, 미처리 ${open}건`);
@@ -245,7 +245,6 @@
   const lines = (s) => s.split("\n").map((x) => x.trim()).filter(Boolean);
   const factsToText = (fs) =>
     (fs || []).map((f) => (f.unavailable ? `${f.label}: 확인 불가 | ${f.url || ""}` : `${f.label}: ${f.value}`)).join("\n");
-  const coursesToText = (cs) => (cs || []).map((c) => `${c.name} | ${c.credit == null ? "" : c.credit} | ${c.req || ""}`).join("\n");
 
   function parseFacts(s) {
     return lines(s).map((l) => {
@@ -259,12 +258,6 @@
         return { label, unavailable: true, url };
       }
       return { label, value: rest };
-    });
-  }
-  function parseCourses(s) {
-    return lines(s).map((l) => {
-      const [name, credit, req] = l.split("|").map((x) => (x || "").trim());
-      return { name, credit: credit === "" || credit == null ? null : isNaN(Number(credit)) ? credit : Number(credit), req: req || null };
     });
   }
   function parseSources(s) {
@@ -370,10 +363,9 @@
           <div class="field"><label for="ed-applies">적용 기준</label><input id="ed-applies" value="${esc(b.applies || "")}" placeholder="예: 2025학번 이후"></div>
           <div class="field"><label for="ed-label">표시 근거</label><input id="ed-label" value="${esc(b.source_label || "")}" placeholder="예: 학과 홈페이지 › 졸업요건"></div>
         </div>
-        ${scope ? "" : `<details><summary>세부 내용 (태그·핵심 정보·과목·자세히·추가 근거)</summary>
+        ${scope ? "" : `<details><summary>세부 내용 (태그·핵심 정보·자세히·추가 근거)</summary>
           <div class="field"><label for="ed-tags">태그 <span class="opt">(쉼표로 구분)</span></label><input id="ed-tags" value="${esc((c.tags || []).join(", "))}"></div>
           <div class="field"><label for="ed-facts">핵심 정보 <span class="opt">(한 줄에 "항목명: 값", 없으면 "항목명: 확인 불가 | 주소")</span></label><textarea id="ed-facts">${esc(factsToText(c.facts))}</textarea></div>
-          <div class="field"><label for="ed-courses">과목 <span class="opt">(한 줄에 "과목명 | 학점 | 필수/선택")</span></label><textarea id="ed-courses">${esc(coursesToText(c.courses))}</textarea></div>
           <div class="field"><label for="ed-details">자세히 보기 <span class="opt">(한 줄에 하나)</span></label><textarea id="ed-details">${esc((c.details || []).join("\n"))}</textarea></div>
           <div class="field"><label for="ed-note">참고 문구</label><input id="ed-note" value="${esc(c.note || "")}"></div>
           <div class="field"><label for="ed-src2">추가 근거 <span class="opt">(한 줄에 "이름 | 주소")</span></label><textarea id="ed-src2">${esc(src.slice(1).map((s) => `${s.label} | ${s.url}`).join("\n"))}</textarea></div>
@@ -431,7 +423,6 @@
             summary,
             tags: q("#ed-tags").value.split(",").map((x) => x.trim()).filter(Boolean),
             facts,
-            courses: parseCourses(q("#ed-courses").value),
             details: lines(q("#ed-details").value),
             note: q("#ed-note").value.trim(),
             basis,
@@ -457,7 +448,9 @@
   function renderChanges() {
     const info = window.CRAWL_CHANGES || {};
     $("#crawl-info").textContent = info.checked_at ? `마지막 실제 점검 ${fmt(info.checked_at)} (크롤러 실행 결과)` : "크롤러 실행 결과가 없어요.";
-    const list = Store.listChanges().slice().reverse();
+    const list = Store.listChanges()
+      .map(change => ({...change, items:(change.items || []).filter(key => key !== "curriculum")}))
+      .filter(change => change.items.length > 0).reverse();
     const pending = list.filter((c) => c.status === "pending").length;
     $("#cnt-changes").textContent = pending;
     $("#tab-changes").setAttribute("aria-label", `변경 후보, 검토 대기 ${pending}건`);

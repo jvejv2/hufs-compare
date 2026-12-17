@@ -56,11 +56,6 @@
   function graduationSource(id, group, label, key, read) {
     return {id, key, label, read};
   }
-  row("requiredCourses", "교과과정", "학번별 필수교과", "graduation", (c,y) =>
-    detail(c, "필수교과(" + y + "):").split(": ")[1]);
-  row("courses", "교과과정", "주요 개설 과목", "curriculum", c => c.summary ||
-    (c.courses || []).map(x => join(x.name, x.credit != null && x.credit+"학점", x.req)).join(", ") ||
-    (c.facts || []).filter(f => !f.unavailable && f.value).map(f => f.value).join(", "));
   row("intro", "학과 소개·진로", "학과 소개", "intro", c => c.summary);
   row("career", "학과 소개·진로", "졸업 후 진로", "career", c => join(c.summary, (c.tags || []).join(", ")));
   function canonical(text) {

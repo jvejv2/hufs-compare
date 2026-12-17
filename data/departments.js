@@ -3,7 +3,7 @@
  * - 내용은 crawler/crawl.py가 2026-12-09에 수집한 원본 사본(snapshots/)을 바탕으로 AI가 작성한 초안이다.
  * - status: "verified"(운영자가 원본과 대조 완료) | "unverified"(초안·원본 대조 전) | "unavailable"(원본에서 찾지 못함)
  * - 칸 내용 형식(모두 선택): summary(글), tags(진로 태그), facts([{label, value}] 또는 확인 불가 세부항목 {label, unavailable:true, url}),
- *   courses([{name, credit, req}]), details(접어 두는 세부 내용)
+ *   details(접어 두는 세부 내용)
  * - basis: applies(적용 기준), source_label(표시 근거: 원본 위치), sources(원본 링크), collected_at(수집일), verified_at/by(원본 대조일·대조자)
  * - 운영자 화면에서 고친 내용은 브라우저 저장소(localStorage)에 덮어쓰기로 저장되며, 이 파일은 바뀌지 않는다.
  * 학과를 추가할 때는 departments 배열에 같은 형식의 항목을 넣으면 된다(코드 수정 불필요).
@@ -14,7 +14,6 @@ window.BASE_DATA = {
     { key: "intro", label: "학과 소개·인사말" },
     { key: "career", label: "졸업 후 진로" },
     { key: "graduation", label: "졸업 요건" },
-    { key: "curriculum", label: "주요 커리큘럼", sub: "과목명 · 학점 · 필수/선택" },
     { key: "double", label: "이중전공·부전공 신청 시기·정보" }
   ],
   departments: [
@@ -77,16 +76,6 @@ window.BASE_DATA = {
             collected_at: "2026-12-09"
           },
           note: "원본 페이지 하단에 예시용 임시 문구(Lorem ipsum)가 남아 있음."
-        },
-        curriculum: {
-          status: "unavailable",
-          basis: {
-            applies: "",
-            source_label: "경영학부 홈페이지",
-            sources: [{ label: "경영학부 홈페이지", url: "https://biz.hufs.ac.kr/biz/7858/subview.do" }],
-            collected_at: "2026-12-09"
-          },
-          note: "학부 메뉴에서 교육과정 페이지를 찾지 못함. 사이트의 '교과과정' 메뉴는 경영대학원(MBA)용."
         },
         double: {
           status: "unverified",
@@ -171,27 +160,6 @@ window.BASE_DATA = {
             sources: [{ label: "졸업요건", url: "https://chufs2.hufs.ac.kr/chufs2/m03_s01.do" }],
             collected_at: "2026-12-09"
           }
-        },
-        curriculum: {
-          status: "unverified",
-          facts: [
-            { label: "기초", value: "초급중국어(1)(2), 중국역사의이해" },
-            { label: "중국학입문", value: "중국학개론(1)(2), 한중교류입문, 중국학독서세미나" },
-            { label: "언어", value: "중국어회화(1)(2), 실용중국어(1)(2), 시사중국어독해(1)(2), 중국통상중국어 등" },
-            { label: "경제", value: "현대중국경제론, 중국통상론, 중국통상법규연구, 중국빅데이터분석론 등" },
-            { label: "정치", value: "현대중국의국제관계, 중국의외교정책, 대만정치와양안관계 등" }
-          ],
-          details: [
-            "공통: 중국철학의이해, 중국사회문화연구, 중국법제도의이해, 중국현지조사연습 등",
-            "경제·정치 과목은 주로 2학년 이후에 배치"
-          ],
-          basis: {
-            applies: "적용 학년도 표시 없음",
-            source_label: "중국외교통상학부 › 학부소개 › 주요 커리큘럼",
-            sources: [{ label: "주요 커리큘럼", url: "https://chufs2.hufs.ac.kr/chufs2/4426/subview.do" }],
-            collected_at: "2026-12-09"
-          },
-          note: "원본 커리큘럼 표에 과목별 학점·필수 여부가 없음. 필수 과목은 졸업요건 페이지에 따로 안내."
         },
         double: {
           status: "unverified",
