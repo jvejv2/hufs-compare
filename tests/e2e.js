@@ -190,6 +190,25 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
   watch(expanded);
   await expanded.goto(`${BASE}/index.html?d=ellt,econ,somd`);
   const expandedNames = await expanded.locator(".compare .col-head .name").allTextContents();
+  record("41개 학과 공통 신청 정보", "두 학번과 이수 구분에 공통 신청 방법·학점·시기 적용", await expanded.evaluate(() => {
+    const {rows, cohorts, answer} = window.CompareRows;
+    const departments = window.Store.loadData().departments;
+    const expectedByTrack = {
+      "이중전공": ["종합정보시스템", "42학점", "최초: 5월 말·11월 말 / 변경: 5월 초·11월 초 (정확한 날짜는 공지 확인)"],
+      "부전공": ["종합정보시스템", "21학점", "7월 중순·1월 중순 (정확한 날짜는 공지 확인)"]
+    };
+    if (departments.length !== 41) return false;
+    return departments.every(dept => cohorts.every(year =>
+      Object.entries(expectedByTrack).every(([track, expected]) =>
+        ["method", "credits", "period"].every((id, index) => {
+          const result = answer(dept, rows.find(row => row.id === id), year, track);
+          return result.text === expected[index] &&
+            result.cell.basis.applies.includes("신청 자격 충족 시") &&
+            result.sources[0]?.url.includes("20260818_sugang_h1");
+        })
+      )
+    ));
+  }));
   record("서울캠퍼스 학과 확대", "새 학과를 비교하고, 미확인 학사정보는 공식 학과 링크로 안내",
     expandedNames.join(",") === "ELLT학과,경제학부,자유전공학부(서울)" &&
     await expanded.locator('[data-row="intro"] td .answer').count() === 3 &&
@@ -302,6 +321,13 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
   record("운영자 공통 이수학점", "학생표와 동일하게 두 학과의 이수학점 표시",
     adminDoubleCredits && await creditsMatch(a, operatorCredits, "21학점"));
   await a.selectOption("#row-track", "이중전공");
+  record("운영자 공통 신청 정보", "모든 학과의 공통 행이 운영자 화면에도 표시",
+    await a.locator('#row-matrix [data-question="method"]').evaluateAll(cells =>
+      cells.length === 41 && cells.every(cell => cell.textContent === "종합정보시스템")) &&
+    await a.locator('#row-matrix [data-question="credits"]').evaluateAll(cells =>
+      cells.length === 41 && cells.every(cell => cell.textContent === "42학점")) &&
+    await a.locator('#row-matrix [data-question="period"]').evaluateAll(cells =>
+      cells.length === 41 && cells.every(cell => cell.textContent.includes("11월 말"))));
   const editRows = await a.evaluate(() => window.CompareRows.rows.length);
   record("운영자 학과 확대", "41개 학과 관리 가능",
     await a.locator("#row-dept option").count() === 41 &&
