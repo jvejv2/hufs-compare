@@ -117,7 +117,9 @@
 
   // ---------- UC-05 신고 목록 ----------
   function renderReports() {
-    const list = Store.listReports().filter(report => report.item_key !== "curriculum" && report.row_id !== "requiredCourses").reverse();
+    const list = Store.listReports().filter(report =>
+      report.item_key !== "curriculum" && report.row_id !== "requiredCourses" &&
+      (!report.year || CompareRows.cohorts.includes(report.year))).reverse();
     const open = list.filter((r) => r.status !== "갱신 완료").length;
     $("#cnt-reports").textContent = open;
     $("#tab-reports").setAttribute("aria-label", `오류 신고, 미처리 ${open}건`);

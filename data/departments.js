@@ -144,7 +144,6 @@ window.BASE_DATA = {
         graduation: {
           status: "unverified",
           facts: [
-            { label: "14학번 이전", value: "총 134학점 · 이중전공 시 제1전공 54학점" },
             { label: "15~24학번", value: "총 134학점 · 이중전공 시 제1전공 54 + 이중전공 42학점" },
             { label: "25학번 이후", value: "총 126학점 · 이중전공 시 제1전공 42 + 이중전공 42학점" },
             { label: "공통", value: "경제·정치·공통 영역 7과목 필수, 중국어 FLEX 600 또는 HSK 6급 이상" }
@@ -155,7 +154,7 @@ window.BASE_DATA = {
             "특기자·중화권 유학생은 별도의 필수·수강금지 과목 규정 적용"
           ],
           basis: {
-            applies: "학번별 3개 기준 (14학번 이전 / 15~24학번 / 25학번 이후)",
+            applies: "학번별 기준 (15~24학번 / 25학번 이후)",
             source_label: "중국외교통상학부 › 학사정보 › 졸업요건",
             sources: [{ label: "졸업요건", url: "https://chufs2.hufs.ac.kr/chufs2/m03_s01.do" }],
             collected_at: "2026-12-09"
