@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700&display=swap">
   <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=20261218-single-dept">
 </head>
 <body>
 <div class="page">
@@ -64,32 +64,35 @@
       <section id="panel-manage" role="tabpanel" aria-labelledby="tab-manage" class="hidden">
         <div class="page-title">
           <h1>학과 정보 관리</h1>
-          <p class="lead">칸을 골라 원본과 대조한 뒤 내용·근거·링크를 갱신합니다. 갱신 저장 전에는 원본 대조 확인이 필요해요.</p>
+          <p class="lead">확인하거나 수정할 학과를 선택하세요.</p>
         </div>
         <section class="card detail-manager" aria-labelledby="detail-title">
-          <h2 id="detail-title">세부 비교 항목</h2>
+          <h2 id="detail-title">학과 선택</h2>
           <div class="criteria">
             <label>학과<select id="row-dept"></select></label>
-            <label>적용 학번<select id="row-year"></select></label>
-            <label>이수 구분<select id="row-track"></select></label>
-            <label>비교 항목<select id="row-item"></select></label>
           </div>
-          <p class="hint">수정할 칸을 누르면 아래에 편집창이 열려요.</p>
-          <div class="table-wrap" id="row-matrix"></div>
-          <div id="edit-row"></div>
-        </section>
-        <div class="admin-cols">
-          <section class="list-col" aria-labelledby="grid-title">
-            <div class="list-head"><h2 id="grid-title">학과 × 항목 상태</h2><p id="grid-sum"></p></div>
-            <div class="list-box" id="grid"></div>
-            <div class="card" style="padding:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-              <span class="hint" style="flex:1 1 200px">이 브라우저에 저장된 시연 데이터(갱신 내용·신고·처리 기록)</span>
-              <button type="button" class="btn outline sm" id="export">내보내기 (JSON 복사)</button>
-              <button type="button" class="btn ghost sm" id="reset">시연 데이터 초기화</button>
-              <div id="export-out" style="flex:1 1 100%"></div>
+          <p class="hint" id="department-prompt">학과를 선택하면 현재 내용과 원본을 확인하고 수정할 수 있어요.</p>
+          <div id="selected-dept" hidden>
+            <div class="criteria">
+              <label>적용 학번<select id="row-year"></select></label>
+              <label>이수 구분<select id="row-track"></select></label>
+              <label>항목<select id="row-item"></select></label>
             </div>
-          </section>
-          <div class="edit-col" id="edit-manage"></div>
+            <div class="table-wrap" id="row-matrix"></div>
+            <div id="edit-row"></div>
+            <details class="department-originals" id="source-records">
+              <summary>학과 원본 항목 관리</summary>
+              <p class="hint" id="grid-sum"></p>
+              <div class="list-box" id="grid"></div>
+              <div id="edit-manage"></div>
+            </details>
+          </div>
+        </section>
+        <div class="card" style="padding:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <span class="hint" style="flex:1 1 200px">이 브라우저에 저장된 시연 데이터(갱신 내용·신고·처리 기록)</span>
+          <button type="button" class="btn outline sm" id="export">내보내기 (JSON 복사)</button>
+          <button type="button" class="btn ghost sm" id="reset">시연 데이터 초기화</button>
+          <div id="export-out" style="flex:1 1 100%"></div>
         </div>
       </section>
 
@@ -119,6 +122,6 @@
 <script src="data/changes.js"></script>
 <script src="js/store.js"></script>
 <script src="js/compare-rows.js?v=20261218-common"></script>
-<script src="js/admin.js?v=e2a643e559"></script>
+<script src="js/admin.js?v=20261218-single-dept"></script>
 </body>
 </html>
