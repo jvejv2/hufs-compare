@@ -51,6 +51,14 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
     /비교할 학과를 골라/.test(empty) && /하나 더/.test(one) && (await page.$("table.compare")) && url.searchParams.get("d") === "biz,chufs2",
     `칩 ${chips.join("/")} · ?d=${url.searchParams.get("d")}`);
 
+  const doubleMethodsMatch = () => page.locator('[data-row="method"] .answer').evaluateAll(values =>
+    values.length === 2 && values.every(value => value.textContent === "종합정보시스템"));
+  const recentMethodMatches = await doubleMethodsMatch();
+  await page.selectOption("#year", "15~24학번");
+  record("이중전공 신청 방법", "두 학번 구간과 두 학과에서 신청 방법이 동일함",
+    recentMethodMatches && await doubleMethodsMatch());
+  await page.selectOption("#year", "25학번 이후");
+
   // ---------- FR-01 / NFR-02 ----------
   const heads = await page.$$eval("table.compare thead .col-head .name", (x) => x.map((t) => t.textContent.trim()));
   const rows = await page.locator("tbody tr[data-row]").evaluateAll(trs => trs.map(tr => tr.dataset.row));
@@ -266,6 +274,9 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
     await a.locator('#grid button[data-cell$="|curriculum"], #row-item option[value="courses"], #row-item option[value="requiredCourses"], #row-matrix button[data-question="courses"], #row-matrix button[data-question="requiredCourses"]').count() === 0);
   record("운영자 적용 학번", "운영자 화면에서도 두 학번 구간만 선택 가능",
     await cohortOptions(a, "#row-year") === "25학번 이후|15~24학번");
+  record("운영자 신청 방법", "관리 표가 학생과 같은 이중전공 신청 방법 표시",
+    await a.locator('#row-matrix [data-question="method"]').evaluateAll(cells =>
+      cells.length === 2 && cells.every(cell => cell.textContent === "종합정보시스템")));
   const editRows = await a.evaluate(() => window.CompareRows.rows.length);
   record("세부 항목 목록", "운영자가 모든 학생 비교 항목을 선택 가능", await a.locator("#row-item option").count() === editRows);
   await a.click('#row-matrix [data-dept="biz"][data-question="graduation"]');
