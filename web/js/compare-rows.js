@@ -40,15 +40,22 @@
   row("required", "전공 이수", "전공 필수 과목", "double", required);
   row("period", "전공 신청", "신청 시기", "double", (c,y,t) => value(c,t+" 시기") || value(c,"시기"));
   row("method", "전공 신청", "신청 방법", "double", (c,y,t) => value(c,t === "이중전공" ? "방법" : "부전공 신청 방법"));
-  row("exam", "졸업 요건", "졸업시험·논문 공통 기준", "graduation", () => "");
-  row("thesis", "졸업 요건", "졸업논문 필수 여부", "graduation", c => value(c,"졸업논문 필수 여부"));
-  row("alternative", "졸업 요건", "논문 대체 방법", "graduation", c => value(c,"논문 대체 방법"));
-  row("language", "졸업 요건", "공인어학성적 기준", "graduation", c =>
-    value(c,"외국어 인증") || part(value(c,"공통"), /,\s*(.+(?:FLEX|HSK).*)/));
-  row("foreignClass", "졸업 요건", "원어강의 의무", "graduation", c => value(c,"원어강의 의무"));
-  row("total", "졸업 요건", "학부 졸업 총학점", "graduation", (c,y) => part(value(c,y), /총\s*(\d+\s*학점)/));
-  row("gpa", "졸업 요건", "졸업 평점", "graduation", c => part(value(c,"학점·평점"), /총 평점\s*(.+)/));
-  row("registration", "졸업 요건", "등록 횟수", "graduation", c => value(c,"등록"));
+  row("graduation", "졸업 요건", "졸업요건", "graduation", c => c.summary);
+  // 기존 항목별 자료를 읽어 통합 졸업요건의 초기값으로 사용한다.
+  const graduationSources = [
+  graduationSource("exam", "졸업 요건", "졸업시험·논문 공통 기준", "graduation", () => ""),
+    graduationSource("thesis", "졸업 요건", "졸업논문 필수 여부", "graduation", c => value(c,"졸업논문 필수 여부")),
+    graduationSource("alternative", "졸업 요건", "논문 대체 방법", "graduation", c => value(c,"논문 대체 방법")),
+    graduationSource("language", "졸업 요건", "공인어학성적 기준", "graduation", c =>
+      value(c,"외국어 인증") || part(value(c,"공통"), /,\s*(.+(?:FLEX|HSK).*)/)),
+    graduationSource("foreignClass", "졸업 요건", "원어강의 의무", "graduation", c => value(c,"원어강의 의무")),
+    graduationSource("total", "졸업 요건", "학부 졸업 총학점", "graduation", (c,y) => part(value(c,y), /총\s*(\d+\s*학점)/)),
+    graduationSource("gpa", "졸업 요건", "졸업 평점", "graduation", c => part(value(c,"학점·평점"), /총 평점\s*(.+)/)),
+    graduationSource("registration", "졸업 요건", "등록 횟수", "graduation", c => value(c,"등록")),
+  ];
+  function graduationSource(id, group, label, key, read) {
+    return {id, key, label, read};
+  }
   row("requiredCourses", "교과과정", "학번별 필수교과", "graduation", (c,y) =>
     detail(c, "필수교과(" + y + "):").split(": ")[1]);
   row("courses", "교과과정", "주요 개설 과목", "curriculum", c => c.summary ||
@@ -98,6 +105,21 @@
   function answer(dept, row, year, track) {
     const edit = dept.rowEdits?.[editKey(row.id, year, track)];
     let cell = edit || dept.cells[row.key];
+    if (row.id === "graduation" && !edit && !cell.summary && !cell._edited && cell.status !== "unavailable") {
+      const results = graduationSources.map(source => ({source, answer:answer(dept, source, year, track)}))
+        .filter(entry => entry.answer.text);
+      const lines = results.map(({source, answer}) => {
+        if (source.id === "exam") return answer.text;
+        if (source.id === "total") return "졸업 총 " + answer.text;
+        if (source.id === "gpa") return "전체 평점평균 " + answer.text;
+        return source.label + " " + answer.text;
+      });
+      const sources = [...new Map(results.flatMap(entry => entry.answer.sources)
+        .map(source => [source.url + "|" + source.label, source])).values()];
+      const applies = [...new Set(results.map(entry => entry.answer.cell.basis.applies).filter(Boolean))].join(" / ");
+      cell = {...cell, summary:lines.join("\n"), status:"unverified",
+        basis:{...cell.basis, applies:applies || cell.basis.applies, sources:sources.length ? sources : cell.basis.sources}};
+    }
     let text = cell.status === "unavailable" ? "" : ((edit ? edit.summary : row.read(cell,year,track)) || "").trim();
     if (/^(미확인|확인\s*불가)$/.test(text)) text = "";
     if (!edit && !cell._edited && cell.status === "unverified" && !text) {
