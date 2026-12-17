@@ -23,6 +23,11 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
 (async () => {
   const browser = await chromium.launch();
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  async function mockExternal(context) {
+    await context.route("https://fonts.googleapis.com/**", r => r.fulfill({contentType:"text/css",body:""}));
+    await context.route("https://raw.githubusercontent.com/jvejv2/hufs-compare/main/web/data/published-rows.json*", r => r.fulfill({json:{}}));
+  }
+  await mockExternal(ctx);
   const errors = [];
   await ctx.route(/hufs\.ac\.kr/, (r) => r.fulfill({ status: 200, contentType: "text/html", body: "<title>학과 원본(시험용 가짜 응답)</title>" }));
   const watch = (p) => {
@@ -49,7 +54,7 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
   // ---------- FR-01 / NFR-02 ----------
   const heads = await page.$$eval("table.compare thead .col-head .name", (x) => x.map((t) => t.textContent.trim()));
   const rows = await page.locator("tbody tr[data-row]").evaluateAll(trs => trs.map(tr => tr.dataset.row));
-  record("FR-01", "학과별 세부 질문을 신청·이수 구분별로 배치", heads.join(",") === "경영학부,중국외교통상학부" && rows.slice(0,5).join() === "eligibility,selection,period,method,credits", heads.join("/"));
+  record("FR-01", "학과별 세부 질문을 신청·이수 구분별로 배치", heads.join(",") === "경영학부,중국외교통상학부" && rows.slice(0,6).join() === "eligibility,selection,period,method,allocation,credits", heads.join("/"));
   const mergedGroups = () => page.locator(".compare tbody").evaluateAll(groups => {
     const labels = groups.map(group => group.querySelector(".group")?.textContent);
     return new Set(labels).size === groups.length && groups.every(group =>
@@ -75,10 +80,11 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
   for (const id of ["alternative","foreignClass","credits"]) await interest(id).check();
   record("관심 항목", "다중 선택한 세 행만 표시", await visibleIds() === "credits,alternative,foreignClass");
   await page.check("#diff-only");
-  record("필터 후 병합", "두 필터 적용 후 남은 행만 병합", await mergedGroups() && await page.locator(".compare tbody").count() === 2);
-  record("복합 필터", "자료가 부족한 행은 차이만 보기에서도 유지", await visibleIds() === "credits,alternative,foreignClass" && await page.locator(".compare .btn-unknown").count() === 5);
+  record("필터 후 병합", "동일 학점 제외 후 졸업 요건만 병합", await mergedGroups() && await page.locator(".compare tbody").count() === 1);
+  record("복합 필터", "자료가 부족한 행은 차이만 보기에서도 유지", await visibleIds() === "alternative,foreignClass" && await page.locator(".compare .btn-unknown").count() === 4);
   await page.selectOption("#track","부전공");
   record("이수 구분", "부전공 이수학점의 상한 차이 강조", await page.locator('[data-row="credits"] .different').count() === 2);
+  await page.uncheck("#diff-only");
   await interest("total").check();
   await page.selectOption("#year","15~24학번");
   record("학번", "학번 변경 시 졸업 총학점 갱신", /134학점/.test(await page.locator('[data-row="total"]').innerText()));
@@ -88,7 +94,8 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
     double.facts.push({label:"부전공",value:"21 학점"});
   });
   await page.selectOption("#year","25학번 이후");
-  record("동일 조건", "같은 21학점 행은 숨기고 선택한 나머지 행만 유지", await visibleIds() === "alternative,foreignClass,total");
+  await page.check("#diff-only");
+  record("동일 조건", "같은 21학점 행은 숨기고 선택한 나머지 행만 유지", await visibleIds() === "alternative,foreignClass");
   await page.reload();
   await shot(page, "01_compare_2depts.png");
 
@@ -105,17 +112,18 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
     naAttr[0] === "_blank" && /noopener/.test(naAttr[1]) && /^확인 불가 — 경영학부 홈페이지에서 .+ 보기, 새 탭$/.test(naAttr[2]) && popupUrl === naHref && /biz\.hufs\.ac\.kr/.test(popupUrl),
     `${popupUrl} · "${naAttr[2]}"`);
   record("UC-02", "새 탭을 연 뒤에도 기존 탭의 학과 선택·비교표 유지", keep[0] === 2 && keep[1] === 2, `열 ${keep[0]}개, 칩 ${keep[1]}개`);
-  const subNa = await page.$$eval("[data-row=period] a.btn-unknown", (x) => x.length);
-  record("E-1", "세부 항목(신청 시기) 미확인 시 '확인 불가'+원본 링크", subNa === 2, `${subNa}곳`);
+  record("편람", "이중전공 최초·변경 일정과 편람 출처", await page.locator('[data-row=period] td').evaluateAll(cells => cells.length === 2 && cells.every(c => /11월 말/.test(c.innerText) && /11월 초/.test(c.innerText) && c.querySelector('a[href*="20260818_sugang_h1"]'))));
+  const subNa = await page.$$eval("[data-row=alternative] a.btn-unknown", (x) => x.length);
+  record("E-1", "세부 항목(논문 대체 방법) 미확인 시 '확인 불가'+원본 링크", subNa === 2, `${subNa}곳`);
   const bad = await page.$$eval("table.compare tbody tr", (trs) => {
     const out = [];
     trs.forEach((tr) => tr.querySelectorAll("td").forEach((td, i) => {
       const host = i === 0 ? "biz.hufs.ac.kr" : "chufs2.hufs.ac.kr";
-      td.querySelectorAll("a[href]").forEach((a) => { if (!a.href.includes(host)) out.push(a.href); });
+      td.querySelectorAll("a[href]").forEach((a) => { if (a.textContent.includes("수강편람") ? a.href !== "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1" : a.hostname !== host) out.push(a.href); });
     }));
     return out;
   });
-  record("NFR-01b", "각 칸의 링크가 해당 학과 도메인으로 연결", bad.length === 0, bad.length ? bad.join(" ") : "불일치 0건");
+  record("NFR-01b", "각 칸의 링크가 해당 학과 또는 해당 학기 편람으로 연결", bad.length === 0, bad.length ? bad.join(" ") : "불일치 0건");
 
   // ---------- UC-04 신고 ----------
   const trigger = '[data-row="courses"] td .unknown button[data-report]';
@@ -279,6 +287,7 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
   // ---------- 휴대전화 화면 ----------
   const m = await browser.newContext({ ...devices["iPhone 13"] });
   await m.route(/hufs\.ac\.kr/, (r) => r.fulfill({ status: 200, body: "ok" }));
+  await mockExternal(m);
   const mp = await m.newPage();
   watch(mp);
   await mp.goto(`${BASE}/index.html?d=biz,chufs2`);
