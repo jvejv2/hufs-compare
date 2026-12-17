@@ -69,7 +69,7 @@
   const tracks = ["이중전공", "부전공"];
   const editKey = (id, year, track) => JSON.stringify([id, year, track]);
 
-  // 학과별 자료에서 찾지 못한 항목만 서울 수강편람의 공통 기준으로 보완한다.
+  // 공통 항목이나 학과별 자료가 없는 항목은 서울 수강편람의 기준을 사용한다.
   function guide(dept, id, year, track) {
     if (!["biz","chufs2"].includes(dept.id) || !cohorts.includes(year) || !tracks.includes(track)) return;
     const minor = track === "부전공";
@@ -116,10 +116,17 @@
     }
     let text = cell.status === "unavailable" ? "" : ((edit ? edit.summary : row.read(cell,year,track)) || "").trim();
     if (/^(미확인|확인\s*불가)$/.test(text)) text = "";
-    const commonDoubleMethod = row.id === "method" && track === "이중전공";
-    if (!edit && !cell._edited && (commonDoubleMethod || (cell.status === "unverified" && !text))) {
+    const commonRule = row.id === "credits" || (row.id === "method" && track === "이중전공");
+    if (!edit && !cell._edited && (commonRule || (cell.status === "unverified" && !text))) {
       const supplement = guide(dept, row.id, year, track);
-      if (supplement) { cell = supplement; text = cell.summary; }
+      if (supplement) {
+        if (row.id === "credits" && text && canonical(text) !== canonical(supplement.summary)) {
+          supplement.details = ["학과 안내 · " + text];
+          supplement.basis.sources.push(...cell.basis.sources);
+        }
+        cell = supplement;
+        text = cell.summary;
+      }
     }
     if (text && canonical(text) === "의무없음") text = "의무 없음";
     const period = !edit && row.id === "period" && (fact(cell,track+" 시기") || fact(cell,"시기"));

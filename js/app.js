@@ -148,7 +148,7 @@
       short = text.split(". ")[0] + ".";
       details.push(text.slice(short.length).trim());
     }
-    if (["intro","career","language"].includes(row.id)) {
+    if (["intro","career","language","credits"].includes(row.id)) {
       details.push(...(cell.details || []).filter(v => row.id !== "language" || v.startsWith("외국어 인증")));
     }
     const links = sources.length ? sources.map(s => ext(s.url,s.label + " 원문")).join(" · ") : ext(url,"학과 홈페이지");
