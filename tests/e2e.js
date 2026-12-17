@@ -112,8 +112,7 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
     `${popupUrl} · "${naAttr[2]}"`);
   record("UC-02", "새 탭을 연 뒤에도 기존 탭의 학과 선택·비교표 유지", keep[0] === 2 && keep[1] === 2, `열 ${keep[0]}개, 칩 ${keep[1]}개`);
   record("편람", "이중전공 최초·변경 일정과 편람 출처", await page.locator('[data-row=period] td').evaluateAll(cells => cells.length === 2 && cells.every(c => /11월 말/.test(c.innerText) && /11월 초/.test(c.innerText) && c.querySelector('a[href*="20260818_sugang_h1"]'))));
-  const subNa = await page.locator('[data-row="graduation"] li').filter({hasText:"논문 대체 방법 · 확인 불가"}).count();
-  record("E-1", "세부 항목(논문 대체 방법) 미확인 시 '확인 불가'+원본 링크", subNa === 2, `${subNa}곳`);
+  record("졸업요건", "학생 화면의 졸업요건을 한 행으로 표시", await page.locator('[data-row="graduation"]').count() === 1 && !rows.includes("alternative"));
   const bad = await page.$$eval("table.compare tbody tr", (trs) => {
     const out = [];
     trs.forEach((tr) => tr.querySelectorAll("td").forEach((td, i) => {
@@ -254,25 +253,25 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
 
   const editRows = await a.evaluate(() => window.CompareRows.rows.length);
   record("세부 항목 목록", "운영자가 모든 학생 비교 항목을 선택 가능", await a.locator("#row-item option").count() === editRows);
-  await a.click('#row-matrix [data-dept="biz"][data-question="alternative"]');
-  record("표에서 편집", "각 학과·항목 칸을 직접 선택해 편집", await a.locator(".matrix-cell").count() === editRows * 2 && await a.inputValue("#row-item") === "alternative" && await a.inputValue("#row-dept") === "biz");
+  await a.click('#row-matrix [data-dept="biz"][data-question="graduation"]');
+  record("표에서 편집", "각 학과·항목 칸을 직접 선택해 편집", await a.locator(".matrix-cell").count() === editRows * 2 && await a.inputValue("#row-item") === "graduation" && await a.inputValue("#row-dept") === "biz");
   await a.check('#edit-row input[value="verified"]');
   await a.fill("#edit-row-ed-summary","시험용 대체 방법");
   await a.check("#edit-row-ed-confirm");
   await a.click("#edit-row-ed-save");
-  await page.locator('[data-row="graduation"] td').first().locator("li").filter({hasText:"시험용 대체 방법"}).waitFor({state:"attached"});
+  await page.locator('[data-row="graduation"] td').first().getByText("시험용 대체 방법",{exact:true}).waitFor();
   await a.reload();
   await a.click("#tab-manage");
-  await a.selectOption("#row-item","alternative");
+  await a.selectOption("#row-item","graduation");
   record("세부 항목 갱신", "관리자 저장값이 학생 표와 새로 연 관리자 화면에 반영", await a.inputValue("#edit-row-ed-summary") === "시험용 대체 방법");
   for (const [selector,value] of [["#year","15~24학번"],["#track","부전공"]]) {
     await page.selectOption(selector,value);
-    record("기준 분리 " + selector, "다른 조건의 같은 항목은 기존 값 유지", await page.locator('[data-row="alternative"] td:first-of-type li').count() === 1);
+    record("기준 분리 " + selector, "다른 조건의 같은 항목은 기존 값 유지", !(await page.locator('[data-row="graduation"] td:first-of-type').innerText()).includes("시험용 대체 방법"));
     await page.selectOption(selector,{index:0});
   }
   await a.click("#edit-row-ed-revert");
   await a.click("#edit-row-ed-revert");
-  await page.locator('[data-row="alternative"] td:first-of-type li').waitFor();
+  await page.waitForFunction(() => !document.querySelector('[data-row="graduation"] td:first-of-type')?.textContent.includes("시험용 대체 방법"));
   record("세부 항목 복원", "선택한 기준의 수정만 취소", await a.inputValue("#edit-row-ed-summary") === "");
   // 변경 후보 (시연)
   await a.click("#tab-changes");
