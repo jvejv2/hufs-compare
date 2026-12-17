@@ -81,7 +81,7 @@
         ["최초: 입학정원의 150% 이내 / 변경: 포기·미달 여석 내 배정 (학과별 세부 기준 확인 필요)", "79"],
       period: minor ? ["매년 7월 중순 · 1월 중순", "80"] :
         ["최초: 5월 말·11월 말 / 변경: 5월 초·11월 초 (정확한 날짜는 공지 확인)", "79"],
-      method: ["종합정보시스템 → 전공/교직관리", "79"],
+      method: [minor ? "종합정보시스템 → 전공/교직관리" : "종합정보시스템", "79"],
       credits: [minor ? "21학점" : "42학점", "79"],
       total: [recent ? "126학점" : "134학점", recent ? "14" : "15", year + " · 일반과정 제1전공 기준"],
       gpa: ["2.00 이상", "12", "전체 평점평균"],
@@ -116,7 +116,8 @@
     }
     let text = cell.status === "unavailable" ? "" : ((edit ? edit.summary : row.read(cell,year,track)) || "").trim();
     if (/^(미확인|확인\s*불가)$/.test(text)) text = "";
-    if (!edit && !cell._edited && cell.status === "unverified" && !text) {
+    const commonDoubleMethod = row.id === "method" && track === "이중전공";
+    if (!edit && !cell._edited && (commonDoubleMethod || (cell.status === "unverified" && !text))) {
       const supplement = guide(dept, row.id, year, track);
       if (supplement) { cell = supplement; text = cell.summary; }
     }
