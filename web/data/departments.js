@@ -1,6 +1,6 @@
 /*
  * 학과별 비교 데이터 (기본값).
- * - 내용은 crawler/crawl.py가 2026-12-09에 수집한 원본 사본(snapshots/)을 바탕으로 AI가 작성한 초안이다.
+ * - 학과 홈페이지와 학교의 공식 학과 소개를 바탕으로 작성한 초안이다.
  * - status: "verified"(운영자가 원본과 대조 완료) | "unverified"(초안·원본 대조 전) | "unavailable"(원본에서 찾지 못함)
  * - 칸 내용 형식(모두 선택): summary(글), tags(진로 태그), facts([{label, value}] 또는 확인 불가 세부항목 {label, unavailable:true, url}),
  *   details(접어 두는 세부 내용)
@@ -183,3 +183,65 @@ window.BASE_DATA = {
     }
   ]
 };
+
+
+// 학교 공식 학과 소개에 실린 서울캠퍼스 학과·학부. 두 기존 학과의 상세 자료는 위에 둔다.
+for (const [id, name, college, homeUrl, introUrl, intro, career] of [
+  ["ellt","ELLT학과","영어대학","https://ellt.hufs.ac.kr/","https://www.hufs.ac.kr/hufs/11224/subview.do","영어학과 언어공학을 함께 공부하며 영어 데이터를 분석하는 역량을 기른다."],
+  ["elc","영미문학·문화학과","영어대학","https://elc.hufs.ac.kr/","https://www.hufs.ac.kr/hufs/11224/subview.do","영어권 문학과 문화를 읽고 분석하며 비평적 사고와 영어 표현력을 기른다."],
+  ["eicc","영어통번역학과","영어대학","https://eicc.hufs.ac.kr/","https://www.hufs.ac.kr/hufs/11224/subview.do","영어 통역·번역과 함께 국제회의 및 글로벌 커뮤니케이션 실무를 배운다."],
+  ["hufsfr","프랑스어학부","서양어대학","https://hufsfr.hufs.ac.kr/","https://www.hufs.ac.kr/hufs/11225/subview.do","프랑스어 실력을 바탕으로 문학과 문화, 통번역, 프랑스·유럽연합 지역을 공부한다."],
+  ["deutsch","독일어과","서양어대학","https://deutsch.hufs.ac.kr/","https://www.hufs.ac.kr/hufs/11225/subview.do","독일어 의사소통 능력을 기르고 독일어권의 사회와 문화를 탐구한다."],
+  ["hufsrussia","노어과","서양어대학","https://hufsrussia.hufs.ac.kr/","https://www.hufs.ac.kr/hufs/11225/subview.do","러시아어를 배우고 러시아와 옛 소련 지역의 언어·문화·사회를 연구한다.","학교는 졸업생의 활동 분야로 공공기관, 국제통상, 교육·연구, 통번역, 언론 등을 소개한다."],
+  ["hufspain","스페인어과","서양어대학","https://hufspain.hufs.ac.kr/","https://www.hufs.ac.kr/hufs/11225/subview.do","스페인어를 배우고 스페인과 중남미의 문학, 역사, 사회 및 경제를 공부한다."],
+  ["italiano","이탈리아어과","서양어대학","https://italiano.hufs.ac.kr/","https://www.hufs.ac.kr/hufs/11225/subview.do","이탈리아어와 이탈리아의 문학, 예술, 지역 문화를 공부한다."],
+  ["portuguese","포르투갈어과","서양어대학","https://portuguese.hufs.ac.kr/","https://www.hufs.ac.kr/hufs/11225/subview.do","포르투갈어를 배우고 유럽, 중남미, 아프리카의 포르투갈어권을 연구한다.","졸업생은 제조업, 무역, 금융, 외교, 언론, 교육·연구 등에서 활동한다."],
+  ["neds","네덜란드어과","서양어대학","https://neds.hufs.ac.kr/","https://www.hufs.ac.kr/hufs/11225/subview.do","네덜란드어를 배우고 네덜란드와 벨기에 등 네덜란드어권의 문학·문화를 공부한다."],
+  ["scan","스칸디나비아어과","서양어대학","https://scan.hufs.ac.kr/","https://www.hufs.ac.kr/hufs/11225/subview.do","스칸디나비아 지역 언어와 북유럽의 문화·사회를 공부한다."],
+  ["malayindo","말레이·인도네시아어과","아시아언어문화대학","https://hufsmain.hufs.ac.kr/malayindo/index.do","https://www.hufs.ac.kr/hufs/11226/subview.do","말레이·인도네시아어를 배우고 인도네시아와 말레이시아를 중심으로 말레이권의 문학과 지역사회를 연구한다."],
+  ["arab","아랍어과","아시아언어문화대학","https://arab.hufs.ac.kr/","https://www.hufs.ac.kr/hufs/11226/subview.do","아랍어 회화·문법부터 아랍 문학과 중동 지역학까지 다룬다.","학교는 외교·공공기관, 언론, 기업, 항공, 통번역 등에서 활동하는 졸업생을 소개한다."],
+  ["thai","태국학과","아시아언어문화대학","https://thai.hufs.ac.kr/","https://www.hufs.ac.kr/hufs/11226/subview.do","태국어를 바탕으로 태국과 라오스의 언어와 사회·문화를 공부한다.","학교는 졸업생의 활동 분야로 한·태 통상, 외교, 문화 교류 등을 소개한다."],
+  ["vietnamese","베트남어과","아시아언어문화대학","https://vietnamese.hufs.ac.kr/","https://www.hufs.ac.kr/hufs/11226/subview.do","베트남어와 베트남의 사회·문화 및 한국과 베트남의 교류를 공부한다."],
+  ["india","인도어과","아시아언어문화대학","https://india.hufs.ac.kr/","https://www.hufs.ac.kr/hufs/11226/subview.do","힌디어를 중심으로 산스크리트어와 우르두어를 접하고 인도의 문학, 사회, 정치·경제를 공부한다."],
+  ["turkazeri","튀르키예·아제르바이잔학과","아시아언어문화대학","https://turkazeri.hufs.ac.kr/","https://www.hufs.ac.kr/hufs/11226/subview.do","튀르키예어와 아제르바이잔을 비롯한 투르크 문화권의 역사와 사회를 다룬다."],
+  ["iran","페르시아어·이란학과","아시아언어문화대학","https://iran.hufs.ac.kr/","https://www.hufs.ac.kr/hufs/11226/subview.do","페르시아어 실력을 기르고 이란 및 인접 지역의 정치·경제·문화를 공부한다."],
+  ["mongolian","몽골학과","아시아언어문화대학","https://mongolian.hufs.ac.kr/","https://www.hufs.ac.kr/hufs/11226/subview.do","2026년부터 몽골어과에서 개편됐다. 몽골어와 몽골의 경제, 사회, 역사, 외교 및 문화를 공부한다."],
+  ["chufs1","중국언어문화학부","중국학대학","https://chufs1.hufs.ac.kr/","https://www.hufs.ac.kr/hufs/11227/subview.do","중국어와 중국 문화에 더해 언어학, 문화 연구, 중국 관련 데이터 활용을 공부한다.","학교는 중국 연구·교육과 중국 진출 기업 등에서 활동하는 졸업생을 소개한다."],
+  ["hufsjp1","일본언어문화학부","일본학대학","https://hufsjp1.hufs.ac.kr/","https://www.hufs.ac.kr/hufs/11228/subview.do","일본어를 정밀하게 구사하는 능력을 기르고 일본의 언어와 문화를 인문학적으로 연구한다."],
+  ["hufsjp","융합일본지역학부","일본학대학","https://hufsjp.hufs.ac.kr/","https://www.hufs.ac.kr/hufs/11228/subview.do","일본어를 바탕으로 일본의 역사, 문화, 사회, 정치 및 경제를 종합적으로 다룬다."],
+  ["hufspol","정치외교학과","사회과학대학","https://hufspol.hufs.ac.kr/","https://www.hufs.ac.kr/hufs/11229/subview.do","국내 정치와 국제관계에서 나타나는 제도, 정책, 갈등을 사회과학적으로 분석한다."],
+  ["hufspa","행정학과","사회과학대학","https://hufspa.hufs.ac.kr/","https://www.hufs.ac.kr/hufs/11229/subview.do","행정학과 정책 분석을 공부하고 실제 정책 사례를 검토한다.","학교는 공공 부문, 기업, 법조, 언론 및 학계 등으로 진출한 졸업생을 소개한다."],
+  ["commu","미디어커뮤니케이션학부","사회과학대학","https://commu.hufs.ac.kr/","https://www.hufs.ac.kr/hufs/11229/subview.do","커뮤니케이션 이론을 바탕으로 언론, 광고·홍보, 영상, 방송을 공부한다.","학교 소개에서 언론, 광고·홍보, 영상·방송 등 미디어 산업 분야를 안내한다."],
+  ["iel","국제통상학과","상경대학","https://iel.hufs.ac.kr/","https://www.hufs.ac.kr/hufs/11230/subview.do","국제무역과 통상 정책·법규를 경제학과 법학의 관점에서 공부한다."],
+  ["econ","경제학부","상경대학","https://econ.hufs.ac.kr/","https://www.hufs.ac.kr/hufs/11230/subview.do","미시·거시경제 이론과 경제 분석 방법을 배우고 국내외 경제 문제에 적용한다."],
+  ["hufsee","영어교육과","사범대학","https://hufsee.hufs.ac.kr/","https://www.hufs.ac.kr/hufs/11232/subview.do","영어 실력과 교수 능력을 함께 기르며 영어 교육 현장에서 활용하는 수업 방법을 공부한다.","영어 교사와 영어교육 전문가를 양성한다."],
+  ["hufskle","한국어교육과","사범대학","https://hufskle.hufs.ac.kr/","https://www.hufs.ac.kr/hufs/11232/subview.do","중등학교의 국어교육과 외국인 학습자를 위한 한국어 교수법을 함께 공부한다.","학교는 중등 국어 교원과 외국인 대상 한국어 교사를 양성한다고 안내한다."],
+  ["fe","외국어교육학부(프랑스어교육전공)","사범대학","https://fe.hufs.ac.kr/","https://www.hufs.ac.kr/hufs/11232/subview.do","프랑스어와 프랑스어 교수법을 공부한다.","졸업생은 중등교육, 연구, 통번역, 언론 및 기업 등에서 활동한다."],
+  ["germanedu","외국어교육학부(독일어교육전공)","사범대학","https://germanedu.hufs.ac.kr/","https://www.hufs.ac.kr/hufs/11232/subview.do","교육학을 바탕으로 독일어, 독일어권 문화 및 독일어 교수법을 공부한다.","학교는 중등 독일어 교원과 독일어를 활용하는 사회·학문 분야를 진로로 안내한다."],
+  ["cle","외국어교육학부(중국어교육전공)","사범대학","https://cle.hufs.ac.kr/","https://www.hufs.ac.kr/hufs/11232/subview.do","중국어 구사 능력과 중국어 교수법을 기르며 수업 경연, 워크숍 등 교육 활동에 참여할 수 있다.","학교는 중등 중국어 교원 등 중국어교육 전문가를 양성한다고 안내한다."],
+  ["langai","Language & AI 융합학부","AI융합대학","https://langai.hufs.ac.kr/","https://www.hufs.ac.kr/hufs/11233/subview.do","언어를 과학적으로 이해하고 언어 자원을 처리하는 인공지능·언어공학을 공부한다."],
+  ["ssai","Social Science & AI 융합학부","AI융합대학","https://ssai.hufs.ac.kr/","https://www.hufs.ac.kr/hufs/11233/subview.do","사회과학과 지역학의 문제를 인공지능 및 빅데이터 분석 방법으로 다룬다."],
+  ["hufsdis","국제학부","서울캠퍼스","https://hufsdis.hufs.ac.kr/","https://www.hufs.ac.kr/hufs/11234/subview.do","국제관계, 국제개발협력 및 국제경제를 영어로 공부한다.","학교는 국제기구, 정부기관, 국내외 기업과 대학원 진학 등을 진로로 안내한다."],
+  ["ld","Language & Diplomacy학부","서울캠퍼스","https://ld.hufs.ac.kr/","https://www.hufs.ac.kr/hufs/11235/subview.do","외국어와 국제정치학, 경제학, 국제법 및 외교 실무를 함께 공부한다.","학교는 외교·국제관계 분야의 인재 양성을 교육 목표로 제시한다."],
+  ["lt","Language & Trade학부","서울캠퍼스","https://lt.hufs.ac.kr/","https://www.hufs.ac.kr/hufs/11236/subview.do","외국어를 바탕으로 국제무역, 금융, 회계, 통상법의 이론과 실무를 공부한다.","학교는 금융공기업, 다국적 기업, 회계 및 국가고시 분야를 안내한다."],
+  ["hufskfl","KFL학부","서울캠퍼스","https://hufskfl.hufs.ac.kr/","https://www.hufs.ac.kr/hufs/11237/subview.do","외국인 학생 대상 학부로 한국어교육과 한국어통번역 두 전공을 운영한다.","해외 현지 한국어교사와 한국어 통번역 전문가 양성을 목표로 한다."],
+  ["somd","자유전공학부(서울)","미네르바대학","https://somd.hufs.ac.kr/","https://www.hufs.ac.kr/hufs/14110/subview.do","2025학년도 신설 학부로 1학년 때 전공을 탐색하고 전공선택 또는 자율융합 트랙을 선택한다."]
+]) {
+  const profileSource = {label:"한국외대 학과 소개", url:introUrl};
+  const homeSource = {label:"학과 홈페이지", url:homeUrl};
+  const profile = summary => ({
+    status:"unverified",
+    summary,
+    basis:{applies:"학과 공통 소개", source_label:"학교 공식 학과 소개",
+      sources:[profileSource], collected_at:"2026-12-18"}
+  });
+  const pending = () => ({
+    status:"unavailable",
+    basis:{applies:"", source_label:"학과 원문 확인 필요", sources:[homeSource]}
+  });
+  window.BASE_DATA.departments.push({
+    id, name, college, campus:"서울", home_url:homeUrl,
+    cells:{intro:profile(intro), career:career ? profile(career) : pending(),
+      graduation:pending(), double:pending()}
+  });
+}

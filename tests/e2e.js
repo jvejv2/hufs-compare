@@ -185,7 +185,19 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
   record("UC-01b", "칩 ✕로 학과 빼기 → 2개 미만이면 표 대신 안내", /하나 더/.test(afterRemove) && new URL(page.url()).searchParams.get("d") === "biz", "");
   await page.goto(`${BASE}/index.html?d=biz,chufs2`);
 
-  // ---------- 상한 3개 (학과 5개짜리 시험 데이터) ----------
+  // ---------- 새 서울캠퍼스 학과 및 상한 3개 ----------
+  const expanded = await ctx.newPage();
+  watch(expanded);
+  await expanded.goto(`${BASE}/index.html?d=ellt,econ,somd`);
+  const expandedNames = await expanded.locator(".compare .col-head .name").allTextContents();
+  record("서울캠퍼스 학과 확대", "새 학과를 비교하고, 미확인 학사정보는 공식 학과 링크로 안내",
+    expandedNames.join(",") === "ELLT학과,경제학부,자유전공학부(서울)" &&
+    await expanded.locator('[data-row="intro"] td .answer').count() === 3 &&
+    await expanded.locator('[data-row="graduation"] td a.btn-unknown').count() === 3);
+  await expanded.click("#add-btn");
+  record("학과 목록", "서울캠퍼스 41개 학과·학부 제공",
+    await expanded.locator("#picker [data-toggle]").count() === 41);
+  await expanded.close();
   const p3 = await ctx.newPage();
   watch(p3);
   await p3.route("**/data/departments.js*", async (route) => {
@@ -282,18 +294,21 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
   record("운영자 적용 학번", "운영자 화면에서도 두 학번 구간만 선택 가능",
     await cohortOptions(a, "#row-year") === "25학번 이후|15~24학번");
   record("운영자 신청 방법", "관리 표가 학생과 같은 이중전공 신청 방법 표시",
-    await a.locator('#row-matrix [data-question="method"]').evaluateAll(cells =>
+    await a.locator('#row-matrix [data-question="method"]:is([data-dept="biz"], [data-dept="chufs2"])').evaluateAll(cells =>
       cells.length === 2 && cells.every(cell => cell.textContent === "종합정보시스템")));
-  const operatorCredits = '#row-matrix [data-question="credits"]';
+  const operatorCredits = '#row-matrix [data-question="credits"]:is([data-dept="biz"], [data-dept="chufs2"])';
   const adminDoubleCredits = await creditsMatch(a, operatorCredits, "42학점");
   await a.selectOption("#row-track", "부전공");
   record("운영자 공통 이수학점", "학생표와 동일하게 두 학과의 이수학점 표시",
     adminDoubleCredits && await creditsMatch(a, operatorCredits, "21학점"));
   await a.selectOption("#row-track", "이중전공");
   const editRows = await a.evaluate(() => window.CompareRows.rows.length);
+  record("운영자 학과 확대", "41개 학과 관리 가능",
+    await a.locator("#row-dept option").count() === 41 &&
+    await a.locator('#grid [data-cell="econ|intro"]').count() === 1);
   record("세부 항목 목록", "운영자가 모든 학생 비교 항목을 선택 가능", await a.locator("#row-item option").count() === editRows);
   await a.click('#row-matrix [data-dept="biz"][data-question="graduation"]');
-  record("표에서 편집", "각 학과·항목 칸을 직접 선택해 편집", await a.locator(".matrix-cell").count() === editRows * 2 && await a.inputValue("#row-item") === "graduation" && await a.inputValue("#row-dept") === "biz");
+  record("표에서 편집", "각 학과·항목 칸을 직접 선택해 편집", await a.locator(".matrix-cell").count() === editRows * 41 && await a.inputValue("#row-item") === "graduation" && await a.inputValue("#row-dept") === "biz");
   await a.check('#edit-row input[value="verified"]');
   await a.fill("#edit-row-ed-summary","시험용 대체 방법");
   await a.check("#edit-row-ed-confirm");

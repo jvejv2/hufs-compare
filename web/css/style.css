@@ -97,7 +97,7 @@ h2 { margin: 0; font-size: var(--fs-h2); font-weight: var(--fw-bold); color: var
   box-shadow: 0 12px 32px rgba(0, 30, 51, .14); padding: 8px;
 }
 .picker p { margin: 6px 10px 8px; font-size: var(--fs-small); color: var(--text-muted); }
-.picker ul { list-style: none; margin: 0; padding: 0; }
+.picker ul { list-style: none; margin: 0; padding: 0; max-height: min(50vh, 22rem); overflow-y: auto; }
 .picker li button {
   width: 100%; min-height: var(--touch); display: flex; align-items: center; justify-content: space-between; gap: 12px;
   padding: 8px 12px; border: 1px solid transparent; border-radius: var(--radius-sm); background: transparent;

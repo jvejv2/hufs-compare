@@ -70,6 +70,513 @@
           "note": "이수 규정은 있으나 신청 시기는 학부 페이지에서 찾지 못함."
         }
       }
+    },
+    {
+      "id": "ellt",
+      "name": "ELLT학과",
+      "college": "영어대학",
+      "campus": "서울",
+      "home_url": "https://ellt.hufs.ac.kr/",
+      "sources": {
+        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://ellt.hufs.ac.kr/" }] },
+        "career": { "pages": [], "fallback_url": "https://ellt.hufs.ac.kr/" },
+        "graduation": { "pages": [], "fallback_url": "https://ellt.hufs.ac.kr/" },
+        "double": { "pages": [], "fallback_url": "https://ellt.hufs.ac.kr/" }
+      }
+    },
+    {
+      "id": "elc",
+      "name": "영미문학·문화학과",
+      "college": "영어대학",
+      "campus": "서울",
+      "home_url": "https://elc.hufs.ac.kr/",
+      "sources": {
+        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://elc.hufs.ac.kr/" }] },
+        "career": { "pages": [], "fallback_url": "https://elc.hufs.ac.kr/" },
+        "graduation": { "pages": [], "fallback_url": "https://elc.hufs.ac.kr/" },
+        "double": { "pages": [], "fallback_url": "https://elc.hufs.ac.kr/" }
+      }
+    },
+    {
+      "id": "eicc",
+      "name": "영어통번역학과",
+      "college": "영어대학",
+      "campus": "서울",
+      "home_url": "https://eicc.hufs.ac.kr/",
+      "sources": {
+        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://eicc.hufs.ac.kr/" }] },
+        "career": { "pages": [], "fallback_url": "https://eicc.hufs.ac.kr/" },
+        "graduation": { "pages": [], "fallback_url": "https://eicc.hufs.ac.kr/" },
+        "double": { "pages": [], "fallback_url": "https://eicc.hufs.ac.kr/" }
+      }
+    },
+    {
+      "id": "hufsfr",
+      "name": "프랑스어학부",
+      "college": "서양어대학",
+      "campus": "서울",
+      "home_url": "https://hufsfr.hufs.ac.kr/",
+      "sources": {
+        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://hufsfr.hufs.ac.kr/" }] },
+        "career": { "pages": [], "fallback_url": "https://hufsfr.hufs.ac.kr/" },
+        "graduation": { "pages": [], "fallback_url": "https://hufsfr.hufs.ac.kr/" },
+        "double": { "pages": [], "fallback_url": "https://hufsfr.hufs.ac.kr/" }
+      }
+    },
+    {
+      "id": "deutsch",
+      "name": "독일어과",
+      "college": "서양어대학",
+      "campus": "서울",
+      "home_url": "https://deutsch.hufs.ac.kr/",
+      "sources": {
+        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://deutsch.hufs.ac.kr/" }] },
+        "career": { "pages": [], "fallback_url": "https://deutsch.hufs.ac.kr/" },
+        "graduation": { "pages": [], "fallback_url": "https://deutsch.hufs.ac.kr/" },
+        "double": { "pages": [], "fallback_url": "https://deutsch.hufs.ac.kr/" }
+      }
+    },
+    {
+      "id": "hufsrussia",
+      "name": "노어과",
+      "college": "서양어대학",
+      "campus": "서울",
+      "home_url": "https://hufsrussia.hufs.ac.kr/",
+      "sources": {
+        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://hufsrussia.hufs.ac.kr/" }] },
+        "career": { "pages": [], "fallback_url": "https://hufsrussia.hufs.ac.kr/" },
+        "graduation": { "pages": [], "fallback_url": "https://hufsrussia.hufs.ac.kr/" },
+        "double": { "pages": [], "fallback_url": "https://hufsrussia.hufs.ac.kr/" }
+      }
+    },
+    {
+      "id": "hufspain",
+      "name": "스페인어과",
+      "college": "서양어대학",
+      "campus": "서울",
+      "home_url": "https://hufspain.hufs.ac.kr/",
+      "sources": {
+        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://hufspain.hufs.ac.kr/" }] },
+        "career": { "pages": [], "fallback_url": "https://hufspain.hufs.ac.kr/" },
+        "graduation": { "pages": [], "fallback_url": "https://hufspain.hufs.ac.kr/" },
+        "double": { "pages": [], "fallback_url": "https://hufspain.hufs.ac.kr/" }
+      }
+    },
+    {
+      "id": "italiano",
+      "name": "이탈리아어과",
+      "college": "서양어대학",
+      "campus": "서울",
+      "home_url": "https://italiano.hufs.ac.kr/",
+      "sources": {
+        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://italiano.hufs.ac.kr/" }] },
+        "career": { "pages": [], "fallback_url": "https://italiano.hufs.ac.kr/" },
+        "graduation": { "pages": [], "fallback_url": "https://italiano.hufs.ac.kr/" },
+        "double": { "pages": [], "fallback_url": "https://italiano.hufs.ac.kr/" }
+      }
+    },
+    {
+      "id": "portuguese",
+      "name": "포르투갈어과",
+      "college": "서양어대학",
+      "campus": "서울",
+      "home_url": "https://portuguese.hufs.ac.kr/",
+      "sources": {
+        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://portuguese.hufs.ac.kr/" }] },
+        "career": { "pages": [], "fallback_url": "https://portuguese.hufs.ac.kr/" },
+        "graduation": { "pages": [], "fallback_url": "https://portuguese.hufs.ac.kr/" },
+        "double": { "pages": [], "fallback_url": "https://portuguese.hufs.ac.kr/" }
+      }
+    },
+    {
+      "id": "neds",
+      "name": "네덜란드어과",
+      "college": "서양어대학",
+      "campus": "서울",
+      "home_url": "https://neds.hufs.ac.kr/",
+      "sources": {
+        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://neds.hufs.ac.kr/" }] },
+        "career": { "pages": [], "fallback_url": "https://neds.hufs.ac.kr/" },
+        "graduation": { "pages": [], "fallback_url": "https://neds.hufs.ac.kr/" },
+        "double": { "pages": [], "fallback_url": "https://neds.hufs.ac.kr/" }
+      }
+    },
+    {
+      "id": "scan",
+      "name": "스칸디나비아어과",
+      "college": "서양어대학",
+      "campus": "서울",
+      "home_url": "https://scan.hufs.ac.kr/",
+      "sources": {
+        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://scan.hufs.ac.kr/" }] },
+        "career": { "pages": [], "fallback_url": "https://scan.hufs.ac.kr/" },
+        "graduation": { "pages": [], "fallback_url": "https://scan.hufs.ac.kr/" },
+        "double": { "pages": [], "fallback_url": "https://scan.hufs.ac.kr/" }
+      }
+    },
+    {
+      "id": "malayindo",
+      "name": "말레이·인도네시아어과",
+      "college": "아시아언어문화대학",
+      "campus": "서울",
+      "home_url": "https://hufsmain.hufs.ac.kr/malayindo/index.do",
+      "sources": {
+        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://hufsmain.hufs.ac.kr/malayindo/index.do" }] },
+        "career": { "pages": [], "fallback_url": "https://hufsmain.hufs.ac.kr/malayindo/index.do" },
+        "graduation": { "pages": [], "fallback_url": "https://hufsmain.hufs.ac.kr/malayindo/index.do" },
+        "double": { "pages": [], "fallback_url": "https://hufsmain.hufs.ac.kr/malayindo/index.do" }
+      }
+    },
+    {
+      "id": "arab",
+      "name": "아랍어과",
+      "college": "아시아언어문화대학",
+      "campus": "서울",
+      "home_url": "https://arab.hufs.ac.kr/",
+      "sources": {
+        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://arab.hufs.ac.kr/" }] },
+        "career": { "pages": [], "fallback_url": "https://arab.hufs.ac.kr/" },
+        "graduation": { "pages": [], "fallback_url": "https://arab.hufs.ac.kr/" },
+        "double": { "pages": [], "fallback_url": "https://arab.hufs.ac.kr/" }
+      }
+    },
+    {
+      "id": "thai",
+      "name": "태국학과",
+      "college": "아시아언어문화대학",
+      "campus": "서울",
+      "home_url": "https://thai.hufs.ac.kr/",
+      "sources": {
+        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://thai.hufs.ac.kr/" }] },
+        "career": { "pages": [], "fallback_url": "https://thai.hufs.ac.kr/" },
+        "graduation": { "pages": [], "fallback_url": "https://thai.hufs.ac.kr/" },
+        "double": { "pages": [], "fallback_url": "https://thai.hufs.ac.kr/" }
+      }
+    },
+    {
+      "id": "vietnamese",
+      "name": "베트남어과",
+      "college": "아시아언어문화대학",
+      "campus": "서울",
+      "home_url": "https://vietnamese.hufs.ac.kr/",
+      "sources": {
+        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://vietnamese.hufs.ac.kr/" }] },
+        "career": { "pages": [], "fallback_url": "https://vietnamese.hufs.ac.kr/" },
+        "graduation": { "pages": [], "fallback_url": "https://vietnamese.hufs.ac.kr/" },
+        "double": { "pages": [], "fallback_url": "https://vietnamese.hufs.ac.kr/" }
+      }
+    },
+    {
+      "id": "india",
+      "name": "인도어과",
+      "college": "아시아언어문화대학",
+      "campus": "서울",
+      "home_url": "https://india.hufs.ac.kr/",
+      "sources": {
+        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://india.hufs.ac.kr/" }] },
+        "career": { "pages": [], "fallback_url": "https://india.hufs.ac.kr/" },
+        "graduation": { "pages": [], "fallback_url": "https://india.hufs.ac.kr/" },
+        "double": { "pages": [], "fallback_url": "https://india.hufs.ac.kr/" }
+      }
+    },
+    {
+      "id": "turkazeri",
+      "name": "튀르키예·아제르바이잔학과",
+      "college": "아시아언어문화대학",
+      "campus": "서울",
+      "home_url": "https://turkazeri.hufs.ac.kr/",
+      "sources": {
+        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://turkazeri.hufs.ac.kr/" }] },
+        "career": { "pages": [], "fallback_url": "https://turkazeri.hufs.ac.kr/" },
+        "graduation": { "pages": [], "fallback_url": "https://turkazeri.hufs.ac.kr/" },
+        "double": { "pages": [], "fallback_url": "https://turkazeri.hufs.ac.kr/" }
+      }
+    },
+    {
+      "id": "iran",
+      "name": "페르시아어·이란학과",
+      "college": "아시아언어문화대학",
+      "campus": "서울",
+      "home_url": "https://iran.hufs.ac.kr/",
+      "sources": {
+        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://iran.hufs.ac.kr/" }] },
+        "career": { "pages": [], "fallback_url": "https://iran.hufs.ac.kr/" },
+        "graduation": { "pages": [], "fallback_url": "https://iran.hufs.ac.kr/" },
+        "double": { "pages": [], "fallback_url": "https://iran.hufs.ac.kr/" }
+      }
+    },
+    {
+      "id": "mongolian",
+      "name": "몽골학과",
+      "college": "아시아언어문화대학",
+      "campus": "서울",
+      "home_url": "https://mongolian.hufs.ac.kr/",
+      "sources": {
+        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://mongolian.hufs.ac.kr/" }] },
+        "career": { "pages": [], "fallback_url": "https://mongolian.hufs.ac.kr/" },
+        "graduation": { "pages": [], "fallback_url": "https://mongolian.hufs.ac.kr/" },
+        "double": { "pages": [], "fallback_url": "https://mongolian.hufs.ac.kr/" }
+      }
+    },
+    {
+      "id": "chufs1",
+      "name": "중국언어문화학부",
+      "college": "중국학대학",
+      "campus": "서울",
+      "home_url": "https://chufs1.hufs.ac.kr/",
+      "sources": {
+        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://chufs1.hufs.ac.kr/" }] },
+        "career": { "pages": [], "fallback_url": "https://chufs1.hufs.ac.kr/" },
+        "graduation": { "pages": [], "fallback_url": "https://chufs1.hufs.ac.kr/" },
+        "double": { "pages": [], "fallback_url": "https://chufs1.hufs.ac.kr/" }
+      }
+    },
+    {
+      "id": "hufsjp1",
+      "name": "일본언어문화학부",
+      "college": "일본학대학",
+      "campus": "서울",
+      "home_url": "https://hufsjp1.hufs.ac.kr/",
+      "sources": {
+        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://hufsjp1.hufs.ac.kr/" }] },
+        "career": { "pages": [], "fallback_url": "https://hufsjp1.hufs.ac.kr/" },
+        "graduation": { "pages": [], "fallback_url": "https://hufsjp1.hufs.ac.kr/" },
+        "double": { "pages": [], "fallback_url": "https://hufsjp1.hufs.ac.kr/" }
+      }
+    },
+    {
+      "id": "hufsjp",
+      "name": "융합일본지역학부",
+      "college": "일본학대학",
+      "campus": "서울",
+      "home_url": "https://hufsjp.hufs.ac.kr/",
+      "sources": {
+        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://hufsjp.hufs.ac.kr/" }] },
+        "career": { "pages": [], "fallback_url": "https://hufsjp.hufs.ac.kr/" },
+        "graduation": { "pages": [], "fallback_url": "https://hufsjp.hufs.ac.kr/" },
+        "double": { "pages": [], "fallback_url": "https://hufsjp.hufs.ac.kr/" }
+      }
+    },
+    {
+      "id": "hufspol",
+      "name": "정치외교학과",
+      "college": "사회과학대학",
+      "campus": "서울",
+      "home_url": "https://hufspol.hufs.ac.kr/",
+      "sources": {
+        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://hufspol.hufs.ac.kr/" }] },
+        "career": { "pages": [], "fallback_url": "https://hufspol.hufs.ac.kr/" },
+        "graduation": { "pages": [], "fallback_url": "https://hufspol.hufs.ac.kr/" },
+        "double": { "pages": [], "fallback_url": "https://hufspol.hufs.ac.kr/" }
+      }
+    },
+    {
+      "id": "hufspa",
+      "name": "행정학과",
+      "college": "사회과학대학",
+      "campus": "서울",
+      "home_url": "https://hufspa.hufs.ac.kr/",
+      "sources": {
+        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://hufspa.hufs.ac.kr/" }] },
+        "career": { "pages": [], "fallback_url": "https://hufspa.hufs.ac.kr/" },
+        "graduation": { "pages": [], "fallback_url": "https://hufspa.hufs.ac.kr/" },
+        "double": { "pages": [], "fallback_url": "https://hufspa.hufs.ac.kr/" }
+      }
+    },
+    {
+      "id": "commu",
+      "name": "미디어커뮤니케이션학부",
+      "college": "사회과학대학",
+      "campus": "서울",
+      "home_url": "https://commu.hufs.ac.kr/",
+      "sources": {
+        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://commu.hufs.ac.kr/" }] },
+        "career": { "pages": [], "fallback_url": "https://commu.hufs.ac.kr/" },
+        "graduation": { "pages": [], "fallback_url": "https://commu.hufs.ac.kr/" },
+        "double": { "pages": [], "fallback_url": "https://commu.hufs.ac.kr/" }
+      }
+    },
+    {
+      "id": "iel",
+      "name": "국제통상학과",
+      "college": "상경대학",
+      "campus": "서울",
+      "home_url": "https://iel.hufs.ac.kr/",
+      "sources": {
+        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://iel.hufs.ac.kr/" }] },
+        "career": { "pages": [], "fallback_url": "https://iel.hufs.ac.kr/" },
+        "graduation": { "pages": [], "fallback_url": "https://iel.hufs.ac.kr/" },
+        "double": { "pages": [], "fallback_url": "https://iel.hufs.ac.kr/" }
+      }
+    },
+    {
+      "id": "econ",
+      "name": "경제학부",
+      "college": "상경대학",
+      "campus": "서울",
+      "home_url": "https://econ.hufs.ac.kr/",
+      "sources": {
+        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://econ.hufs.ac.kr/" }] },
+        "career": { "pages": [], "fallback_url": "https://econ.hufs.ac.kr/" },
+        "graduation": { "pages": [], "fallback_url": "https://econ.hufs.ac.kr/" },
+        "double": { "pages": [], "fallback_url": "https://econ.hufs.ac.kr/" }
+      }
+    },
+    {
+      "id": "hufsee",
+      "name": "영어교육과",
+      "college": "사범대학",
+      "campus": "서울",
+      "home_url": "https://hufsee.hufs.ac.kr/",
+      "sources": {
+        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://hufsee.hufs.ac.kr/" }] },
+        "career": { "pages": [], "fallback_url": "https://hufsee.hufs.ac.kr/" },
+        "graduation": { "pages": [], "fallback_url": "https://hufsee.hufs.ac.kr/" },
+        "double": { "pages": [], "fallback_url": "https://hufsee.hufs.ac.kr/" }
+      }
+    },
+    {
+      "id": "hufskle",
+      "name": "한국어교육과",
+      "college": "사범대학",
+      "campus": "서울",
+      "home_url": "https://hufskle.hufs.ac.kr/",
+      "sources": {
+        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://hufskle.hufs.ac.kr/" }] },
+        "career": { "pages": [], "fallback_url": "https://hufskle.hufs.ac.kr/" },
+        "graduation": { "pages": [], "fallback_url": "https://hufskle.hufs.ac.kr/" },
+        "double": { "pages": [], "fallback_url": "https://hufskle.hufs.ac.kr/" }
+      }
+    },
+    {
+      "id": "fe",
+      "name": "외국어교육학부(프랑스어교육전공)",
+      "college": "사범대학",
+      "campus": "서울",
+      "home_url": "https://fe.hufs.ac.kr/",
+      "sources": {
+        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://fe.hufs.ac.kr/" }] },
+        "career": { "pages": [], "fallback_url": "https://fe.hufs.ac.kr/" },
+        "graduation": { "pages": [], "fallback_url": "https://fe.hufs.ac.kr/" },
+        "double": { "pages": [], "fallback_url": "https://fe.hufs.ac.kr/" }
+      }
+    },
+    {
+      "id": "germanedu",
+      "name": "외국어교육학부(독일어교육전공)",
+      "college": "사범대학",
+      "campus": "서울",
+      "home_url": "https://germanedu.hufs.ac.kr/",
+      "sources": {
+        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://germanedu.hufs.ac.kr/" }] },
+        "career": { "pages": [], "fallback_url": "https://germanedu.hufs.ac.kr/" },
+        "graduation": { "pages": [], "fallback_url": "https://germanedu.hufs.ac.kr/" },
+        "double": { "pages": [], "fallback_url": "https://germanedu.hufs.ac.kr/" }
+      }
+    },
+    {
+      "id": "cle",
+      "name": "외국어교육학부(중국어교육전공)",
+      "college": "사범대학",
+      "campus": "서울",
+      "home_url": "https://cle.hufs.ac.kr/",
+      "sources": {
+        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://cle.hufs.ac.kr/" }] },
+        "career": { "pages": [], "fallback_url": "https://cle.hufs.ac.kr/" },
+        "graduation": { "pages": [], "fallback_url": "https://cle.hufs.ac.kr/" },
+        "double": { "pages": [], "fallback_url": "https://cle.hufs.ac.kr/" }
+      }
+    },
+    {
+      "id": "langai",
+      "name": "Language & AI 융합학부",
+      "college": "AI융합대학",
+      "campus": "서울",
+      "home_url": "https://langai.hufs.ac.kr/",
+      "sources": {
+        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://langai.hufs.ac.kr/" }] },
+        "career": { "pages": [], "fallback_url": "https://langai.hufs.ac.kr/" },
+        "graduation": { "pages": [], "fallback_url": "https://langai.hufs.ac.kr/" },
+        "double": { "pages": [], "fallback_url": "https://langai.hufs.ac.kr/" }
+      }
+    },
+    {
+      "id": "ssai",
+      "name": "Social Science & AI 융합학부",
+      "college": "AI융합대학",
+      "campus": "서울",
+      "home_url": "https://ssai.hufs.ac.kr/",
+      "sources": {
+        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://ssai.hufs.ac.kr/" }] },
+        "career": { "pages": [], "fallback_url": "https://ssai.hufs.ac.kr/" },
+        "graduation": { "pages": [], "fallback_url": "https://ssai.hufs.ac.kr/" },
+        "double": { "pages": [], "fallback_url": "https://ssai.hufs.ac.kr/" }
+      }
+    },
+    {
+      "id": "hufsdis",
+      "name": "국제학부",
+      "college": "서울캠퍼스",
+      "campus": "서울",
+      "home_url": "https://hufsdis.hufs.ac.kr/",
+      "sources": {
+        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://hufsdis.hufs.ac.kr/" }] },
+        "career": { "pages": [], "fallback_url": "https://hufsdis.hufs.ac.kr/" },
+        "graduation": { "pages": [], "fallback_url": "https://hufsdis.hufs.ac.kr/" },
+        "double": { "pages": [], "fallback_url": "https://hufsdis.hufs.ac.kr/" }
+      }
+    },
+    {
+      "id": "ld",
+      "name": "Language & Diplomacy학부",
+      "college": "서울캠퍼스",
+      "campus": "서울",
+      "home_url": "https://ld.hufs.ac.kr/",
+      "sources": {
+        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://ld.hufs.ac.kr/" }] },
+        "career": { "pages": [], "fallback_url": "https://ld.hufs.ac.kr/" },
+        "graduation": { "pages": [], "fallback_url": "https://ld.hufs.ac.kr/" },
+        "double": { "pages": [], "fallback_url": "https://ld.hufs.ac.kr/" }
+      }
+    },
+    {
+      "id": "lt",
+      "name": "Language & Trade학부",
+      "college": "서울캠퍼스",
+      "campus": "서울",
+      "home_url": "https://lt.hufs.ac.kr/",
+      "sources": {
+        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://lt.hufs.ac.kr/" }] },
+        "career": { "pages": [], "fallback_url": "https://lt.hufs.ac.kr/" },
+        "graduation": { "pages": [], "fallback_url": "https://lt.hufs.ac.kr/" },
+        "double": { "pages": [], "fallback_url": "https://lt.hufs.ac.kr/" }
+      }
+    },
+    {
+      "id": "hufskfl",
+      "name": "KFL학부",
+      "college": "서울캠퍼스",
+      "campus": "서울",
+      "home_url": "https://hufskfl.hufs.ac.kr/",
+      "sources": {
+        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://hufskfl.hufs.ac.kr/" }] },
+        "career": { "pages": [], "fallback_url": "https://hufskfl.hufs.ac.kr/" },
+        "graduation": { "pages": [], "fallback_url": "https://hufskfl.hufs.ac.kr/" },
+        "double": { "pages": [], "fallback_url": "https://hufskfl.hufs.ac.kr/" }
+      }
+    },
+    {
+      "id": "somd",
+      "name": "자유전공학부(서울)",
+      "college": "미네르바대학",
+      "campus": "서울",
+      "home_url": "https://somd.hufs.ac.kr/",
+      "sources": {
+        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://somd.hufs.ac.kr/" }] },
+        "career": { "pages": [], "fallback_url": "https://somd.hufs.ac.kr/" },
+        "graduation": { "pages": [], "fallback_url": "https://somd.hufs.ac.kr/" },
+        "double": { "pages": [], "fallback_url": "https://somd.hufs.ac.kr/" }
+      }
     }
   ]
 }
