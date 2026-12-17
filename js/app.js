@@ -51,9 +51,9 @@
         })
         .join("") +
       `<button type="button" class="btn outline pill" id="add-btn" aria-haspopup="true" aria-expanded="false" aria-controls="picker">${ICON.plus}학과 추가</button>
-       <div class="picker hidden" id="picker" role="group" aria-label="시범 운영 학과 목록">
-         <p>시범 운영 학과 · 최대 ${MAX}개</p>
-         <ul>${data.departments
+       <div class="picker hidden" id="picker" role="group" aria-label="서울캠퍼스 학과 목록">
+         <p>서울캠퍼스 ${data.departments.length}개 학과·학부 · 최대 ${MAX}개 선택</p>
+         <ul>${data.departments.slice().sort((a, b) => a.college.localeCompare(b.college, "ko") || a.name.localeCompare(b.name, "ko"))
            .map((d) => {
              const on = selected.includes(d.id);
              const full = !on && selected.length >= MAX;
@@ -62,7 +62,7 @@
            })
            .join("")}</ul>
        </div>`;
-    $("#pick-count").textContent = `${selected.length}개 학과 선택됨 · 시범 운영 학과 중에서 최대 ${MAX}개까지 고를 수 있어요`;
+    $("#pick-count").textContent = `${selected.length}개 학과 선택됨 · 서울캠퍼스 학과 중에서 최대 ${MAX}개까지 고를 수 있어요`;
   }
   function openPicker(open) {
     const p = $("#picker");
