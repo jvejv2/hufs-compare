@@ -349,7 +349,14 @@ table.compare tbody:not(:last-child) th.group { border-bottom:1px solid var(--li
 .detail-manager { display:grid; gap:16px; margin-bottom:20px; }
 .detail-manager .criteria select { max-width:100%; }
 
+#selected-dept:not([hidden]) { display:grid; gap:16px; }
+.department-originals { display:grid; padding:12px 0; border-top:1px solid var(--line); }
+.department-originals summary { min-height:var(--touch); font-weight:var(--fw-bold); cursor:pointer; }
+.department-originals[open] > :not(summary) { margin-top:12px; }
+#row-matrix .department-items { table-layout:fixed; }
+.department-items th:first-child { width:32%; }
 #row-matrix td { padding:0; }
+#row-matrix .matrix-cell, #grid .matrix-cell { min-height:var(--touch); padding:12px; overflow-wrap:anywhere; }
 .matrix-cell { display:block; width:100%; min-height:var(--touch); padding:14px; text-align:left; font:inherit; color:var(--navy); background:var(--surface); border:0; cursor:pointer; }
 .matrix-cell:hover, .matrix-cell[aria-pressed="true"] { background:var(--navy-tint); }
 .matrix-cell:focus-visible { outline-offset:-3px; }

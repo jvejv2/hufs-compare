@@ -302,39 +302,46 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
 
   // 학과 정보 관리 탭
   await a.click("#tab-manage");
+  record("운영자 학과 선택", "학과 선택 전에는 관리 표와 편집창을 표시하지 않음",
+    await a.locator("#selected-dept").isHidden() && await a.locator("#row-matrix .matrix-cell").count() === 0);
+  record("운영자 학과 확대", "41개 학과를 선택할 수 있음",
+    await a.locator('#row-dept option:not([value=""])').count() === 41);
+  await a.selectOption("#row-dept","econ");
+  const econItems = await a.locator('#row-matrix .matrix-cell').evaluateAll(cells =>
+    cells.length > 0 && cells.every(cell => cell.dataset.dept === "econ"));
+  record("학과 한 곳만 표시", "학과를 선택하면 현재 학과의 내용만 표시",
+    econItems && (await a.textContent("#row-matrix thead")).includes("경제학부") &&
+    await a.locator('#grid [data-cell^="econ|"]').count() === 4);
+  await a.selectOption("#row-dept","chufs2");
+  await a.locator("#source-records summary").click();
   const grid = await a.textContent("#grid-sum");
   await a.click('[data-cell="chufs2|graduation"]');
   const panel = await a.textContent("#edit-manage");
-  record("UC-03c", "학과×항목 상태표에서 칸 선택 → 같은 갱신 패널", /원본 대조 완료 0/.test(grid) && /중국외교통상학부 · 졸업 요건/.test(panel), grid);
+  record("UC-03c", "선택 학과의 원본 항목도 편집 가능",
+    /중국외교통상학부 · 원본 대조 완료 0/.test(grid) && /중국외교통상학부 · 졸업 요건/.test(panel) &&
+    await a.locator('#grid [data-cell^="econ|"]').count() === 0, grid);
   await shot(a, "08_admin_manage.png");
 
-  record("운영자 교과과정 제거", "관리 상태표와 비교 항목 목록에서 교과과정 제외",
+  record("운영자 교과과정 제거", "관리 상태표와 항목 목록에서 교과과정 제외",
     await a.locator('#grid button[data-cell$="|curriculum"], #row-item option[value="courses"], #row-item option[value="requiredCourses"], #row-matrix button[data-question="courses"], #row-matrix button[data-question="requiredCourses"]').count() === 0);
   record("운영자 적용 학번", "운영자 화면에서도 두 학번 구간만 선택 가능",
     await cohortOptions(a, "#row-year") === "25학번 이후|15~24학번");
-  record("운영자 신청 방법", "관리 표가 학생과 같은 이중전공 신청 방법 표시",
-    await a.locator('#row-matrix [data-question="method"]:is([data-dept="biz"], [data-dept="chufs2"])').evaluateAll(cells =>
-      cells.length === 2 && cells.every(cell => cell.textContent === "종합정보시스템")));
-  const operatorCredits = '#row-matrix [data-question="credits"]:is([data-dept="biz"], [data-dept="chufs2"])';
-  const adminDoubleCredits = await creditsMatch(a, operatorCredits, "42학점");
-  await a.selectOption("#row-track", "부전공");
-  record("운영자 공통 이수학점", "학생표와 동일하게 두 학과의 이수학점 표시",
-    adminDoubleCredits && await creditsMatch(a, operatorCredits, "21학점"));
-  await a.selectOption("#row-track", "이중전공");
-  record("운영자 공통 신청 정보", "모든 학과의 공통 행이 운영자 화면에도 표시",
-    await a.locator('#row-matrix [data-question="method"]').evaluateAll(cells =>
-      cells.length === 41 && cells.every(cell => cell.textContent === "종합정보시스템")) &&
-    await a.locator('#row-matrix [data-question="credits"]').evaluateAll(cells =>
-      cells.length === 41 && cells.every(cell => cell.textContent === "42학점")) &&
-    await a.locator('#row-matrix [data-question="period"]').evaluateAll(cells =>
-      cells.length === 41 && cells.every(cell => cell.textContent.includes("11월 말"))));
+  const operatorValue = id => a.locator(`#row-matrix [data-question="${id}"]`).textContent();
+  const doubleCredits = await operatorValue("credits");
+  record("운영자 공통 신청 정보", "선택한 학과의 이중전공 공통 행 표시",
+    await operatorValue("method") === "종합정보시스템" &&
+    doubleCredits === "42학점" && (await operatorValue("period")).includes("11월 말"));
+  await a.selectOption("#row-track","부전공");
+  record("운영자 공통 이수학점", "이수 구분 변경 시 21학점으로 갱신", await operatorValue("credits") === "21학점");
+  await a.selectOption("#row-track","이중전공");
+  await a.selectOption("#row-dept","biz");
   const editRows = await a.evaluate(() => window.CompareRows.rows.length);
-  record("운영자 학과 확대", "41개 학과 관리 가능",
-    await a.locator("#row-dept option").count() === 41 &&
-    await a.locator('#grid [data-cell="econ|intro"]').count() === 1);
   record("세부 항목 목록", "운영자가 모든 학생 비교 항목을 선택 가능", await a.locator("#row-item option").count() === editRows);
   await a.click('#row-matrix [data-dept="biz"][data-question="graduation"]');
-  record("표에서 편집", "각 학과·항목 칸을 직접 선택해 편집", await a.locator(".matrix-cell").count() === editRows * 41 && await a.inputValue("#row-item") === "graduation" && await a.inputValue("#row-dept") === "biz");
+  record("표에서 편집", "선택한 학과의 항목을 눌러 편집",
+    await a.locator("#row-matrix .matrix-cell").count() === editRows &&
+    await a.inputValue("#row-item") === "graduation" && await a.inputValue("#row-dept") === "biz" &&
+    await a.locator("#edit-manage .edit-panel").count() === 0);
   await a.check('#edit-row input[value="verified"]');
   await a.fill("#edit-row-ed-summary","시험용 대체 방법");
   await a.check("#edit-row-ed-confirm");
@@ -342,6 +349,7 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
   await page.locator('[data-row="graduation"] td').first().getByText("시험용 대체 방법",{exact:true}).waitFor();
   await a.reload();
   await a.click("#tab-manage");
+  await a.selectOption("#row-dept","biz");
   await a.selectOption("#row-item","graduation");
   record("세부 항목 갱신", "관리자 저장값이 학생 표와 새로 연 관리자 화면에 반영", await a.inputValue("#edit-row-ed-summary") === "시험용 대체 방법");
   for (const [selector,value] of [["#year","15~24학번"],["#track","부전공"]]) {
@@ -358,6 +366,12 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
   await a.click("#sim-check");
   const ch = await a.$$eval("#changes tbody tr", (x) => x.length);
   const pend = await a.textContent("#cnt-changes");
+  await a.click('#changes [data-edit="chufs2|graduation"]');
+  record("변경 후보에서 학과 열기", "변경 후보가 해당 학과만 선택하고 원본 편집창을 엶",
+    await a.inputValue("#row-dept") === "chufs2" &&
+    await a.locator("#edit-manage-ed-url").isVisible() &&
+    await a.locator('#row-matrix [data-dept="biz"]').count() === 0);
+  await a.click("#tab-changes");
   await a.click("#changes [data-apply]");
   const chSt = await a.textContent("#changes tbody tr .st");
   record("정오점검", "'지금 점검 실행(시연)' → 변경 후보 등록, 운영자가 반영 완료 처리", ch === 1 && pend.trim() === "1" && /반영 완료/.test(chSt), `${ch}건 → ${chSt}`);

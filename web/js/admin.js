@@ -110,8 +110,8 @@
   function refreshAll() {
     data = Store.loadData();
     renderReports();
-    renderGrid();
     renderRowManager();
+    renderGrid();
     renderChanges();
   }
 
@@ -163,84 +163,88 @@
     if (b) b.focus();
   });
 
-  // ---------- UC-03 학과 × 항목 상태 ----------
+  // ---------- UC-03 선택한 학과의 항목 관리 ----------
   function renderGrid() {
-    const all = data.departments.flatMap((d) => data.items.map((it) => d.cells[it.key].status));
-    $("#grid-sum").textContent = `원본 대조 완료 ${all.filter((s) => s === "verified").length} · 대조 전 ${all.filter((s) => s === "unverified").length} · 확인 불가 ${
-      all.filter((s) => s === "unavailable").length
-    }`;
-    $("#grid").innerHTML = `<div style="overflow-x:auto"><table class="grid-status"><thead><tr><th scope="col">학과</th>${data.items
-      .map((it) => `<th scope="col">${esc(it.label)}</th>`)
-      .join("")}</tr></thead><tbody>${data.departments
-      .map(
-        (d) => `<tr><th scope="row">${esc(d.name)}</th>${data.items
-          .map((it) => {
-            const c = d.cells[it.key];
-            const [label, cls] = STATUS[c.status];
-            const key = `${d.id}|${it.key}`;
-            return `<td${selCell === key ? ' class="sel"' : ""}><button type="button" data-cell="${esc(key)}" aria-label="${esc(d.name)} ${esc(it.label)}: ${label}, 편집">
-              <span class="st ${cls}">${label}</span></button></td>`;
-          })
-          .join("")}</tr>`
-      )
-      .join("")}</tbody></table></div>`;
-    if (selCell) {
-      const [d, k] = selCell.split("|");
-      renderEditor($("#edit-manage"), d, k, null);
+    const d = data.departments.find(department => department.id === $("#row-dept").value);
+    const grid = $("#grid");
+    const editor = $("#edit-manage");
+    if (!d) {
+      grid.innerHTML = "";
+      editor.innerHTML = "";
+      return;
+    }
+    const states = data.items.map(it => d.cells[it.key].status);
+    $("#grid-sum").textContent = `${d.name} · 원본 대조 완료 ${states.filter(status => status === "verified").length} · 대조 전 ${states.filter(status => status === "unverified").length} · 확인 불가 ${states.filter(status => status === "unavailable").length}`;
+    const items = data.items.map(it => {
+      const [label, cls] = STATUS[d.cells[it.key].status];
+      const key = d.id + "|" + it.key;
+      return `<tr><th scope="row">${esc(it.label)}</th><td${selCell === key ? ' class="sel"' : ""}>
+        <button class="matrix-cell" type="button" data-cell="${esc(key)}" aria-label="${esc(it.label + ' 수정')}"><span class="st ${cls}">${label}</span></button></td></tr>`;
+    });
+    grid.innerHTML = `<table class="grid-status"><thead><tr><th scope="col">원본 항목</th><th scope="col">상태</th></tr></thead><tbody>${items.join("")}</tbody></table>`;
+    if (selCell?.startsWith(d.id + "|")) {
+      renderEditor(editor, d.id, selCell.split("|")[1], null);
     } else {
-      $("#edit-manage").innerHTML = `<div class="edit-panel"><h2>칸을 골라 주세요</h2><p class="hint">왼쪽 표에서 학과·항목 칸을 누르면 갱신 패널이 열려요.</p></div>`;
+      editor.innerHTML = "";
     }
   }
-  $("#grid").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-cell]");
-    if (!b) return;
-    selCell = b.dataset.cell;
+  $("#grid").addEventListener("click", event => {
+    const button = event.target.closest("[data-cell]");
+    if (!button) return;
+    selCell = button.dataset.cell;
     renderGrid();
-    const p = $("#edit-manage-ed-url");
-    if (p) p.focus();
+    $("#edit-manage-ed-url")?.focus();
   });
 
   function renderRowManager() {
-    data = Store.loadData();
-    if (!$("#row-item").options.length) {
-      $("#row-dept").innerHTML = data.departments.map(d => `<option value="${esc(d.id)}">${esc(d.name)}</option>`).join("");
+    const departmentSelect = $("#row-dept");
+    const itemSelect = $("#row-item");
+    if (!itemSelect.options.length) {
+      const departments = data.departments.slice().sort((a, b) => a.name.localeCompare(b.name, "ko"));
+      departmentSelect.innerHTML = '<option value="">학과를 선택하세요</option>' +
+        departments.map(d => `<option value="${esc(d.id)}">${esc(d.name)}</option>`).join("");
       const options = values => values.map(v => `<option>${esc(v)}</option>`).join("");
       $("#row-year").innerHTML = options(CompareRows.cohorts);
       $("#row-track").innerHTML = options(CompareRows.tracks);
       const groups = [...new Set(CompareRows.rows.map(row => row.group))];
-      $("#row-item").innerHTML = groups.map(group => `<optgroup label="${esc(group)}">${CompareRows.rows
+      itemSelect.innerHTML = groups.map(group => `<optgroup label="${esc(group)}">${CompareRows.rows
         .filter(row => row.group === group).map(row => `<option value="${esc(row.id)}">${esc(row.label)}</option>`).join("")}</optgroup>`).join("");
     }
-    const row = CompareRows.rows.find(row => row.id === $("#row-item").value);
-    const scope = {row, year: $("#row-year").value, track: $("#row-track").value};
+    const d = data.departments.find(department => department.id === departmentSelect.value);
+    $("#selected-dept").hidden = !d;
+    $("#department-prompt").hidden = !!d;
     const matrix = $("#row-matrix");
-    const bodies = [];
-    for (const group of $("#row-item").querySelectorAll("optgroup")) {
-      const lines = Array.from(group.children, (option, index) => {
-        const question = CompareRows.rows.find(r => r.id === option.value);
-        const cells = data.departments.map(d => {
-          const answer = CompareRows.answer(d, question, scope.year, scope.track);
-          const selected = d.id === $("#row-dept").value && question.id === row.id;
-          return `<td><button type="button" class="matrix-cell" data-dept="${esc(d.id)}" data-question="${esc(question.id)}" aria-pressed="${selected}" aria-label="${esc(d.name)} ${esc(question.label)} 수정">${esc(answer.text || "확인 불가")}</button></td>`;
-        });
-        const heading = index === 0 ? `<th class="group" scope="rowgroup" rowspan="${group.children.length}">${esc(group.label)}</th>` : "";
-        return `<tr>${heading}<th scope="row" class="question">${esc(question.label)}</th>${cells.join("")}</tr>`;
-      });
-      bodies.push(`<tbody>${lines.join("")}</tbody>`);
+    const editor = $("#edit-row");
+    if (!d) {
+      matrix.innerHTML = "";
+      editor.innerHTML = "";
+      return;
     }
-    matrix.innerHTML = `<table class="compare"><caption class="sr-only">학과별 세부 항목 편집</caption><thead><tr><th scope="col">구분</th><th scope="col">비교 항목</th>${data.departments.map(d => `<th scope="col">${esc(d.name)}</th>`).join("")}</tr></thead>${bodies.join("")}</table>`;
-    renderEditor($("#edit-row"), $("#row-dept").value, row.key, null, scope);
+    const row = CompareRows.rows.find(question => question.id === itemSelect.value);
+    const scope = {row, year: $("#row-year").value, track: $("#row-track").value};
+    const items = CompareRows.rows.map(question => {
+      const result = CompareRows.answer(d, question, scope.year, scope.track);
+      return `<tr><th scope="row">${esc(question.label)}</th><td>
+        <button type="button" class="matrix-cell" data-dept="${esc(d.id)}" data-question="${esc(question.id)}" aria-pressed="${question.id === row.id}" aria-label="${esc(question.label + ' 수정')}">${esc(result.text || "확인 불가")}</button></td></tr>`;
+    });
+    matrix.innerHTML = `<table class="grid-status department-items"><thead><tr><th scope="col">항목</th><th scope="col">${esc(d.name)} 현재 내용</th></tr></thead><tbody>${items.join("")}</tbody></table>`;
+    renderEditor(editor, d.id, row.key, null, scope);
   }
   $("#row-matrix").addEventListener("click", event => {
     const cell = event.target.closest("button[data-question]");
     if (!cell) return;
-    $("#row-dept").value = cell.dataset.dept;
     $("#row-item").value = cell.dataset.question;
     renderRowManager();
     $("#edit-row-ed-summary").focus();
   });
-  for (const select of document.querySelectorAll(".detail-manager select")) {
-    select.addEventListener("change", renderRowManager);
+  $("#row-dept").addEventListener("change", () => {
+    selCell = null;
+    $("#source-records").open = false;
+    renderRowManager();
+    renderGrid();
+  });
+  for (const id of ["row-year", "row-track", "row-item"]) {
+    $("#" + id).addEventListener("change", renderRowManager);
   }
 
   // ---------- 갱신 패널 (신고 탭·관리 탭 공용) ----------
@@ -485,9 +489,15 @@
     const r = e.target.closest("[data-reject]");
     const ed = e.target.closest("[data-edit]");
     if (ed) {
+      const [deptId, itemKey] = ed.dataset.edit.split("|");
+      if (!data.departments.some(d => d.id === deptId && d.cells[itemKey])) return;
+      $("#row-dept").value = deptId;
       selCell = ed.dataset.edit;
+      renderRowManager();
       renderGrid();
+      $("#source-records").open = true;
       selectTab("manage", true);
+      $("#edit-manage-ed-url")?.focus();
       return;
     }
     if (a) Store.setChangeState(a.dataset.apply, { status: "applied", handled_by: loggedIn(), handled_at: new Date().toISOString() });
