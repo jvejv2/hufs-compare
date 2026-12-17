@@ -40,6 +40,8 @@
   row("required", "전공 이수", "전공 필수 과목", "double", required);
   row("period", "전공 신청", "신청 시기", "double", (c,y,t) => value(c,t+" 시기") || value(c,"시기"));
   row("method", "전공 신청", "신청 방법", "double", (c,y,t) => value(c,t === "이중전공" ? "방법" : "부전공 신청 방법"));
+  row("allocation", "전공 신청", "배정 기준(공통)", "double", () => "");
+  row("exam", "졸업 요건", "졸업시험·논문 공통 기준", "graduation", () => "");
   row("thesis", "졸업 요건", "졸업논문 필수 여부", "graduation", c => value(c,"졸업논문 필수 여부"));
   row("alternative", "졸업 요건", "논문 대체 방법", "graduation", c => value(c,"논문 대체 방법"));
   row("language", "졸업 요건", "공인어학성적 기준", "graduation", c =>
@@ -66,11 +68,45 @@
   const tracks = ["이중전공", "부전공"];
   const editKey = (id, year, track) => JSON.stringify([id, year, track]);
 
+  // 학과별 자료에서 찾지 못한 항목만 서울 수강편람의 공통 기준으로 보완한다.
+  function guide(dept, id, year, track) {
+    if (!["biz","chufs2"].includes(dept.id) || !cohorts.includes(year) || !tracks.includes(track)) return;
+    const minor = track === "부전공";
+    const recent = year === cohorts[0], early = year === cohorts[2];
+    const scope = early ? "07~14학번만 적용 (06학번 이전 별도 확인)" : year;
+    const campus = dept.id === "chufs2" ? " / 글로벌캠퍼스 학생은 23학번부터 가능" : "";
+    const rules = {
+      eligibility: [minor ? "2개 학기 이상 재학생 및 휴학생" : "최초: 1학년 2학기 재학생 또는 해당 학기 편입 희망자 / 변경: 3학기 이상 재학생 및 휴학생", "79~80"],
+      selection: minor ? ["배정 비율 제한 없이 신청한 부전공으로 배정", "80"] :
+        ["최초: 입학정원의 150% 이내 / 변경: 포기·미달 여석 내 배정 (학과별 세부 기준 확인 필요)", "79"],
+      allocation: minor ? [dept.id === "chufs2" ? "글로벌캠퍼스 학생은 23학번부터 신청 가능" : "캠퍼스별 이수학점 인정 조건 확인", "80~81"] :
+        ["1학년(2개 학기) 이수, " + (recent ? 32 : 34) + "학점 이상 이수자 우선 배정. 학과별 자격 별도 적용", "79"],
+      period: minor ? ["매년 7월 중순 · 1월 중순", "80"] :
+        ["최초: 5월 말·11월 말 / 변경: 5월 초·11월 초 (정확한 날짜는 공지 확인)", "79"],
+      method: ["종합정보시스템 → 전공/교직관리", "79"],
+      credits: [minor ? "21학점" : early ? "54학점" : "42학점", "79"],
+      total: [recent ? "126학점" : "134학점", recent ? "14" : early ? "16" : "15", scope + " · 일반과정 제1전공 기준"],
+      gpa: ["2.00 이상", "12", "전체 평점평균"],
+      exam: minor ? ["학과에 따라 부과 가능. 해당 학과에 확인", "81"] :
+        ["졸업시험 또는 논문 통과 필수. 방식과 일정은 학과별 확인", "17"]
+    };
+    if (!rules[id]) return;
+    const [summary, pages, applies = scope + " · " + track] = rules[id];
+    const label = "서울 2026-2 수강편람 " + pages + "쪽";
+    return {status:"unverified", summary:summary + (id === "eligibility" && !minor ? campus : ""),
+      basis:{applies, source_label:label, collected_at:"2026-12-17",
+        sources:[{label, url:"https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"}]}};
+  }
+
   function answer(dept, row, year, track) {
     const edit = dept.rowEdits?.[editKey(row.id, year, track)];
-    const cell = edit || dept.cells[row.key];
+    let cell = edit || dept.cells[row.key];
     let text = cell.status === "unavailable" ? "" : ((edit ? edit.summary : row.read(cell,year,track)) || "").trim();
     if (/^(미확인|확인\s*불가)$/.test(text)) text = "";
+    if (!edit && !cell._edited && cell.status === "unverified" && !text) {
+      const supplement = guide(dept, row.id, year, track);
+      if (supplement) { cell = supplement; text = cell.summary; }
+    }
     if (text && canonical(text) === "의무없음") text = "의무 없음";
     const period = !edit && row.id === "period" && (fact(cell,track+" 시기") || fact(cell,"시기"));
     const sources = (cell.basis.sources || []).filter(s => /^https?:\/\//i.test(s.url));
