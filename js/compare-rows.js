@@ -69,9 +69,13 @@
   const tracks = ["이중전공", "부전공"];
   const editKey = (id, year, track) => JSON.stringify([id, year, track]);
 
-  // 공통 항목이나 학과별 자료가 없는 항목은 서울 수강편람의 기준을 사용한다.
+  const sharedApplicationRows = new Set(["method", "credits", "period"]);
+
+  // 학교 공통 항목은 신청 자격을 충족하는 경우에 적용한다.
   function guide(dept, id, year, track) {
-    if (!["biz","chufs2"].includes(dept.id) || !cohorts.includes(year) || !tracks.includes(track)) return;
+    if (!cohorts.includes(year) || !tracks.includes(track)) return;
+    const shared = dept.campus === "서울" && sharedApplicationRows.has(id);
+    if (!shared && !["biz","chufs2"].includes(dept.id)) return;
     const minor = track === "부전공";
     const recent = year === "25학번 이후";
     const campus = dept.id === "chufs2" ? " / 글로벌캠퍼스 학생은 23학번부터 가능" : "";
@@ -79,9 +83,9 @@
       eligibility: [minor ? "2개 학기 이상 재학생 및 휴학생" : "최초: 1학년 2학기 재학생 또는 해당 학기 편입 희망자 / 변경: 3학기 이상 재학생 및 휴학생", "79~80"],
       selection: minor ? ["배정 비율 제한 없이 신청한 부전공으로 배정", "80"] :
         ["최초: 입학정원의 150% 이내 / 변경: 포기·미달 여석 내 배정 (학과별 세부 기준 확인 필요)", "79"],
-      period: minor ? ["매년 7월 중순 · 1월 중순", "80"] :
+      period: minor ? ["7월 중순·1월 중순 (정확한 날짜는 공지 확인)", "80"] :
         ["최초: 5월 말·11월 말 / 변경: 5월 초·11월 초 (정확한 날짜는 공지 확인)", "79"],
-      method: [minor ? "종합정보시스템 → 전공/교직관리" : "종합정보시스템", "79"],
+      method: ["종합정보시스템", "79"],
       credits: [minor ? "21학점" : "42학점", "79"],
       total: [recent ? "126학점" : "134학점", recent ? "14" : "15", year + " · 일반과정 제1전공 기준"],
       gpa: ["2.00 이상", "12", "전체 평점평균"],
@@ -89,7 +93,8 @@
         ["졸업시험 또는 논문 통과 필수. 방식과 일정은 학과별 확인", "17"]
     };
     if (!rules[id]) return;
-    const [summary, pages, applies = year + " · " + track] = rules[id];
+    const scope = year + " · " + track;
+    const [summary, pages, applies = shared ? scope + " · 학교 공통(신청 자격 충족 시)" : scope] = rules[id];
     const label = "서울 2026-2 수강편람 " + pages + "쪽";
     return {status:"unverified", summary:summary + (id === "eligibility" && !minor ? campus : ""),
       basis:{applies, source_label:label, collected_at:"2026-12-17",
@@ -116,7 +121,7 @@
     }
     let text = cell.status === "unavailable" ? "" : ((edit ? edit.summary : row.read(cell,year,track)) || "").trim();
     if (/^(미확인|확인\s*불가)$/.test(text)) text = "";
-    const commonRule = row.id === "credits" || (row.id === "method" && track === "이중전공");
+    const commonRule = sharedApplicationRows.has(row.id);
     if (!edit && !cell._edited && (commonRule || (cell.status === "unverified" && !text))) {
       const supplement = guide(dept, row.id, year, track);
       if (supplement) {
