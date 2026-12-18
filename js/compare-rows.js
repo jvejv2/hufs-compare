@@ -184,5 +184,41 @@
     const unavailableNote = missingRequired?.unavailable ? missingRequired.note : undefined;
     return {cell, text, url, sources, unavailableNote, edited: !!edit, comparison: text ? canonical(text) : null};
   }
-  window.CompareRows = {rows, cohorts, tracks, answer, editKey};
+  // 표시할 때만 문장을 나눈다. 저장과 차이 비교에는 원래 문자열을 쓴다.
+  function formatAnswer(id, text, esc) {
+    const common = window.BASE_DATA.doubleApplication?.eligibility;
+    if (id === "eligibility" && common && (text === common || text.startsWith(common + " · "))) {
+      const conditions = text.slice(common.length).split(" · ").filter(Boolean);
+      return '<span class="criterion">신청 대상</span>' + esc(common) +
+        (conditions.length ? '<span class="criterion">학과별 조건</span>' + points(conditions) : "");
+    }
+
+    // 날짜와 소수점, 과목명 안의 구두점은 문장 경계로 보지 않는다.
+    function points(lines) {
+      const entries = lines.flatMap(line => line.split(/\n+|(?<=[가-힣)]\.)\s+/u)).map(s => s.trim()).filter(Boolean);
+      if (entries.length < 2) return emphasize(entries[0] || "");
+      return '<span class="points" role="list">' + entries.map(item =>
+        '<span role="listitem">' + emphasize(item) + '</span>').join("") + '</span>';
+    }
+
+    function emphasize(line) {
+      // 짧은 과목명이나 진로 목록만 묶는다. 설명문 속 쉼표는 그대로 둔다.
+      if (id === "required" || id === "career") {
+        const items = line.split(", ");
+        if (items.length >= 3 && items.every(item => /^[^\s,]{1,20}$/.test(item))) {
+          return '<span class="term-list">' + items.map(item => '<span>' + esc(item) + '</span>').join(", ") + '</span>';
+        }
+      }
+      const key = /^(졸업 총|전체 평점평균|등록 횟수|공인어학성적 기준|졸업논문 필수 여부|논문 대체 방법|원어강의 의무|(?:제1전공|이중전공|부전공)(?:·(?:이중전공|부전공))*:)(?=\s)/u;
+      const metric = /평점평균 \d(?:\.\d+)? 이상|\d+(?:~\d+)?학번(?: 이후|부터)?|\d+학점|(?:FLEX|TOEIC|TOEFL(?: iBT| IBT)?|IELTS) \d+(?:\.\d+)?/gu;
+      return esc(line).replace(key, "<b>$1</b>").replace(metric, '<b class="metric">$&</b>');
+    }
+
+    if (id === "period") return esc(text).replace(/\(접수 종료\)$/, '<span class="closed-period">$&</span>');
+    if (id === "credits") return '<b class="credits-value">' + esc(text) + '</b>';
+    if (id === "method" || id === "selection") return '<b>' + esc(text) + '</b>';
+    return points(text.split(" · "));
+  }
+
+  window.CompareRows = {rows, cohorts, tracks, answer, editKey, formatAnswer};
 })();

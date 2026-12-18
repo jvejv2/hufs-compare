@@ -331,19 +331,93 @@ table.rows button.row-btn { all: unset; cursor: pointer; font-weight: var(--fw-b
 table.compare { table-layout:fixed; min-width:760px; }
 table.compare:has(thead th:nth-child(5)) { min-width:1000px; }
 table.compare thead th { position:sticky; top:0; z-index:3; }
-table.compare thead th:first-child { width:86px; z-index:4; }
-table.compare thead th:nth-child(2) { width:150px; }
+table.compare thead th:first-child { width:96px; z-index:4; vertical-align:top; }
+table.compare thead th:nth-child(2) { width:130px; }
 table.compare .question { position:static; }
 .question .tag-basis { display:table; margin-top:6px; }
-.answer { color:var(--navy); overflow-wrap:anywhere; }
-.answer.different { background:var(--basis-bg); padding:2px 4px; border-radius:4px; }
+/* 비교표 본문과 근거를 분리하고 학생·운영자 화면에 같은 읽기 형식을 적용한다. */
+.answer, .more, .scope, .sources-row, .unknown {
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+.answer {
+  display:block;
+  font-weight:var(--fw-body);
+  line-height:1.72;
+  color:var(--text-body);
+}
+.answer b { color:var(--navy); }
+.answer .metric { display:inline-block; max-width:100%; }
+.answer.different { background:var(--basis-bg); padding:8px 10px; border-radius:var(--radius-sm); }
+.criterion {
+  display:block;
+  font-size:var(--fs-small);
+  font-weight:var(--fw-bold);
+  color:var(--navy);
+  margin-bottom:3px;
+}
+.criterion:not(:first-child) { margin-top:14px; }
+.points { display:grid; gap:9px; }
+.points > span { display:block; position:relative; padding-left:13px; }
+.points > span::before {
+  content:"";
+  position:absolute;
+  left:0;
+  top:.72em;
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:var(--text-muted);
+}
+.credits-value { font-size:19px; font-variant-numeric:tabular-nums; }
+.closed-period { display:block; font-size:14px; color:var(--text-muted); }
+.term-list { font-size:0; }
+.term-list > span {
+  display:inline-block;
+  margin:0 5px 5px 0;
+  max-width:100%;
+  padding:2px 7px;
+  border-radius:var(--radius-sm);
+  background:var(--navy-tint);
+  color:var(--navy);
+  font-size:14px;
+}
+table.compare td { height:1px; }
+.cell { height:100%; }
+.cell .basis-line, .cell .basis-box { margin-top:auto; }
+.sources-row > a { flex:1 1 auto; }
+.cell .more summary, .sources summary, #row-matrix .more summary {
+  cursor:pointer;
+  color:var(--green);
+  font-weight:var(--fw-bold);
+  line-height:1.5;
+  padding-block:11px;
+  min-height:var(--touch);
+}
+.cell .more { margin-block:-9px; }
+.more[open] ul { margin:0 0 10px; padding:0 0 0 18px; }
+.more[open] li { line-height:1.65; margin-bottom:9px; }
+.sources-row { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; margin-top:6px; }
+.sources-row .tag-draft { flex:none; padding:1px 6px; }
+.sources-row a { display:block; padding:10px 0; min-height:var(--touch); text-decoration:underline; text-underline-offset:3px; }
+.sources-row .sources[open] { flex-basis:100%; }
+.sources[open] a { border-top:1px solid var(--line); }
+#row-matrix .more { margin-inline:12px; }
+#row-matrix .matrix-cell { display:block; box-sizing:border-box; width:100%; }
+#row-matrix .answer { font-size:15px; }
 @media(max-width:640px) {
   .diff-control { margin-inline-start:0; }
-  table.compare thead th:first-child { width:64px; }
+  table.compare thead th:first-child { width:75px; }
+  table.compare th, table.compare td { padding:12px; }
+  table.compare .col-head .name { font-size:16px; }
+  table.compare .col-head .meta { font-size:12px; }
+  table.compare:has(thead th:nth-child(5)) { min-width:960px; }
+  table.compare:not(:has(thead th:nth-child(5))) { min-width:700px; }
   table.compare thead th:nth-child(2) { width:108px; }
 }
 
-table.compare th.group { vertical-align:middle; }
+table.compare th.group { vertical-align:top; }
+table.compare tbody th { word-break:keep-all; overflow-wrap:anywhere; }
 table.compare tbody:not(:last-child) tr:last-child > *,
 table.compare tbody:not(:last-child) th.group { border-bottom:1px solid var(--line); }
 .detail-manager { display:grid; gap:16px; margin-bottom:20px; }

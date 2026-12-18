@@ -227,7 +227,7 @@
       const text = result.text || ["확인 불가", result.unavailableNote].filter(Boolean).join(" · ");
       const notes = result.cell.applicationDetails || [];
       return `<tr><th scope="row">${esc(question.label)}</th><td>
-        <button type="button" class="matrix-cell" data-dept="${esc(d.id)}" data-question="${esc(question.id)}" aria-pressed="${question.id === row.id}" aria-label="${esc(question.label + ' 수정')}">${esc(text)}</button>
+        <button type="button" class="matrix-cell" data-dept="${esc(d.id)}" data-question="${esc(question.id)}" aria-pressed="${question.id === row.id}" aria-label="${esc(question.label + ' 수정')}"><span class="answer">${CompareRows.formatAnswer(question.id, text, esc)}</span></button>
         ${notes.length ? `<details class="more"><summary>신청 공지 세부사항</summary><ul>${notes.map(line => `<li>${esc(line)}</li>`).join("")}</ul></details>` : ""}</td></tr>`;
     });
     matrix.innerHTML = `<table class="grid-status department-items"><thead><tr><th scope="col">항목</th><th scope="col">${esc(d.name)} 현재 내용</th></tr></thead><tbody>${items.join("")}</tbody></table>`;
