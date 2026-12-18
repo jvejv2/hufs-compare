@@ -245,3 +245,112 @@ for (const [id, name, college, homeUrl, introUrl, intro, career] of [
       graduation:pending(), double:pending()}
   });
 }
+
+// 국제통상학과 공식 학사 안내로 서울캠퍼스 기본 정보를 보완한다.
+Object.assign(window.BASE_DATA.departments.find(department => department.id === "iel").cells, {
+  "intro": {
+    "status": "unverified",
+    "summary": "국제경제학과 통상 관련 법을 함께 공부한다. 무역·금융과 국제통상법의 이론을 바탕으로 국제경제 현안을 분석하는 역량을 기른다.",
+    "basis": {
+      "applies": "국제통상학과 학부 소개",
+      "source_label": "학과장 인사말",
+      "sources": [
+        {
+          "label": "학과장 인사말",
+          "url": "https://iel.hufs.ac.kr/iel/2469/subview.do"
+        }
+      ],
+      "collected_at": "2026-12-18"
+    }
+  },
+  "career": {
+    "status": "unverified",
+    "summary": "졸업생은 국제기구, 민간기업, 공기업·공공기관, 은행·증권사 등 금융기관과 교직에 진출한다.",
+    "basis": {
+      "applies": "학과 홈페이지가 소개한 졸업생 진출 분야",
+      "source_label": "학과장 인사말·졸업생 진로",
+      "sources": [
+        {
+          "label": "학과장 인사말·졸업생 진로",
+          "url": "https://iel.hufs.ac.kr/iel/2469/subview.do"
+        }
+      ],
+      "collected_at": "2026-12-18"
+    }
+  },
+  "graduation": {
+    "status": "unverified",
+    "summary": "제1전공 졸업 총학점(서울 상경대학 일반 기준) · 15~24학번 134학점, 25학번 이후 126학점\n영역별 최소학점과 학과 지정 전공필수 과목을 이수하고, 총 평점평균 2.00 이상을 충족해야 한다.\n학과는 졸업시험을 시행한다. 2026학년도 2학기에는 시험 통과 후에도 기간 내 졸업 의사를 제출해야 한다. 이중전공자는 본인 제1전공의 졸업요건도 확인하고, 부전공의 별도 졸업시험 여부는 학과에 확인.",
+    "basis": {
+      "applies": "제1전공 총학점과 학과 졸업시험 안내",
+      "source_label": "학번별 졸업학점 배분표",
+      "sources": [
+        {
+          "label": "학번별 졸업학점 배분표",
+          "url": "https://iel.hufs.ac.kr/hufs/11373/subview.do"
+        },
+        {
+          "label": "학과 졸업요건",
+          "url": "https://iel.hufs.ac.kr/iel/6382/subview.do"
+        },
+        {
+          "label": "2026-2 졸업시험 통과자 졸업신청 안내",
+          "url": "https://iel.hufs.ac.kr/iel/2487/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGaWVsJTJGNDM1JTJGMjc0OTM4JTJGYXJ0Y2xWaWV3LmRvJTNG"
+        }
+      ],
+      "collected_at": "2026-12-18"
+    }
+  },
+  "double": {
+    "status": "unverified",
+    "facts": [
+      {
+        "label": "대상",
+        "value": "학교 공통 · 최초 1학년 2학기 재학생 또는 해당 학기 편입 희망자, 변경 3학기 이상 재학생·휴학생"
+      },
+      {
+        "label": "부전공 신청 자격",
+        "value": "학교 공통 · 2개 학기 이상 재학생·휴학생"
+      },
+      {
+        "label": "선발",
+        "value": "학교 공통 · 1학년 과정 마친 뒤 15~24학번은 34학점 이상, 25학번 이후는 32학점 이상 취득자 우선 배정. 학과별 합격선과 추가 심사는 확인 불가."
+      },
+      {
+        "label": "부전공 선발",
+        "value": "학교 공통 · 신청한 부전공으로 배정. 적용 제한은 학과에 확인."
+      },
+      {
+        "label": "필수",
+        "value": "학과 전공필수표(2026-2) · 경제학원론(1)·(2), 경제수학·통계, 법·통상 과목, 미시·거시경제분석 등. 전체 목록은 부록 참조. 이중전공에 적용되는 과목과 예외는 학과 확인 필요."
+      },
+      {
+        "label": "부전공 필수 과목",
+        "value": "의무 없음(학교 공통 전공필수 기준)"
+      }
+    ],
+    "basis": {
+      "applies": "15~24학번·25학번 이후 학교 공통 기준 및 2026-2 학과 과목표",
+      "source_label": "서울 2026-2 수강편람 79~80쪽",
+      "sources": [
+        {
+          "label": "서울 2026-2 수강편람 79~80쪽",
+          "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+        },
+        {
+          "label": "2026-2 전공필수 교과목표",
+          "url": "https://haksa.hufs.ac.kr/sites/haksa/manual/H1/H1_2026-2_manual.xls"
+        },
+        {
+          "label": "학교 전공필수 안내",
+          "url": "https://iel.hufs.ac.kr/hufs/11371/subview.do"
+        },
+        {
+          "label": "국제통상학과 문의",
+          "url": "https://iel.hufs.ac.kr/iel/6380/subview.do"
+        }
+      ],
+      "collected_at": "2026-12-18"
+    }
+  }
+});
