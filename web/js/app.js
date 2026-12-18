@@ -133,31 +133,20 @@
     if (!text) return unknownBlock(d, row, url, row.label, result.unavailableNote);
     const details = [...(cell.applicationDetails || [])];
     if (b.quote) details.unshift("원문 인용 · " + b.quote);
-    let short = text;
-    if (row.id === "career") {
-      const entries = text.split(", ");
-      if (entries.length > 3) {
-        short = entries.slice(0,3).join(", ") + " 등";
-        details.push(text);
-      }
-    }
-    if (row.id === "eligibility" && text.includes(" · ")) {
-      const parts = text.split(" · ");
-      short = parts.slice(0,2).join(" · ");
-      details.push(...parts.slice(2));
-    }
-    if (row.id === "intro" && text.includes(". ")) {
-      short = text.split(". ")[0] + ".";
-      details.push(text.slice(short.length).trim());
-    }
     if (["intro","career","language","credits"].includes(row.id)) {
       details.push(...(cell.details || []).filter(v => row.id !== "language" || v.startsWith("외국어 인증")));
     }
-    const links = sources.length ? sources.map(s => ext(s.url,s.label + " 원문")).join(" · ") : ext(url,"학과 홈페이지");
+    const links = sources.length ? sources.map(s => ext(s.url, s.label + " 원문")) : [ext(url, "학과 홈페이지")];
+    const references = links.length === 1 ? links[0] :
+      `<details class="sources"><summary>원문 ${links.length}개 보기</summary>${links.join("")}</details>`;
     const state = cell.status === "verified" ? "원본 대조 " + esc(dot(b.verified_at)) : '<span class="tag-draft">원본 대조 전</span>';
-    return `<div class="cell"><strong class="answer${highlight ? " different" : ""}">${row.id === "graduation" ? esc(short).split("\n").join("<br>") : esc(short)}</strong>
+    return `<div class="cell">
+      <div class="answer${highlight ? " different" : ""}">${CompareRows.formatAnswer(row.id, text, esc)}</div>
       ${details.length ? `<details class="more"><summary>자세히 보기</summary><ul>${details.map(v => `<li>${esc(v)}</li>`).join("")}</ul></details>` : ""}
-      <div class="${basisDiff ? "basis-box" : "basis-line"}">${state} · ${esc(b.applies || "적용 기준 미표시")}<br>${links}</div></div>`;
+      <div class="${basisDiff ? "basis-box" : "basis-line"}">
+        <div class="scope">${esc(b.applies || "적용 기준 미표시")}</div>
+        <div class="sources-row">${state}${references}</div>
+      </div></div>`;
   }
 
   function renderTable() {
