@@ -131,7 +131,8 @@
     const {cell, text, sources, url} = result;
     const b = cell.basis;
     if (!text) return unknownBlock(d, row, url, row.label, result.unavailableNote);
-    const details = b.quote ? ["원문 인용 · " + b.quote] : [];
+    const details = [...(cell.applicationDetails || [])];
+    if (b.quote) details.unshift("원문 인용 · " + b.quote);
     let short = text;
     if (row.id === "career") {
       const entries = text.split(", ");

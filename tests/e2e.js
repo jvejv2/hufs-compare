@@ -52,7 +52,7 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
     `칩 ${chips.join("/")} · ?d=${url.searchParams.get("d")}`);
 
   const doubleMethodsMatch = () => page.locator('[data-row="method"] .answer').evaluateAll(values =>
-    values.length === 2 && values.every(value => value.textContent === "종합정보시스템"));
+    values.length === 2 && values.every(value => value.textContent === "종합정보시스템 → 전공/교직관리 → 이중전공 신청"));
   const recentMethodMatches = await doubleMethodsMatch();
   await page.selectOption("#year", "15~24학번");
   record("이중전공 신청 방법", "두 학번 구간과 두 학과에서 신청 방법이 동일함",
@@ -138,14 +138,18 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
     naAttr[0] === "_blank" && /noopener/.test(naAttr[1]) && /^확인 불가 — 베트남어과 홈페이지에서 .+ 보기, 새 탭$/.test(naAttr[2]) && popupUrl === naHref && /vietnamese\.hufs\.ac\.kr/.test(popupUrl),
     `${popupUrl} · "${naAttr[2]}"`);
   record("UC-02", "새 탭을 연 뒤에도 기존 탭의 학과 선택·비교표 유지", keep[0] === 2 && keep[1] === 2, `열 ${keep[0]}개, 칩 ${keep[1]}개`);
-  record("편람", "이중전공 최초·변경 일정과 편람 출처", await page.locator('[data-row=period] td').evaluateAll(cells => cells.length === 2 && cells.every(c => /11월 말/.test(c.innerText) && /11월 초/.test(c.innerText) && c.querySelector('a[href*="20260818_sugang_h1"]'))));
+  record("최초 이중전공 공고", "접수 마감과 배정 결과 발표 예정일 및 원문 확인",
+    await page.locator('[data-row="period"] td').evaluateAll((cells, expected) =>
+      cells.length === 2 && cells.every(cell => cell.querySelector(".answer")?.textContent === expected &&
+        cell.querySelector("details li:nth-child(2)")?.textContent.includes("2027년 1월 중순~하순") &&
+        cell.querySelector('a[href*="hufs/11282/subview.do?enc="]')), "2026.11.24. 10:00 ~ 11.30. 16:00 (접수 종료)"));
   record("졸업요건", "학생 화면의 졸업요건을 한 행으로 표시", await page.locator('[data-row="graduation"]').count() === 1 && !rows.includes("alternative"));
   const bad = await page.$$eval("table.compare tbody tr", (trs) => {
     const out = [];
     trs.forEach((tr) => tr.querySelectorAll("td").forEach((td, i) => {
       const host = i === 0 ? "vietnamese.hufs.ac.kr" : "chufs2.hufs.ac.kr";
       td.querySelectorAll("a[href]").forEach(link => {
-        const schoolSource = ["haksa.hufs.ac.kr", "e-book.hufs.ac.kr"].includes(link.hostname);
+        const schoolSource = ["haksa.hufs.ac.kr", "e-book.hufs.ac.kr", "www.hufs.ac.kr"].includes(link.hostname);
         if (!schoolSource && link.hostname !== host) out.push(link.href);
       });
     }));
@@ -198,7 +202,7 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
     const {rows, cohorts, answer} = window.CompareRows;
     const departments = window.Store.loadData().departments;
     const expectedByTrack = {
-      "이중전공": ["종합정보시스템", "42학점", "최초: 5월 말·11월 말 / 변경: 5월 초·11월 초 (정확한 날짜는 공지 확인)"],
+      "이중전공": ["종합정보시스템 → 전공/교직관리 → 이중전공 신청", "42학점", "2026.11.24. 10:00 ~ 11.30. 16:00 (접수 종료)"],
       "부전공": ["종합정보시스템", "21학점", "7월 중순·1월 중순 (정확한 날짜는 공지 확인)"]
     };
     if (departments.length !== 41) return false;
@@ -206,9 +210,10 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
       Object.entries(expectedByTrack).every(([track, expected]) =>
         ["method", "credits", "period"].every((id, index) => {
           const result = answer(dept, rows.find(row => row.id === id), year, track);
-          return result.text === expected[index] &&
-            result.cell.basis.applies.includes("신청 자격 충족 시") &&
-            result.sources[0]?.url.includes("20260818_sugang_h1");
+          const usesNotice = track === "이중전공" && id !== "credits";
+          return result.text === expected[index] && (usesNotice
+            ? result.cell.basis.applies.includes("2026-2학기 최초 이중전공 신청") && result.sources[0]?.url.includes("hufs/11282/subview.do?enc=")
+            : result.cell.basis.applies.includes("신청 자격 충족 시") && result.sources[0]?.url.includes("20260818_sugang_h1"));
         })
       )
     ));
@@ -243,8 +248,8 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
   const ielText = id => expanded.locator(`[data-row="${id}"] td`).first().innerText();
   record("국제통상학과 학사정보", "학과 진로, 졸업 기준, 공통 신청·선발 및 지정 과목표 제공",
     (await ielText("career")).includes("국제기구") && (await ielText("graduation")).includes("126학점") &&
-    (await ielText("graduation")).includes("134학점") && (await ielText("eligibility")).includes("1학년 2학기") &&
-    (await ielText("selection")).includes("32학점 이상") && (await ielText("required")).includes("이중전공에 적용되는 과목과 예외는 학과 확인 필요") &&
+    (await ielText("graduation")).includes("134학점") && (await ielText("eligibility")).includes("두 번째 학기") &&
+    (await ielText("selection")).includes("평점평균 100%") && (await ielText("required")).includes("이중전공에 적용되는 과목과 예외는 학과 확인 필요") &&
     await expanded.locator('[data-row="required"] td').first().locator('a[href*="H1_2026-2_manual.xls"]').count() === 1);
   await expanded.goto(`${BASE}/index.html?d=hufsdis,hufsrussia,eicc`);
   const firstRequired = () => expanded.locator('[data-row="required"] td .answer').allTextContents();
@@ -276,7 +281,8 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
   const updatedSelection = await expanded.locator('[data-row="selection"] td .answer').allTextContents();
   record("학과·시점별 예외", "중국언어문화학부 논문 폐지와 SSAI 2026-2 별도 선발 표시",
     updatedGraduation[0].includes("2025년 9월 1일") && updatedGraduation[0].includes("폐지") &&
-    updatedSelection[1].includes("2026-2") && updatedSelection[1].includes("이메일"));
+    updatedSelection[1].includes("서류심사") &&
+    (await expanded.locator('[data-row="selection"] td').nth(1).locator("details ul").textContent()).includes("학부 이메일"));
   await expanded.goto(`${BASE}/index.html?d=ld,lt`);
   await expanded.selectOption("#track","부전공");
   record("LD·LT 부전공 제한", "학교 공통 행과 별개로 해당 학부의 부전공 제한 표시",
@@ -310,6 +316,23 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
           .map(row => [dept.id, year, track, row.id].join("/")))));
       return missing.length === 4 &&
         missing.every(entry => entry.startsWith("vietnamese/") || entry.startsWith("somd/25학번 이후/"));
+    }));
+  record("수정된 LD·LT 기준과 AI 지원 요건", "학교 첨부표를 학과별로 적용하고 15~24학번·25학번 이후 우선학점 안내를 구분",
+    await expanded.evaluate(() => {
+      const {answer, rows} = window.CompareRows;
+      const departments = window.Store.loadData().departments;
+      const result = (deptId, rowId, year = "25학번 이후") =>
+        answer(departments.find(dept => dept.id === deptId), rows.find(row => row.id === rowId), year, "이중전공");
+      const notes = (deptId, rowId, year) => result(deptId, rowId, year).cell.applicationDetails.join(" ");
+      return result("ld","eligibility").text.includes("3.8") &&
+        notes("ld","eligibility").includes("TOEIC 885") &&
+        result("lt","eligibility").text.includes("4.0") && notes("lt","eligibility").includes("TOEIC 920") &&
+        result("langai","eligibility").text.includes("컴퓨팅사고") &&
+        result("hufspol","selection").text.includes("면접 30%") &&
+        result("econ","selection").text === "평점평균 100%" &&
+        notes("econ","selection","15~24학번").includes("1지망 34학점") &&
+        notes("econ","selection").includes("1지망 32학점") &&
+        result("ld","eligibility").sources.some(source => source.url.includes("153233/download.do"));
     }));
   await expanded.close();
   const p3 = await ctx.newPage();
@@ -432,8 +455,11 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
   const operatorValue = id => a.locator(`#row-matrix [data-question="${id}"]`).textContent();
   const doubleCredits = await operatorValue("credits");
   record("운영자 공통 신청 정보", "선택한 학과의 이중전공 공통 행 표시",
-    await operatorValue("method") === "종합정보시스템" &&
-    doubleCredits === "42학점" && (await operatorValue("period")).includes("11월 말"));
+    await a.locator('#row-matrix [data-question="method"]').textContent() === "종합정보시스템 → 전공/교직관리 → 이중전공 신청" &&
+    doubleCredits === "42학점" && (await operatorValue("period")).includes("접수 종료"));
+  record("운영자 이중전공 공고", "운영자도 발표 예정일과 접수 안내를 확인",
+    (await a.locator('#row-matrix [data-question="period"]').textContent()).includes("접수 종료") &&
+    (await a.locator('#row-matrix details li').allTextContents()).some(note => note.includes("2027년 1월 중순~하순")));
   await a.selectOption("#row-track","부전공");
   record("운영자 공통 이수학점", "이수 구분 변경 시 21학점으로 갱신", await operatorValue("credits") === "21학점");
   await a.selectOption("#row-track","이중전공");
