@@ -216,6 +216,13 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
   await expanded.click("#add-btn");
   record("학과 목록", "서울캠퍼스 41개 학과·학부 제공",
     await expanded.locator("#picker [data-toggle]").count() === 41);
+  await expanded.goto(`${BASE}/index.html?d=iel,econ`);
+  const ielText = id => expanded.locator(`[data-row="${id}"] td`).first().innerText();
+  record("국제통상학과 학사정보", "학과 진로, 졸업 기준, 공통 신청·선발 및 지정 과목표 제공",
+    (await ielText("career")).includes("국제기구") && (await ielText("graduation")).includes("126학점") &&
+    (await ielText("graduation")).includes("134학점") && (await ielText("eligibility")).includes("1학년 2학기") &&
+    (await ielText("selection")).includes("32학점 이상") && (await ielText("required")).includes("이중전공에 적용되는 과목과 예외는 학과 확인 필요") &&
+    await expanded.locator('[data-row="required"] a[href*="H1_2026-2_manual.xls"]').count() === 1);
   await expanded.close();
   const p3 = await ctx.newPage();
   watch(p3);

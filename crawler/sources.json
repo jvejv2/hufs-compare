@@ -403,10 +403,43 @@
       "campus": "서울",
       "home_url": "https://iel.hufs.ac.kr/",
       "sources": {
-        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://iel.hufs.ac.kr/" }] },
-        "career": { "pages": [], "fallback_url": "https://iel.hufs.ac.kr/" },
-        "graduation": { "pages": [], "fallback_url": "https://iel.hufs.ac.kr/" },
-        "double": { "pages": [], "fallback_url": "https://iel.hufs.ac.kr/" }
+        "intro": {
+          "pages": [
+            {
+              "label": "학과장 인사말",
+              "url": "https://iel.hufs.ac.kr/iel/2469/subview.do"
+            }
+          ]
+        },
+        "career": {
+          "pages": [
+            {
+              "label": "학과장 인사말·졸업생 진로",
+              "url": "https://iel.hufs.ac.kr/iel/2469/subview.do"
+            }
+          ]
+        },
+        "graduation": {
+          "pages": [
+            {
+              "label": "학과 졸업요건",
+              "url": "https://iel.hufs.ac.kr/iel/6382/subview.do"
+            },
+            {
+              "label": "학번별 졸업학점 배분표",
+              "url": "https://iel.hufs.ac.kr/hufs/11373/subview.do"
+            }
+          ]
+        },
+        "double": {
+          "pages": [
+            {
+              "label": "학교 이중전공 안내",
+              "url": "https://iel.hufs.ac.kr/hufs/11384/subview.do"
+            }
+          ],
+          "fallback_url": "https://iel.hufs.ac.kr/iel/6380/subview.do"
+        }
       }
     },
     {
