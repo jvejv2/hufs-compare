@@ -1868,3 +1868,2337 @@ for (const [id, profile] of Object.entries({
   department.home_url = profile.home_url;
   Object.assign(department.cells, profile.cells);
 }
+
+// 서울캠퍼스 학과별 공식 출처와 학번별 비교 항목.
+for (const [id, profile] of Object.entries({
+  "cle": {
+    "home_url": "https://cle.hufs.ac.kr/cle/index.do",
+    "cells": {
+      "intro": {
+        "status": "unverified",
+        "summary": "중국어와 중국어 교수법, 교육 실습을 바탕으로 중등 중국어 교원과 교육 전문가를 양성한다.",
+        "basis": {
+          "applies": "학과 소개",
+          "source_label": "학과 소개",
+          "sources": [
+            {
+              "label": "학과 소개",
+              "url": "https://cle.hufs.ac.kr/cle/m01_s01.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "graduation": {
+        "status": "unverified",
+        "summary": "학과 내규 기준, 16학번 이후 제1전공은 FLEX 중국어(듣기·읽기) 600점 이상, 이중전공은 500점 이상이다. HSK 5급으로 대체할 수 있으며, 교원자격 미취득을 희망하는 학생의 포트폴리오 대체는 상담 3회 및 심사 등 학과 조건을 확인한다. 교원자격을 희망하는 경우 교직·기본이수 요건을 별도 확인.",
+        "basis": {
+          "applies": "학번·전공별 적용 범위는 본문 참조",
+          "source_label": "학과 졸업 안내",
+          "sources": [
+            {
+              "label": "학과 졸업 안내",
+              "url": "https://cle.hufs.ac.kr/cle/m03_s02.do"
+            },
+            {
+              "label": "서울 2026-2 수강편람",
+              "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "career": {
+        "status": "unverified",
+        "summary": "학교는 중등 중국어 교원 등 중국어교육 전문가를 양성한다고 안내한다.",
+        "basis": {
+          "applies": "학과 공통 소개",
+          "source_label": "학교 공식 학과 소개",
+          "sources": [
+            {
+              "label": "한국외대 학과 소개",
+              "url": "https://www.hufs.ac.kr/hufs/11232/subview.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "double": {
+        "status": "unverified",
+        "facts": [
+          {
+            "label": "대상",
+            "value": "비사범대 학생은 사범대학 학과로 이수 불가. 학교 공통 · 최초: 1학년 2학기 재학생 또는 해당 학기 편입 희망자 / 변경: 3학기 이상 재학생·휴학생"
+          },
+          {
+            "label": "부전공 신청 자격",
+            "value": "비사범대 학생은 사범대학 학과로 이수 불가. 학교 공통 · 2개 학기 이상 재학생·휴학생"
+          },
+          {
+            "label": "선발",
+            "value": "학교 공통 · 두 학기 이수 후 15~24학번 34학점, 25학번 이후 32학점 이상 취득자 우선 배정. 학과별 합격선·추가 심사 확인 필요."
+          },
+          {
+            "label": "부전공 선발",
+            "value": "학교 공통 · 신청한 부전공으로 배정. 학과·캠퍼스별 신청 제한은 원문 확인."
+          },
+          {
+            "label": "필수(15~24학번)",
+            "value": "교원자격 과정은 중국어교육론 등 기본이수 7개 영역에서 각 1과목, 총 21학점 이상과 교과교육 3과목 8학점 이상을 확인. 학번별 일반 전필과 예외는 원문 참조."
+          },
+          {
+            "label": "필수(25학번 이후)",
+            "value": "교원자격 과정은 중국어교육론 등 기본이수 7개 영역에서 각 1과목, 총 21학점 이상과 교과교육 3과목 8학점 이상을 확인. 학번별 일반 전필과 예외는 원문 참조."
+          }
+        ],
+        "basis": {
+          "applies": "학교 공통 신청 기준 및 학과별 선발·이수 기준",
+          "source_label": "학과 전공필수 안내",
+          "sources": [
+            {
+              "label": "학과 전공필수 안내",
+              "url": "https://cle.hufs.ac.kr/cle/m03_s02.do"
+            },
+            {
+              "label": "서울 2026-2 수강편람 전공필수 부록",
+              "url": "https://haksa.hufs.ac.kr/sites/haksa/manual/H1/H1_2026-2_manual.xls"
+            },
+            {
+              "label": "서울 2026-2 수강편람",
+              "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+            },
+            {
+              "label": "학과 공식 홈페이지",
+              "url": "https://cle.hufs.ac.kr/cle/index.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      }
+    }
+  },
+  "fe": {
+    "home_url": "https://fe.hufs.ac.kr/fe/index.do",
+    "cells": {
+      "intro": {
+        "status": "unverified",
+        "summary": "프랑스어 구사 능력과 언어·문학·문화 이해, 프랑스어 교수법을 함께 공부한다.",
+        "basis": {
+          "applies": "학과 소개",
+          "source_label": "학과 소개",
+          "sources": [
+            {
+              "label": "학과 소개",
+              "url": "https://fe.hufs.ac.kr/fe/4517/subview.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "graduation": {
+        "status": "unverified",
+        "summary": "11학번 이후 학과 졸업요건: 프랑스어 FLEX 듣기·읽기 510점 이상, 학과 쓰기·말하기 시험 통과 또는 DELF B2 이상으로 대체, 영어 인증 TOEIC 710점 이상. 교원자격은 졸업과 별개이며 기본이수·교과교육·실습 등 추가 요건 확인.",
+        "basis": {
+          "applies": "학번·전공별 적용 범위는 본문 참조",
+          "source_label": "학과 졸업 안내",
+          "sources": [
+            {
+              "label": "학과 졸업 안내",
+              "url": "https://fe.hufs.ac.kr/fe/4526/subview.do"
+            },
+            {
+              "label": "서울 2026-2 수강편람",
+              "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "career": {
+        "status": "unverified",
+        "summary": "졸업생은 중등교육, 연구, 통번역, 언론 및 기업 등에서 활동한다.",
+        "basis": {
+          "applies": "학과 공통 소개",
+          "source_label": "학교 공식 학과 소개",
+          "sources": [
+            {
+              "label": "한국외대 학과 소개",
+              "url": "https://www.hufs.ac.kr/hufs/11232/subview.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "double": {
+        "status": "unverified",
+        "facts": [
+          {
+            "label": "대상",
+            "value": "비사범대 학생은 사범대학 학과로 이수 불가. 학교 공통 · 최초: 1학년 2학기 재학생 또는 해당 학기 편입 희망자 / 변경: 3학기 이상 재학생·휴학생"
+          },
+          {
+            "label": "부전공 신청 자격",
+            "value": "비사범대 학생은 사범대학 학과로 이수 불가. 학교 공통 · 2개 학기 이상 재학생·휴학생"
+          },
+          {
+            "label": "선발",
+            "value": "학교 공통 · 두 학기 이수 후 15~24학번 34학점, 25학번 이후 32학점 이상 취득자 우선 배정. 학과별 합격선·추가 심사 확인 필요."
+          },
+          {
+            "label": "부전공 선발",
+            "value": "학교 공통 · 신청한 부전공으로 배정. 학과·캠퍼스별 신청 제한은 원문 확인."
+          },
+          {
+            "label": "필수(15~24학번)",
+            "value": "프랑스어 읽기·회화·문법·작문교육 등 지정 과목은 전공필수표 참고. 복수교원자격 희망자는 별도 기본이수·교과교육 과목 확인."
+          },
+          {
+            "label": "필수(25학번 이후)",
+            "value": "프랑스어 읽기·회화·문법·작문교육 등 지정 과목은 전공필수표 참고. 복수교원자격 희망자는 별도 기본이수·교과교육 과목 확인."
+          }
+        ],
+        "basis": {
+          "applies": "학교 공통 신청 기준 및 학과별 선발·이수 기준",
+          "source_label": "학과 전공필수 안내",
+          "sources": [
+            {
+              "label": "학과 전공필수 안내",
+              "url": "https://fe.hufs.ac.kr/fe/4526/subview.do"
+            },
+            {
+              "label": "서울 2026-2 수강편람 전공필수 부록",
+              "url": "https://haksa.hufs.ac.kr/sites/haksa/manual/H1/H1_2026-2_manual.xls"
+            },
+            {
+              "label": "서울 2026-2 수강편람",
+              "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+            },
+            {
+              "label": "학과 공식 홈페이지",
+              "url": "https://fe.hufs.ac.kr/fe/index.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      }
+    }
+  },
+  "hufsjp": {
+    "home_url": "https://hufsjp.hufs.ac.kr/hufsjp2/index.do",
+    "cells": {
+      "intro": {
+        "status": "unverified",
+        "summary": "일본어를 바탕으로 일본의 사회·문화, 정치·경제, 역사와 지역 현안을 공부한다.",
+        "basis": {
+          "applies": "학과 소개",
+          "source_label": "학과 소개",
+          "sources": [
+            {
+              "label": "학과 소개",
+              "url": "https://hufsjp.hufs.ac.kr/hufsjp2/4619/subview.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "graduation": {
+        "status": "unverified",
+        "summary": "일본어 졸업인증은 제1전공 FLEX 700점·JLPT N1 120점·JPT 750점 중 하나, 이중전공 FLEX 600점·JLPT N1 100점·JPT 650점 중 하나 이상. FLEX는 듣기·읽기 기준이다. 부전공자는 21학점을 이수하며 별도 일본어 졸업인증이 없다.",
+        "basis": {
+          "applies": "학번·전공별 적용 범위는 본문 참조",
+          "source_label": "학과 졸업 안내",
+          "sources": [
+            {
+              "label": "학과 졸업 안내",
+              "url": "https://hufsjp.hufs.ac.kr/hufsjp2/4630/subview.do"
+            },
+            {
+              "label": "서울 2026-2 수강편람",
+              "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "career": {
+        "status": "unverified",
+        "summary": "일본 관련 국제협력·외교, 일본 기업 또는 일본과 거래하는 기업의 경영·마케팅·무역 분야 등으로 진출한다.",
+        "basis": {
+          "applies": "학과에서 안내하는 진로",
+          "source_label": "졸업 후 진로",
+          "sources": [
+            {
+              "label": "졸업 후 진로",
+              "url": "https://hufsjp.hufs.ac.kr/hufsjp2/4619/subview.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "double": {
+        "status": "unverified",
+        "facts": [
+          {
+            "label": "대상",
+            "value": "일본언어문화학부 소속 학생은 융합일본지역학부를 이중전공으로 이수할 수 없음."
+          },
+          {
+            "label": "부전공 신청 자격",
+            "value": "학교 공통 · 2개 학기 이상 재학생·휴학생"
+          },
+          {
+            "label": "선발",
+            "value": "학교 공통 · 두 학기 이수 후 15~24학번 34학점, 25학번 이후 32학점 이상 취득자 우선 배정. 학과별 합격선·추가 심사 확인 필요."
+          },
+          {
+            "label": "부전공 선발",
+            "value": "학교 공통 · 신청한 부전공으로 배정. 학과·캠퍼스별 신청 제한은 원문 확인."
+          },
+          {
+            "label": "필수(15~24학번)",
+            "value": "초급일본어회화(1)·(2), 일본지역학입문1·2, 융합일본지역학의이해1·2. 명칭 변경 및 대체 과목은 학부 전공필수표 확인."
+          },
+          {
+            "label": "필수(25학번 이후)",
+            "value": "초급일본어회화(1)·(2), 일본지역학입문1·2, 융합일본지역학의이해1·2. 명칭 변경 및 대체 과목은 학부 전공필수표 확인."
+          },
+          {
+            "label": "부전공 필수 과목",
+            "value": "의무 없음"
+          }
+        ],
+        "basis": {
+          "applies": "학교 공통 신청 기준 및 학과별 선발·이수 기준",
+          "source_label": "학과 전공필수 안내",
+          "sources": [
+            {
+              "label": "학과 전공필수 안내",
+              "url": "https://hufsjp.hufs.ac.kr/hufsjp2/4627/subview.do"
+            },
+            {
+              "label": "서울 2026-2 수강편람",
+              "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+            },
+            {
+              "label": "학과 공식 홈페이지",
+              "url": "https://hufsjp.hufs.ac.kr/hufsjp2/index.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      }
+    }
+  },
+  "italiano": {
+    "home_url": "https://italiano.hufs.ac.kr/italiano/index.do",
+    "cells": {
+      "intro": {
+        "status": "unverified",
+        "summary": "이탈리아어 의사소통 능력을 기르고 이탈리아 문학·문화, 사회와 지역을 공부한다.",
+        "basis": {
+          "applies": "학과 소개",
+          "source_label": "학과 소개",
+          "sources": [
+            {
+              "label": "학과 소개",
+              "url": "https://italiano.hufs.ac.kr/italiano/3468/subview.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "graduation": {
+        "status": "unverified",
+        "summary": "제1전공 일반 졸업학점은 15~24학번 134학점, 25학번 이후 126학점이다. 학과의 교내 FLEX 졸업시험 안내는 확인했으나 이탈리아어과의 최신 합격점, 대체 및 이중·부전공별 적용 범위는 학과 확인 필요.",
+        "basis": {
+          "applies": "학번·전공별 적용 범위는 본문 참조",
+          "source_label": "학과 졸업 안내",
+          "sources": [
+            {
+              "label": "학과 졸업 안내",
+              "url": "https://italiano.hufs.ac.kr/italiano/3485/subview.do"
+            },
+            {
+              "label": "학교·학과 추가 졸업 기준",
+              "url": "https://www.hufs.ac.kr/hufs/11373/subview.do"
+            },
+            {
+              "label": "서울 2026-2 수강편람",
+              "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "career": {
+        "status": "unverified",
+        "summary": "이탈리아 진출 기업, 무역·관광기관, 외교·공공기관, 패션·문화·예술 분야 등으로 진출한다.",
+        "basis": {
+          "applies": "학과에서 안내하는 진로",
+          "source_label": "졸업 후 진로",
+          "sources": [
+            {
+              "label": "졸업 후 진로",
+              "url": "https://builder.hufs.ac.kr/user/indexSub.action?codyMenuSeq=43003058&linkUrl=2_6.html&mainFrame=right&menuType=T&siteId=occidental&sortChar=A&uId=2"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "double": {
+        "status": "unverified",
+        "facts": [
+          {
+            "label": "대상",
+            "value": "학교 공통 · 최초: 1학년 2학기 재학생 또는 해당 학기 편입 희망자 / 변경: 3학기 이상 재학생·휴학생"
+          },
+          {
+            "label": "부전공 신청 자격",
+            "value": "학교 공통 · 2개 학기 이상 재학생·휴학생"
+          },
+          {
+            "label": "선발",
+            "value": "학교 공통 · 두 학기 이수 후 15~24학번 34학점, 25학번 이후 32학점 이상 취득자 우선 배정. 학과별 합격선·추가 심사 확인 필요."
+          },
+          {
+            "label": "부전공 선발",
+            "value": "학교 공통 · 신청한 부전공으로 배정. 학과·캠퍼스별 신청 제한은 원문 확인."
+          },
+          {
+            "label": "필수(15~24학번)",
+            "value": "2026-2 전공필수표에 초급 이탈리아어문법, 초·중급 시청각, 시사이탈리아어, 이탈리아인문학텍스트의이해가 안내된다. 이중전공 적용 및 대체 과목은 학과 확인 필요."
+          },
+          {
+            "label": "필수(25학번 이후)",
+            "value": "2026-2 전공필수표에 초급 이탈리아어문법, 초·중급 시청각, 시사이탈리아어, 이탈리아인문학텍스트의이해가 안내된다. 이중전공 적용 및 대체 과목은 학과 확인 필요."
+          }
+        ],
+        "basis": {
+          "applies": "학교 공통 신청 기준 및 학과별 선발·이수 기준",
+          "source_label": "학과 전공필수 안내",
+          "sources": [
+            {
+              "label": "학과 전공필수 안내",
+              "url": "https://italiano.hufs.ac.kr/italiano/3468/subview.do"
+            },
+            {
+              "label": "서울 2026-2 수강편람 전공필수 부록",
+              "url": "https://haksa.hufs.ac.kr/sites/haksa/manual/H1/H1_2026-2_manual.xls"
+            },
+            {
+              "label": "서울 2026-2 수강편람",
+              "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+            },
+            {
+              "label": "학과 공식 홈페이지",
+              "url": "https://italiano.hufs.ac.kr/italiano/index.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      }
+    }
+  },
+  "india": {
+    "home_url": "https://india.hufs.ac.kr/india/index.do",
+    "name": "인도·남아시아학과",
+    "cells": {
+      "intro": {
+        "status": "unverified",
+        "summary": "힌디어와 인도·남아시아의 문학, 역사, 문화와 지역을 공부한다. 공식 홈페이지의 현재 학과명은 인도·남아시아학과다.",
+        "basis": {
+          "applies": "학과 소개",
+          "source_label": "학과 소개",
+          "sources": [
+            {
+              "label": "학과 소개",
+              "url": "https://india.hufs.ac.kr/india/m01_s02.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "graduation": {
+        "status": "unverified",
+        "summary": "학과 졸업시험 안내: 힌디어 FLEX 500점 이상. 졸업에는 학번에 맞는 영역별 학점과 전공필수 이수가 필요하다. 25학번 이후 총학점과 이수 배분은 최신 학교 학점표 참조. 부전공에 대한 별도 시험 적용은 확인 필요.",
+        "basis": {
+          "applies": "학번·전공별 적용 범위는 본문 참조",
+          "source_label": "학과 졸업 안내",
+          "sources": [
+            {
+              "label": "학과 졸업 안내",
+              "url": "https://india.hufs.ac.kr/india/m03_s04.do"
+            },
+            {
+              "label": "학교·학과 추가 졸업 기준",
+              "url": "https://www.hufs.ac.kr/hufs/11373/subview.do"
+            },
+            {
+              "label": "서울 2026-2 수강편람",
+              "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "career": {
+        "status": "unverified",
+        "summary": "인도에 진출했거나 진출을 준비하는 기업의 무역·마케팅·기획 등 인도 관련 업무를 진로로 안내한다.",
+        "basis": {
+          "applies": "학과에서 안내하는 진로",
+          "source_label": "졸업 후 진로",
+          "sources": [
+            {
+              "label": "졸업 후 진로",
+              "url": "https://polski.hufs.ac.kr/sites/iei/file/2025%EC%A0%84%EA%B3%B5%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81%28%EC%84%9C%EC%9A%B8%29.pdf#page=19"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "double": {
+        "status": "unverified",
+        "facts": [
+          {
+            "label": "대상",
+            "value": "학교 공통 · 최초: 1학년 2학기 재학생 또는 해당 학기 편입 희망자 / 변경: 3학기 이상 재학생·휴학생"
+          },
+          {
+            "label": "부전공 신청 자격",
+            "value": "학교 공통 · 2개 학기 이상 재학생·휴학생"
+          },
+          {
+            "label": "선발",
+            "value": "학교 공통 · 두 학기 이수 후 15~24학번 34학점, 25학번 이후 32학점 이상 취득자 우선 배정. 학과별 합격선·추가 심사 확인 필요."
+          },
+          {
+            "label": "부전공 선발",
+            "value": "학교 공통 · 신청한 부전공으로 배정. 학과·캠퍼스별 신청 제한은 원문 확인."
+          },
+          {
+            "label": "필수(15~24학번)",
+            "value": "학과 안내: 21학번까지 초급힌디어강독, 초·중급 힌디어문법의 각 (1)·(2). 22학번부터 초·중급힌디어 I·II와 각 문법·회화 (1)·(2). 이중전공 적용·대체는 학과 확인 필요."
+          },
+          {
+            "label": "필수(25학번 이후)",
+            "value": "학과 안내: 초·중급힌디어 I·II와 각 문법·회화 (1)·(2). 이중전공 적용·대체는 학과 확인 필요."
+          }
+        ],
+        "basis": {
+          "applies": "학교 공통 신청 기준 및 학과별 선발·이수 기준",
+          "source_label": "학과 전공필수 안내",
+          "sources": [
+            {
+              "label": "학과 전공필수 안내",
+              "url": "https://india.hufs.ac.kr/india/m03_s04.do"
+            },
+            {
+              "label": "서울 2026-2 수강편람 전공필수 부록",
+              "url": "https://haksa.hufs.ac.kr/sites/haksa/manual/H1/H1_2026-2_manual.xls"
+            },
+            {
+              "label": "서울 2026-2 수강편람",
+              "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+            },
+            {
+              "label": "학과 공식 홈페이지",
+              "url": "https://india.hufs.ac.kr/india/index.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      }
+    }
+  },
+  "hufsjp1": {
+    "home_url": "https://hufsjp1.hufs.ac.kr/hufsjp/index.do",
+    "cells": {
+      "intro": {
+        "status": "unverified",
+        "summary": "일본어를 체계적으로 익히고 일본어학·문학을 중심으로 일본 언어와 문화를 탐구한다.",
+        "basis": {
+          "applies": "학과 소개",
+          "source_label": "학과 소개",
+          "sources": [
+            {
+              "label": "학과 소개",
+              "url": "https://hufsjp1.hufs.ac.kr/hufsjp/index.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "graduation": {
+        "status": "unverified",
+        "summary": "일본어 인증: 제1전공 FLEX 듣기·읽기 700점, JLPT N1 합격 및 120점, JPT 750점 중 하나 이상. 이중전공은 FLEX 600점, JLPT N1 합격, JPT 700점 중 하나. 해당 졸업식 기준 2년 이내 성적이며 부전공에는 일본어 성적표·졸업시험 의무가 없다.",
+        "basis": {
+          "applies": "학번·전공별 적용 범위는 본문 참조",
+          "source_label": "학과 졸업 안내",
+          "sources": [
+            {
+              "label": "학과 졸업 안내",
+              "url": "https://hufsjp1.hufs.ac.kr/hufsjp/3673/subview.do"
+            },
+            {
+              "label": "서울 2026-2 수강편람",
+              "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "career": {
+        "status": "unverified",
+        "summary": "한일 문화 교류·콘텐츠, 무역·관광, 일본 관련 연구, 통번역 및 교육 분야를 진로로 안내한다.",
+        "basis": {
+          "applies": "학과에서 안내하는 진로",
+          "source_label": "졸업 후 진로",
+          "sources": [
+            {
+              "label": "졸업 후 진로",
+              "url": "https://hufs.ac.kr/sites/iei/file/2025%EC%A0%84%EA%B3%B5%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81%28%EC%84%9C%EC%9A%B8%29.pdf#page=24"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "double": {
+        "status": "unverified",
+        "facts": [
+          {
+            "label": "대상",
+            "value": "융합일본지역학부 소속 학생은 일본언어문화학부를 이중전공으로 이수할 수 없음."
+          },
+          {
+            "label": "부전공 신청 자격",
+            "value": "학교 공통 · 2개 학기 이상 재학생·휴학생"
+          },
+          {
+            "label": "선발",
+            "value": "학교 공통 · 두 학기 이수 후 15~24학번 34학점, 25학번 이후 32학점 이상 취득자 우선 배정. 학과별 합격선·추가 심사 확인 필요."
+          },
+          {
+            "label": "부전공 선발",
+            "value": "학교 공통 · 신청한 부전공으로 배정. 학과·캠퍼스별 신청 제한은 원문 확인."
+          },
+          {
+            "label": "필수(15~24학번)",
+            "value": "18~23학번은 초급일본어회화(1)·(2), 언어문화로일본읽기(1)·(2), 일본언어연구세미나·일본문예연구세미나. 24학번은 읽기 2과목 제외. 15~17학번과 폐지 과목의 대체는 원문 확인."
+          },
+          {
+            "label": "필수(25학번 이후)",
+            "value": "초급일본어회화(1)·(2), 일본언어연구세미나, 일본문예연구세미나."
+          },
+          {
+            "label": "부전공 필수 과목",
+            "value": "의무 없음"
+          }
+        ],
+        "basis": {
+          "applies": "학교 공통 신청 기준 및 학과별 선발·이수 기준",
+          "source_label": "학과 전공필수 안내",
+          "sources": [
+            {
+              "label": "학과 전공필수 안내",
+              "url": "https://hufsjp1.hufs.ac.kr/hufsjp/m03_s02.do"
+            },
+            {
+              "label": "서울 2026-2 수강편람",
+              "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+            },
+            {
+              "label": "학과 공식 홈페이지",
+              "url": "https://hufsjp1.hufs.ac.kr/hufsjp/index.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      }
+    }
+  },
+  "somd": {
+    "home_url": "https://somd.hufs.ac.kr/somd/index.do",
+    "cells": {
+      "intro": {
+        "status": "unverified",
+        "summary": "1학년에 전공을 탐색하고 2학년 진급 때 전공선택 또는 자율융합 트랙을 선택하는 서울캠퍼스 학부다.",
+        "basis": {
+          "applies": "학과 소개",
+          "source_label": "학과 소개",
+          "sources": [
+            {
+              "label": "학과 소개",
+              "url": "https://somd.hufs.ac.kr/somd/15235/subview.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "graduation": {
+        "status": "unverified",
+        "summary": "2개 학기 이후 제1전공과 이중전공을 선택한다. 전공선택 트랙은 배정받은 학과의 졸업요건을 확인한다. 자율융합 트랙은 융합전공을 제1전공으로 선택할 수 있고 이중전공 또는 부전공 이수가 필요하다. 학부 자체 단일 졸업 기준으로 일괄 판단할 수 없다.",
+        "basis": {
+          "applies": "학번·전공별 적용 범위는 본문 참조",
+          "source_label": "학과 졸업 안내",
+          "sources": [
+            {
+              "label": "학과 졸업 안내",
+              "url": "https://somd.hufs.ac.kr/somd/m03_s02.do"
+            },
+            {
+              "label": "서울 2026-2 수강편람",
+              "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "career": {
+        "status": "unverified",
+        "summary": "선택한 학과나 융합전공에 따라 진로가 달라진다. 1학년 전공 탐색 세미나를 통해 진로와 학업 계획을 세운다.",
+        "basis": {
+          "applies": "학과에서 안내하는 진로",
+          "source_label": "졸업 후 진로",
+          "sources": [
+            {
+              "label": "졸업 후 진로",
+              "url": "https://somd.hufs.ac.kr/somd/m03_s02.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "double": {
+        "status": "unverified",
+        "facts": [
+          {
+            "label": "대상",
+            "value": "자유전공학부 재학생은 2개 학기 후 제1전공과 이중전공을 선택. 타 학과 학생의 자유전공학부 이중전공 진입 기준은 공개자료에서 확인 불가."
+          },
+          {
+            "label": "부전공 신청 자격",
+            "value": "자유전공학부생의 부전공 가능 범위는 선택한 학과와 트랙에 따라 다름. 학사종합지원센터 확인."
+          },
+          {
+            "label": "선발",
+            "value": "학부생의 전공 배정은 전공선택·자율융합 트랙 안내를 확인. 타 학과 학생의 학부 진입 선발 방식은 확인 불가."
+          },
+          {
+            "label": "부전공 선발",
+            "value": "자유전공학부생의 부전공 가능 범위는 선택한 학과와 트랙에 따라 다름. 학사종합지원센터 확인."
+          }
+        ],
+        "basis": {
+          "applies": "학교 공통 신청 기준 및 학과별 선발·이수 기준",
+          "source_label": "학과 이중전공 선발 안내",
+          "sources": [
+            {
+              "label": "학과 이중전공 선발 안내",
+              "url": "https://somd.hufs.ac.kr/somd/m03_s02.do"
+            },
+            {
+              "label": "서울 2026-2 수강편람",
+              "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+            },
+            {
+              "label": "학과 공식 홈페이지",
+              "url": "https://somd.hufs.ac.kr/somd/index.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      }
+    }
+  },
+  "hufspol": {
+    "home_url": "https://hufspol.hufs.ac.kr/hufspol/index.do",
+    "cells": {
+      "intro": {
+        "status": "unverified",
+        "summary": "국내 정치와 국제관계, 정치 제도와 정책을 사회과학적으로 분석한다.",
+        "basis": {
+          "applies": "학과 소개",
+          "source_label": "학과 소개",
+          "sources": [
+            {
+              "label": "학과 소개",
+              "url": "https://hufspol.hufs.ac.kr/hufspol/m01_s02.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "graduation": {
+        "status": "unverified",
+        "summary": "제1전공·이중전공은 지정 전공필수 이수와 2026학년도 1학기부터 졸업시험 또는 대체 기준 충족이 필요하다. 시험은 두 과목 모두 70점 이상, 응시 대상은 7학기 이상 등록하고 전공필수를 마친 학생이다. 부전공은 최소 이수학점을 충족한다.",
+        "basis": {
+          "applies": "학번·전공별 적용 범위는 본문 참조",
+          "source_label": "학과 졸업 안내",
+          "sources": [
+            {
+              "label": "학과 졸업 안내",
+              "url": "https://hufspol.hufs.ac.kr/hufspol/12226/subview.do"
+            },
+            {
+              "label": "서울 2026-2 수강편람",
+              "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "career": {
+        "status": "unverified",
+        "summary": "정치·외교·공직, 언론, 국제기구·시민단체, 기업과 국내외 대학원·연구기관 등으로 진출한다.",
+        "basis": {
+          "applies": "학과에서 안내하는 진로",
+          "source_label": "졸업 후 진로",
+          "sources": [
+            {
+              "label": "졸업 후 진로",
+              "url": "https://hufspol.hufs.ac.kr/sites/iei/file/2025%EC%A0%84%EA%B3%B5%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81%28%EC%84%9C%EC%9A%B8%29.pdf#page=27"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "double": {
+        "status": "unverified",
+        "facts": [
+          {
+            "label": "대상",
+            "value": "학교 공통 · 최초: 1학년 2학기 재학생 또는 해당 학기 편입 희망자 / 변경: 3학기 이상 재학생·휴학생"
+          },
+          {
+            "label": "부전공 신청 자격",
+            "value": "학교 공통 · 2개 학기 이상 재학생·휴학생"
+          },
+          {
+            "label": "선발",
+            "value": "학교 공통 · 두 학기 이수 후 15~24학번 34학점, 25학번 이후 32학점 이상 취득자 우선 배정. 학과별 합격선·추가 심사 확인 필요."
+          },
+          {
+            "label": "부전공 선발",
+            "value": "학교 공통 · 신청한 부전공으로 배정. 학과·캠퍼스별 신청 제한은 원문 확인."
+          },
+          {
+            "label": "필수(15~24학번)",
+            "value": "학과 안내상 정치학개론·국제관계개론·한국정치·비교정치가 공통이며 구 기준은 조사방법·정치사상·국제정치이론 3과목 추가. 원문의 ‘24학번 이전·이후’가 24학번에서 겹치므로 해당 학번은 적용 기준 확인 필요."
+          },
+          {
+            "label": "필수(25학번 이후)",
+            "value": "정치학개론, 국제관계개론, 한국정치, 비교정치."
+          },
+          {
+            "label": "부전공 필수 과목",
+            "value": "의무 없음"
+          }
+        ],
+        "basis": {
+          "applies": "학교 공통 신청 기준 및 학과별 선발·이수 기준",
+          "source_label": "학과 전공필수 안내",
+          "sources": [
+            {
+              "label": "학과 전공필수 안내",
+              "url": "https://hufspol.hufs.ac.kr/hufspol/12226/subview.do"
+            },
+            {
+              "label": "서울 2026-2 수강편람",
+              "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+            },
+            {
+              "label": "학과 공식 홈페이지",
+              "url": "https://hufspol.hufs.ac.kr/hufspol/index.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      }
+    }
+  },
+  "chufs1": {
+    "home_url": "https://chufs1.hufs.ac.kr/chufs/index.do",
+    "cells": {
+      "intro": {
+        "status": "unverified",
+        "summary": "중국어 능력을 기르고 중국의 언어·문학·문화와 중국 관련 데이터 활용을 공부한다.",
+        "basis": {
+          "applies": "학과 소개",
+          "source_label": "학과 소개",
+          "sources": [
+            {
+              "label": "학과 소개",
+              "url": "https://chufs1.hufs.ac.kr/chufs/3820/subview.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "graduation": {
+        "status": "unverified",
+        "summary": "2025년 9월 1일부터 졸업논문 심사 요건이 폐지됐다. 중국어 인증은 제1전공·전공심화 FLEX 600점 또는 新HSK 6급 이상, 이중전공 FLEX 400점 또는 新HSK 4급 이상. 성적 유효기간, 대체 절차, 입학시기·세부전공별 학점 배분은 학부 규정 확인.",
+        "basis": {
+          "applies": "학번·전공별 적용 범위는 본문 참조",
+          "source_label": "학과 졸업 안내",
+          "sources": [
+            {
+              "label": "학과 졸업 안내",
+              "url": "https://chufs1.hufs.ac.kr/chufs/3990/subview.do"
+            },
+            {
+              "label": "서울 2026-2 수강편람",
+              "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "career": {
+        "status": "unverified",
+        "summary": "졸업생은 학계, 기업, 금융, 언론, 정부기관 및 국제기구 등에서 중국 관련 업무를 한다.",
+        "basis": {
+          "applies": "학과에서 안내하는 진로",
+          "source_label": "졸업 후 진로",
+          "sources": [
+            {
+              "label": "졸업 후 진로",
+              "url": "https://chufs1.hufs.ac.kr/chufs/3982/subview.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "double": {
+        "status": "unverified",
+        "facts": [
+          {
+            "label": "대상",
+            "value": "학교 공통 · 최초: 1학년 2학기 재학생 또는 해당 학기 편입 희망자 / 변경: 3학기 이상 재학생·휴학생"
+          },
+          {
+            "label": "부전공 신청 자격",
+            "value": "학교 공통 · 2개 학기 이상 재학생·휴학생"
+          },
+          {
+            "label": "선발",
+            "value": "학교 공통 · 두 학기 이수 후 15~24학번 34학점, 25학번 이후 32학점 이상 취득자 우선 배정. 학과별 합격선·추가 심사 확인 필요."
+          },
+          {
+            "label": "부전공 선발",
+            "value": "학교 공통 · 신청한 부전공으로 배정. 학과·캠퍼스별 신청 제한은 원문 확인."
+          },
+          {
+            "label": "필수(15~24학번)",
+            "value": "입학년도·세부전공별 학점 및 전공필수표 확인. 2026-2 부록에는 학부 공통과 세부전공별 과목이 구분되어 있으며, 이중전공 적용 전체 목록은 학부 규정 참조."
+          },
+          {
+            "label": "필수(25학번 이후)",
+            "value": "입학년도·세부전공별 학점 및 전공필수표 확인. 2026-2 부록에는 학부 공통과 세부전공별 과목이 구분되어 있으며, 이중전공 적용 전체 목록은 학부 규정 참조."
+          }
+        ],
+        "basis": {
+          "applies": "학교 공통 신청 기준 및 학과별 선발·이수 기준",
+          "source_label": "학과 전공필수 안내",
+          "sources": [
+            {
+              "label": "학과 전공필수 안내",
+              "url": "https://chufs1.hufs.ac.kr/chufs/3990/subview.do"
+            },
+            {
+              "label": "서울 2026-2 수강편람 전공필수 부록",
+              "url": "https://haksa.hufs.ac.kr/sites/haksa/manual/H1/H1_2026-2_manual.xls"
+            },
+            {
+              "label": "서울 2026-2 수강편람",
+              "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+            },
+            {
+              "label": "학과 공식 홈페이지",
+              "url": "https://chufs1.hufs.ac.kr/chufs/index.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      }
+    }
+  },
+  "thai": {
+    "home_url": "https://thai.hufs.ac.kr/thai/index.do",
+    "cells": {
+      "intro": {
+        "status": "unverified",
+        "summary": "태국어 소통 능력을 기르고 태국·라오스의 사회문화와 지역 현안을 공부한다.",
+        "basis": {
+          "applies": "학과 소개",
+          "source_label": "학과 소개",
+          "sources": [
+            {
+              "label": "학과 소개",
+              "url": "https://thai.hufs.ac.kr/thai/m01_s01.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "graduation": {
+        "status": "unverified",
+        "summary": "어학 인증 트랙: FLEX 또는 특수외국어능력평가 태국어 제1전공 600점, 이중전공 500점 이상. 지역학 프로젝트 트랙은 프로젝트와 어학 성적을 함께 충족해야 하며 각각 480점, 400점 이상이다. 부전공 적용은 학과 확인 필요.",
+        "basis": {
+          "applies": "학번·전공별 적용 범위는 본문 참조",
+          "source_label": "학과 졸업 안내",
+          "sources": [
+            {
+              "label": "학과 졸업 안내",
+              "url": "https://thai.hufs.ac.kr/thai/m03_s02.do"
+            },
+            {
+              "label": "서울 2026-2 수강편람",
+              "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "career": {
+        "status": "unverified",
+        "summary": "학교는 졸업생의 활동 분야로 한·태 통상, 외교, 문화 교류 등을 소개한다.",
+        "basis": {
+          "applies": "학과 공통 소개",
+          "source_label": "학교 공식 학과 소개",
+          "sources": [
+            {
+              "label": "한국외대 학과 소개",
+              "url": "https://www.hufs.ac.kr/hufs/11226/subview.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "double": {
+        "status": "unverified",
+        "facts": [
+          {
+            "label": "대상",
+            "value": "학교 공통 · 최초: 1학년 2학기 재학생 또는 해당 학기 편입 희망자 / 변경: 3학기 이상 재학생·휴학생"
+          },
+          {
+            "label": "부전공 신청 자격",
+            "value": "학교 공통 · 2개 학기 이상 재학생·휴학생"
+          },
+          {
+            "label": "선발",
+            "value": "학교 공통 · 두 학기 이수 후 15~24학번 34학점, 25학번 이후 32학점 이상 취득자 우선 배정. 학과별 합격선·추가 심사 확인 필요."
+          },
+          {
+            "label": "부전공 선발",
+            "value": "학교 공통 · 신청한 부전공으로 배정. 학과·캠퍼스별 신청 제한은 원문 확인."
+          },
+          {
+            "label": "필수(15~24학번)",
+            "value": "2026-2 부록 전공필수표: 태국어연습A1(1)·(2), 태국어회화A1(1)·(2). 이중전공 적용과 교과명 변경 여부는 학과 확인."
+          },
+          {
+            "label": "필수(25학번 이후)",
+            "value": "2026-2 부록 전공필수표: 태국어연습A1(1)·(2), 태국어회화A1(1)·(2). 이중전공 적용과 교과명 변경 여부는 학과 확인."
+          }
+        ],
+        "basis": {
+          "applies": "학교 공통 신청 기준 및 학과별 선발·이수 기준",
+          "source_label": "학과 전공필수 안내",
+          "sources": [
+            {
+              "label": "학과 전공필수 안내",
+              "url": "https://thai.hufs.ac.kr/thai/3290/subview.do"
+            },
+            {
+              "label": "서울 2026-2 수강편람 전공필수 부록",
+              "url": "https://haksa.hufs.ac.kr/sites/haksa/manual/H1/H1_2026-2_manual.xls"
+            },
+            {
+              "label": "서울 2026-2 수강편람",
+              "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+            },
+            {
+              "label": "학과 공식 홈페이지",
+              "url": "https://thai.hufs.ac.kr/thai/index.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      }
+    }
+  },
+  "turkazeri": {
+    "home_url": "https://turkazeri.hufs.ac.kr/turkazeri/index.do",
+    "cells": {
+      "intro": {
+        "status": "unverified",
+        "summary": "튀르키예어와 아제르바이잔어, 투르크 문화권의 역사·사회 및 지역 현안을 공부한다.",
+        "basis": {
+          "applies": "학과 소개",
+          "source_label": "학과 소개",
+          "sources": [
+            {
+              "label": "학과 소개",
+              "url": "https://turkazeri.hufs.ac.kr/turkazeri/m01_s02.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "graduation": {
+        "status": "unverified",
+        "summary": "학과가 2026학년도 2학기에 교내 FLEX 졸업시험을 시행한 사실은 확인된다. 시험 합격점과 대체 방법, 이중·부전공별 적용 범위는 학과 공지 확인 필요.",
+        "basis": {
+          "applies": "학번·전공별 적용 범위는 본문 참조",
+          "source_label": "학과 졸업 안내",
+          "sources": [
+            {
+              "label": "학과 졸업 안내",
+              "url": "https://turkazeri.hufs.ac.kr/turkazeri/3036/subview.do"
+            },
+            {
+              "label": "서울 2026-2 수강편람",
+              "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "career": {
+        "status": "unverified",
+        "summary": "졸업생은 튀르키예·아제르바이잔, 중동·중앙아시아 및 유럽 관련 기업과 기관 등에서 활동한다.",
+        "basis": {
+          "applies": "학과에서 안내하는 진로",
+          "source_label": "졸업 후 진로",
+          "sources": [
+            {
+              "label": "졸업 후 진로",
+              "url": "https://turkazeri.hufs.ac.kr/turkazeri/3051/subview.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "double": {
+        "status": "unverified",
+        "facts": [
+          {
+            "label": "대상",
+            "value": "학교 공통 · 최초: 1학년 2학기 재학생 또는 해당 학기 편입 희망자 / 변경: 3학기 이상 재학생·휴학생"
+          },
+          {
+            "label": "부전공 신청 자격",
+            "value": "학교 공통 · 2개 학기 이상 재학생·휴학생"
+          },
+          {
+            "label": "선발",
+            "value": "학교 공통 · 두 학기 이수 후 15~24학번 34학점, 25학번 이후 32학점 이상 취득자 우선 배정. 학과별 합격선·추가 심사 확인 필요."
+          },
+          {
+            "label": "부전공 선발",
+            "value": "학교 공통 · 신청한 부전공으로 배정. 학과·캠퍼스별 신청 제한은 원문 확인."
+          }
+        ],
+        "basis": {
+          "applies": "학교 공통 신청 기준 및 학과별 선발·이수 기준",
+          "source_label": "서울 2026-2 수강편람",
+          "sources": [
+            {
+              "label": "서울 2026-2 수강편람",
+              "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+            },
+            {
+              "label": "학과 공식 홈페이지",
+              "url": "https://turkazeri.hufs.ac.kr/turkazeri/index.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      }
+    }
+  },
+  "iran": {
+    "home_url": "https://iran.hufs.ac.kr/iran/index.do",
+    "cells": {
+      "intro": {
+        "status": "unverified",
+        "summary": "페르시아어를 익히고 이란과 인접 페르시아어권의 정치·경제·문화 및 지역 실무를 다룬다.",
+        "basis": {
+          "applies": "학과 소개",
+          "source_label": "학과 소개",
+          "sources": [
+            {
+              "label": "학과 소개",
+              "url": "https://iran.hufs.ac.kr/iran/4653/subview.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "graduation": {
+        "status": "unverified",
+        "summary": "지정 전공필수 이수와 함께 졸업시험·논문·인증 프로젝트·특수외국어능력평가 중 한 가지를 충족해야 한다. 어학평가 인정 기준은 600점 이상이다. 이중·부전공의 적용 예외는 학과에 확인.",
+        "basis": {
+          "applies": "학번·전공별 적용 범위는 본문 참조",
+          "source_label": "학과 졸업 안내",
+          "sources": [
+            {
+              "label": "학과 졸업 안내",
+              "url": "https://iran.hufs.ac.kr/iran/4661/subview.do"
+            },
+            {
+              "label": "서울 2026-2 수강편람",
+              "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "career": {
+        "status": "unverified",
+        "summary": "이란과 페르시아어권에 대한 전문성을 바탕으로 정부기관, 기업, 사회단체 등에서 활동한다.",
+        "basis": {
+          "applies": "학과에서 안내하는 진로",
+          "source_label": "졸업 후 진로",
+          "sources": [
+            {
+              "label": "졸업 후 진로",
+              "url": "https://iran.hufs.ac.kr/iran/4653/subview.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "double": {
+        "status": "unverified",
+        "facts": [
+          {
+            "label": "대상",
+            "value": "학교 공통 · 최초: 1학년 2학기 재학생 또는 해당 학기 편입 희망자 / 변경: 3학기 이상 재학생·휴학생"
+          },
+          {
+            "label": "부전공 신청 자격",
+            "value": "학교 공통 · 2개 학기 이상 재학생·휴학생"
+          },
+          {
+            "label": "선발",
+            "value": "학교 공통 · 두 학기 이수 후 15~24학번 34학점, 25학번 이후 32학점 이상 취득자 우선 배정. 학과별 합격선·추가 심사 확인 필요."
+          },
+          {
+            "label": "부전공 선발",
+            "value": "학교 공통 · 신청한 부전공으로 배정. 학과·캠퍼스별 신청 제한은 원문 확인."
+          },
+          {
+            "label": "필수(15~24학번)",
+            "value": "20~24학번 학과 지정: 이란학입문(1)·(2), 페르시아어회화A1·A2, 페르시아어문법(1)·(2). 15~19학번 및 이중전공 적용은 학과 확인."
+          },
+          {
+            "label": "필수(25학번 이후)",
+            "value": "이란학입문(1)·(2), 페르시아어회화A1·A2·B1·B2, 페르시아어문법과읽기A1·A2, 페르시아어문법(1)·(2). 이중전공 적용은 학과 확인."
+          }
+        ],
+        "basis": {
+          "applies": "학교 공통 신청 기준 및 학과별 선발·이수 기준",
+          "source_label": "학과 전공필수 안내",
+          "sources": [
+            {
+              "label": "학과 전공필수 안내",
+              "url": "https://iran.hufs.ac.kr/iran/4661/subview.do"
+            },
+            {
+              "label": "서울 2026-2 수강편람",
+              "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+            },
+            {
+              "label": "학과 공식 홈페이지",
+              "url": "https://iran.hufs.ac.kr/iran/index.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      }
+    }
+  },
+  "portuguese": {
+    "home_url": "https://portuguese.hufs.ac.kr/portuguese/index.do",
+    "cells": {
+      "intro": {
+        "status": "unverified",
+        "summary": "포르투갈어와 포르투갈·브라질·포르투갈어권 아프리카의 문학과 지역을 공부한다.",
+        "basis": {
+          "applies": "학과 소개",
+          "source_label": "학과 소개",
+          "sources": [
+            {
+              "label": "학과 소개",
+              "url": "https://portuguese.hufs.ac.kr/portuguese/4721/subview.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "graduation": {
+        "status": "unverified",
+        "summary": "학과는 포르투갈어 졸업인증에 FLEX 듣기·읽기 650점 이상을 안내한다. 이중·부전공 학점과 수강 구분은 별도 학사 안내를 확인하고, 전공 구분별 어학 인증 예외는 학과에 확인.",
+        "basis": {
+          "applies": "학번·전공별 적용 범위는 본문 참조",
+          "source_label": "학과 졸업 안내",
+          "sources": [
+            {
+              "label": "학과 졸업 안내",
+              "url": "https://portuguese.hufs.ac.kr/portuguese/4731/subview.do"
+            },
+            {
+              "label": "학교·학과 추가 졸업 기준",
+              "url": "https://portuguese.hufs.ac.kr/portuguese/8824/subview.do"
+            },
+            {
+              "label": "서울 2026-2 수강편람",
+              "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "career": {
+        "status": "unverified",
+        "summary": "외교·공공기관과 무역 유관기관, 금융·컨설팅, 브라질·중남미 관련 기업 등으로 진출한다.",
+        "basis": {
+          "applies": "학과에서 안내하는 진로",
+          "source_label": "졸업 후 진로",
+          "sources": [
+            {
+              "label": "졸업 후 진로",
+              "url": "https://portuguese.hufs.ac.kr/portuguese/4722/subview.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "double": {
+        "status": "unverified",
+        "facts": [
+          {
+            "label": "대상",
+            "value": "학교 공통 · 최초: 1학년 2학기 재학생 또는 해당 학기 편입 희망자 / 변경: 3학기 이상 재학생·휴학생"
+          },
+          {
+            "label": "부전공 신청 자격",
+            "value": "학교 공통 · 2개 학기 이상 재학생·휴학생"
+          },
+          {
+            "label": "선발",
+            "value": "학교 공통 · 두 학기 이수 후 15~24학번 34학점, 25학번 이후 32학점 이상 취득자 우선 배정. 학과별 합격선·추가 심사 확인 필요."
+          },
+          {
+            "label": "부전공 선발",
+            "value": "학교 공통 · 신청한 부전공으로 배정. 학과·캠퍼스별 신청 제한은 원문 확인."
+          },
+          {
+            "label": "필수(15~24학번)",
+            "value": "이중전공 필수는 학번별 전공필수표 확인. 어학·회화·강독 및 지역 과목의 구성과 예외는 수강편람 부록과 학과 안내 참조."
+          },
+          {
+            "label": "필수(25학번 이후)",
+            "value": "이중전공 필수는 학번별 전공필수표 확인. 어학·회화·강독 및 지역 과목의 구성과 예외는 수강편람 부록과 학과 안내 참조."
+          }
+        ],
+        "basis": {
+          "applies": "학교 공통 신청 기준 및 학과별 선발·이수 기준",
+          "source_label": "학과 전공필수 안내",
+          "sources": [
+            {
+              "label": "학과 전공필수 안내",
+              "url": "https://portuguese.hufs.ac.kr/portuguese/8824/subview.do"
+            },
+            {
+              "label": "서울 2026-2 수강편람 전공필수 부록",
+              "url": "https://haksa.hufs.ac.kr/sites/haksa/manual/H1/H1_2026-2_manual.xls"
+            },
+            {
+              "label": "서울 2026-2 수강편람",
+              "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+            },
+            {
+              "label": "학과 공식 홈페이지",
+              "url": "https://portuguese.hufs.ac.kr/portuguese/index.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      }
+    }
+  },
+  "hufsfr": {
+    "home_url": "https://hufsfr.hufs.ac.kr/hufsfr/index.do",
+    "cells": {
+      "intro": {
+        "status": "unverified",
+        "summary": "프랑스어를 바탕으로 응용어문학, 통번역, 프랑스·EU 등 세부전공을 공부한다.",
+        "basis": {
+          "applies": "학과 소개",
+          "source_label": "학과 소개",
+          "sources": [
+            {
+              "label": "학과 소개",
+              "url": "https://hufsfr.hufs.ac.kr/hufsfr/4829/subview.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "graduation": {
+        "status": "unverified",
+        "summary": "제1전공·이중전공은 프랑스어 듣기·읽기·말하기·쓰기 전 영역을 인증해야 한다. 듣기·읽기 FLEX는 16학번 이후 575점 이상(15학번까지 526점 이상, 외국인 학생 425점 이상). 말하기·쓰기는 FLEX나 학부 졸업시험 등 해당 영역별 인정 기준 확인.",
+        "basis": {
+          "applies": "학번·전공별 적용 범위는 본문 참조",
+          "source_label": "학과 졸업 안내",
+          "sources": [
+            {
+              "label": "학과 졸업 안내",
+              "url": "https://hufsfr.hufs.ac.kr/hufsfr/8730/subview.do"
+            },
+            {
+              "label": "서울 2026-2 수강편람",
+              "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "career": {
+        "status": "unverified",
+        "summary": "통번역, 언론·외교, 국내외 기업·공공기관을 비롯해 문학·언어·문화 등 다양한 분야로 진출한다.",
+        "basis": {
+          "applies": "학과에서 안내하는 진로",
+          "source_label": "졸업 후 진로",
+          "sources": [
+            {
+              "label": "졸업 후 진로",
+              "url": "https://builder.hufs.ac.kr/user/indexSub.action?codyMenuSeq=70510256&linkUrl=4_4.html&mainFrame=right&menuType=T&siteId=hufsfr&sortChar=A&uId=4"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "double": {
+        "status": "unverified",
+        "facts": [
+          {
+            "label": "대상",
+            "value": "학교 공통 · 최초: 1학년 2학기 재학생 또는 해당 학기 편입 희망자 / 변경: 3학기 이상 재학생·휴학생"
+          },
+          {
+            "label": "부전공 신청 자격",
+            "value": "학교 공통 · 2개 학기 이상 재학생·휴학생"
+          },
+          {
+            "label": "선발",
+            "value": "학부 안내상 정원 초과 시 최초·변경·후기 이중전공 모두 평점평균 100%. 세부전공별·해당 학기 추가 선발 기준은 학부 공지 확인."
+          },
+          {
+            "label": "부전공 선발",
+            "value": "학교 공통 · 신청한 부전공으로 배정. 학과·캠퍼스별 신청 제한은 원문 확인."
+          },
+          {
+            "label": "필수(15~24학번)",
+            "value": "15학번은 학부 전공필수표의 해당 구 기준 확인. 16학번부터 지정 프랑스어 과목과 배정된 세부전공에서 12학점 이수. 면제 및 대체 과목은 원문 참고."
+          },
+          {
+            "label": "필수(25학번 이후)",
+            "value": "지정 프랑스어 과목과 배정된 세부전공 12학점 이수. 25학번 이후의 공통필수 교과목과 면제·영역 인정은 최신 학부 전공필수표 참조."
+          }
+        ],
+        "basis": {
+          "applies": "학교 공통 신청 기준 및 학과별 선발·이수 기준",
+          "source_label": "학과 이중전공 선발 안내",
+          "sources": [
+            {
+              "label": "학과 이중전공 선발 안내",
+              "url": "https://hufsfr.hufs.ac.kr/hufsfr/8731/subview.do"
+            },
+            {
+              "label": "학과 전공필수 안내",
+              "url": "https://hufsfr.hufs.ac.kr/hufsfr/8729/subview.do"
+            },
+            {
+              "label": "서울 2026-2 수강편람",
+              "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+            },
+            {
+              "label": "학과 공식 홈페이지",
+              "url": "https://hufsfr.hufs.ac.kr/hufsfr/index.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      }
+    }
+  },
+  "hufskle": {
+    "home_url": "https://hufskle.hufs.ac.kr/hufskle/index.do",
+    "cells": {
+      "intro": {
+        "status": "unverified",
+        "summary": "중등 국어교육과 외국인 학습자를 위한 한국어교육의 교수법·실무를 공부한다.",
+        "basis": {
+          "applies": "학과 소개",
+          "source_label": "학과 소개",
+          "sources": [
+            {
+              "label": "학과 소개",
+              "url": "https://hufskle.hufs.ac.kr/hufskle/4484/subview.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "graduation": {
+        "status": "unverified",
+        "summary": "학과 안내에 따라 졸업논문을 제출해 통과하고 지정 전공필수와 영역별 학점을 채운다. 교원자격 희망자는 희망 과정의 기본이수·교직·자격 요건을 별도로 확인한다.",
+        "basis": {
+          "applies": "학번·전공별 적용 범위는 본문 참조",
+          "source_label": "학과 졸업 안내",
+          "sources": [
+            {
+              "label": "학과 졸업 안내",
+              "url": "https://hufskle.hufs.ac.kr/hufskle/4493/subview.do"
+            },
+            {
+              "label": "서울 2026-2 수강편람",
+              "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "career": {
+        "status": "unverified",
+        "summary": "중등 국어교사, 국내외 한국어 교육기관 교원, 교육·연구 분야 등으로 진출할 수 있다.",
+        "basis": {
+          "applies": "학과에서 안내하는 진로",
+          "source_label": "졸업 후 진로",
+          "sources": [
+            {
+              "label": "졸업 후 진로",
+              "url": "https://hufskle.hufs.ac.kr/hufskle/4485/subview.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "double": {
+        "status": "unverified",
+        "facts": [
+          {
+            "label": "대상",
+            "value": "비사범대 학생은 사범대학 학과로 이수 불가. 학교 공통 · 최초: 1학년 2학기 재학생 또는 해당 학기 편입 희망자 / 변경: 3학기 이상 재학생·휴학생"
+          },
+          {
+            "label": "부전공 신청 자격",
+            "value": "비사범대 학생은 사범대학 학과로 이수 불가. 학교 공통 · 2개 학기 이상 재학생·휴학생"
+          },
+          {
+            "label": "선발",
+            "value": "학교 공통 · 두 학기 이수 후 15~24학번 34학점, 25학번 이후 32학점 이상 취득자 우선 배정. 학과별 합격선·추가 심사 확인 필요."
+          },
+          {
+            "label": "부전공 선발",
+            "value": "학교 공통 · 신청한 부전공으로 배정. 학과·캠퍼스별 신청 제한은 원문 확인."
+          },
+          {
+            "label": "필수(15~24학번)",
+            "value": "학과 전공·교직 필수과목은 학번별 안내 확인. 국어교육과 외국어로서의 한국어교육의 자격 과정이 서로 다르다."
+          },
+          {
+            "label": "필수(25학번 이후)",
+            "value": "25학번부터 국어교육론·국어학개론·국문학개론은 제1전공과 이중전공 모두 전공필수(2026-2 부록). 교원자격 과정은 지정 추가 요건 확인."
+          }
+        ],
+        "basis": {
+          "applies": "학교 공통 신청 기준 및 학과별 선발·이수 기준",
+          "source_label": "학과 전공필수 안내",
+          "sources": [
+            {
+              "label": "학과 전공필수 안내",
+              "url": "https://hufskle.hufs.ac.kr/hufskle/4493/subview.do"
+            },
+            {
+              "label": "서울 2026-2 수강편람 전공필수 부록",
+              "url": "https://haksa.hufs.ac.kr/sites/haksa/manual/H1/H1_2026-2_manual.xls"
+            },
+            {
+              "label": "서울 2026-2 수강편람",
+              "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+            },
+            {
+              "label": "학과 공식 홈페이지",
+              "url": "https://hufskle.hufs.ac.kr/hufskle/index.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      }
+    }
+  },
+  "hufspa": {
+    "home_url": "https://hufspa.hufs.ac.kr/hufspa/index.do",
+    "cells": {
+      "intro": {
+        "status": "unverified",
+        "summary": "행정이론과 공공정책, 조사 방법과 실제 정책 사례 분석을 공부한다.",
+        "basis": {
+          "applies": "학과 소개",
+          "source_label": "학과 소개",
+          "sources": [
+            {
+              "label": "학과 소개",
+              "url": "https://hufspa.hufs.ac.kr/hufspa/4961/subview.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "graduation": {
+        "status": "unverified",
+        "summary": "학과 지정 전공필수는 행정학개론·정책학개론·조사방법론·행정계량분석·정책사례연구(캡스톤디자인)다. 공인영어는 학교 공통 외국어인증 항목이며 학과 자체 요건과 구분한다. 25학번 이후 영역별 학점은 최신 학교 졸업학점표 확인.",
+        "basis": {
+          "applies": "학번·전공별 적용 범위는 본문 참조",
+          "source_label": "학과 졸업 안내",
+          "sources": [
+            {
+              "label": "학과 졸업 안내",
+              "url": "https://hufspa.hufs.ac.kr/hufspa/4963/subview.do"
+            },
+            {
+              "label": "학교·학과 추가 졸업 기준",
+              "url": "https://www.hufs.ac.kr/hufs/11373/subview.do"
+            },
+            {
+              "label": "서울 2026-2 수강편람",
+              "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "career": {
+        "status": "unverified",
+        "summary": "학교는 공공 부문, 기업, 법조, 언론 및 학계 등으로 진출한 졸업생을 소개한다.",
+        "basis": {
+          "applies": "학과 공통 소개",
+          "source_label": "학교 공식 학과 소개",
+          "sources": [
+            {
+              "label": "한국외대 학과 소개",
+              "url": "https://www.hufs.ac.kr/hufs/11229/subview.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "double": {
+        "status": "unverified",
+        "facts": [
+          {
+            "label": "대상",
+            "value": "학교 공통 · 최초: 1학년 2학기 재학생 또는 해당 학기 편입 희망자 / 변경: 3학기 이상 재학생·휴학생"
+          },
+          {
+            "label": "부전공 신청 자격",
+            "value": "학교 공통 · 2개 학기 이상 재학생·휴학생"
+          },
+          {
+            "label": "선발",
+            "value": "학교 공통 · 두 학기 이수 후 15~24학번 34학점, 25학번 이후 32학점 이상 취득자 우선 배정. 학과별 합격선·추가 심사 확인 필요."
+          },
+          {
+            "label": "부전공 선발",
+            "value": "학교 공통 · 신청한 부전공으로 배정. 학과·캠퍼스별 신청 제한은 원문 확인."
+          },
+          {
+            "label": "필수(15~24학번)",
+            "value": "학과 지정 전공필수표에 행정학개론·정책학개론·조사방법론·행정계량분석·정책사례연구가 안내된다. 캡스톤 적용 시점과 이중전공 예외는 학과 확인."
+          },
+          {
+            "label": "필수(25학번 이후)",
+            "value": "학과 지정 전공필수표에 행정학개론·정책학개론·조사방법론·행정계량분석·정책사례연구가 안내된다. 캡스톤 적용 시점과 이중전공 예외는 학과 확인."
+          }
+        ],
+        "basis": {
+          "applies": "학교 공통 신청 기준 및 학과별 선발·이수 기준",
+          "source_label": "학과 전공필수 안내",
+          "sources": [
+            {
+              "label": "학과 전공필수 안내",
+              "url": "https://hufspa.hufs.ac.kr/hufspa/4963/subview.do"
+            },
+            {
+              "label": "서울 2026-2 수강편람",
+              "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+            },
+            {
+              "label": "학과 공식 홈페이지",
+              "url": "https://hufspa.hufs.ac.kr/hufspa/index.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      }
+    }
+  },
+  "ellt": {
+    "home_url": "https://ellt.hufs.ac.kr/ellt/index.do",
+    "cells": {
+      "intro": {
+        "status": "unverified",
+        "summary": "영어학과 언어공학을 함께 배우고 음성·언어 데이터 및 AI 기술을 다룬다.",
+        "basis": {
+          "applies": "학과 소개",
+          "source_label": "학과 소개",
+          "sources": [
+            {
+              "label": "학과 소개",
+              "url": "https://ellt.hufs.ac.kr/ellt/about/welcome.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "graduation": {
+        "status": "unverified",
+        "summary": "학과 안내의 공인영어 최소 점수는 FLEX 610, TOEIC 805, TOEFL iBT 4.5(개정 전 94), IELTS 6.5 중 하나다. 제1전공·이중전공은 적용되는 졸업서류를 제출하며 부전공에는 이 항목이 해당하지 않는다.",
+        "basis": {
+          "applies": "학번·전공별 적용 범위는 본문 참조",
+          "source_label": "학과 졸업 안내",
+          "sources": [
+            {
+              "label": "학과 졸업 안내",
+              "url": "https://ellt.hufs.ac.kr/ellt/academics/majorInfo.do"
+            },
+            {
+              "label": "서울 2026-2 수강편람",
+              "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "career": {
+        "status": "unverified",
+        "summary": "교육, 미디어, 국제업무, 문화·콘텐츠, IT·AI 기업과 언어·음성기술 연구기관 등으로 진출할 수 있다.",
+        "basis": {
+          "applies": "학과에서 안내하는 진로",
+          "source_label": "졸업 후 진로",
+          "sources": [
+            {
+              "label": "졸업 후 진로",
+              "url": "https://ellt.hufs.ac.kr/ellt/about/welcome.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "double": {
+        "status": "unverified",
+        "facts": [
+          {
+            "label": "대상",
+            "value": "학교 공통 · 최초: 1학년 2학기 재학생 또는 해당 학기 편입 희망자 / 변경: 3학기 이상 재학생·휴학생"
+          },
+          {
+            "label": "부전공 신청 자격",
+            "value": "학교 공통 · 2개 학기 이상 재학생·휴학생"
+          },
+          {
+            "label": "선발",
+            "value": "이중전공 최초 신청과 변경 모두 평점평균 100%. 세부 일정은 학교·학과 공지 참조."
+          },
+          {
+            "label": "부전공 선발",
+            "value": "학교 공통 · 신청한 부전공으로 배정. 학과·캠퍼스별 신청 제한은 원문 확인."
+          },
+          {
+            "label": "필수(15~24학번)",
+            "value": "15학번까지 의무 없음. 16~17학번은 영어학개론·고급영어문법. 18~24학번은 영어학개론(1), 고급영어문법, 지정 Critical Writing 등. 언어공학개론은 일반 이중전공 면제이나 BLS학위 희망 시 이수."
+          },
+          {
+            "label": "필수(25학번 이후)",
+            "value": "영어학개론(1), 고급영어문법, 지정 Critical Writing. 언어공학개론은 일반 이중전공 면제이나 BLS학위 희망 시 이수."
+          },
+          {
+            "label": "부전공 필수 과목",
+            "value": "의무 없음"
+          }
+        ],
+        "basis": {
+          "applies": "학교 공통 신청 기준 및 학과별 선발·이수 기준",
+          "source_label": "학과 전공필수 안내",
+          "sources": [
+            {
+              "label": "학과 전공필수 안내",
+              "url": "https://ellt.hufs.ac.kr/ellt/academics/majorInfo.do"
+            },
+            {
+              "label": "서울 2026-2 수강편람 전공필수 부록",
+              "url": "https://haksa.hufs.ac.kr/sites/haksa/manual/H1/H1_2026-2_manual.xls"
+            },
+            {
+              "label": "서울 2026-2 수강편람",
+              "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+            },
+            {
+              "label": "학과 공식 홈페이지",
+              "url": "https://ellt.hufs.ac.kr/ellt/index.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      }
+    }
+  },
+  "hufskfl": {
+    "home_url": "https://hufskfl.hufs.ac.kr/hufskfl/index.do",
+    "cells": {
+      "intro": {
+        "status": "unverified",
+        "summary": "외국인 학생을 대상으로 외국어로서의 한국어교육과 한국어통번역 두 전공을 운영한다.",
+        "basis": {
+          "applies": "학과 소개",
+          "source_label": "학과 소개",
+          "sources": [
+            {
+              "label": "학과 소개",
+              "url": "https://hufskfl.hufs.ac.kr/hufskfl/m01_s02.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "graduation": {
+        "status": "unverified",
+        "summary": "한국어교육과 한국어통번역의 TOPIK 졸업 요건은 세부전공과 입학시기에 따라 다르다. 한국어통번역은 TOPIK 5급 이상. 한국어교원자격 희망자는 TOPIK 6급 및 별도 학점 기준(한국어교육 이중전공 48학점, 지정 전필 면제 대상 45학점)을 확인한다.",
+        "basis": {
+          "applies": "학번·전공별 적용 범위는 본문 참조",
+          "source_label": "학과 졸업 안내",
+          "sources": [
+            {
+              "label": "학과 졸업 안내",
+              "url": "https://hufskfl.hufs.ac.kr/hufskfl/m03_s02.do"
+            },
+            {
+              "label": "서울 2026-2 수강편람",
+              "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "career": {
+        "status": "unverified",
+        "summary": "해외 한국어교육기관과 대학의 한국어교원, 한국어 통번역, 기업 및 관련 대학원·연구기관 등으로 진출할 수 있다.",
+        "basis": {
+          "applies": "학과에서 안내하는 진로",
+          "source_label": "졸업 후 진로",
+          "sources": [
+            {
+              "label": "졸업 후 진로",
+              "url": "https://hufskfl.hufs.ac.kr/hufskfl/m01_s02.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "double": {
+        "status": "unverified",
+        "facts": [
+          {
+            "label": "대상",
+            "value": "한국어교육·한국어통번역 이중·부전공 신청은 학교 편람의 순수외국인전형 등 세부 지원 제한을 확인."
+          },
+          {
+            "label": "부전공 신청 자격",
+            "value": "학교 공통 · 2개 학기 이상 재학생·휴학생"
+          },
+          {
+            "label": "선발",
+            "value": "학교 공통 · 두 학기 이수 후 15~24학번 34학점, 25학번 이후 32학점 이상 취득자 우선 배정. 학과별 합격선·추가 심사 확인 필요."
+          },
+          {
+            "label": "부전공 선발",
+            "value": "학교 공통 · 신청한 부전공으로 배정. 학과·캠퍼스별 신청 제한은 원문 확인."
+          },
+          {
+            "label": "필수(15~24학번)",
+            "value": "20~24학번: 한국어교육전공은 한국어교육입문(미개설 이후 한국어학의이해로 대체 가능), 한국어통번역전공은 한국어통번역입문. 다른 학번은 학부 확인."
+          },
+          {
+            "label": "필수(25학번 이후)",
+            "value": "한국어교육전공은 한국어학의이해, 한국어통번역전공은 한국어통번역입문."
+          }
+        ],
+        "basis": {
+          "applies": "학교 공통 신청 기준 및 학과별 선발·이수 기준",
+          "source_label": "학과 전공필수 안내",
+          "sources": [
+            {
+              "label": "학과 전공필수 안내",
+              "url": "https://hufskfl.hufs.ac.kr/hufskfl/m03_s02.do"
+            },
+            {
+              "label": "서울 2026-2 수강편람",
+              "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+            },
+            {
+              "label": "학과 공식 홈페이지",
+              "url": "https://hufskfl.hufs.ac.kr/hufskfl/index.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      }
+    }
+  },
+  "langai": {
+    "home_url": "https://langai.hufs.ac.kr/langai/index.do",
+    "cells": {
+      "intro": {
+        "status": "unverified",
+        "summary": "언어학과 컴퓨터공학을 결합해 자연어·음성 처리와 인공지능을 공부한다.",
+        "basis": {
+          "applies": "학과 소개",
+          "source_label": "학과 소개",
+          "sources": [
+            {
+              "label": "학과 소개",
+              "url": "https://langai.hufs.ac.kr/langai/10798/subview.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "graduation": {
+        "status": "unverified",
+        "summary": "본전공은 전공필수 최소 30학점과 논문 발표·게재 원칙(캡스톤디자인 논문으로 대체 가능)을 안내한다. 이중전공자는 지정 전공필수 최소 21학점. 공통기초 과목의 전공 인정은 24학번까지와 25학번 이후가 다르다. 총 졸업학점은 입학년도 최신 배분표 확인.",
+        "basis": {
+          "applies": "학번·전공별 적용 범위는 본문 참조",
+          "source_label": "학과 졸업 안내",
+          "sources": [
+            {
+              "label": "학과 졸업 안내",
+              "url": "https://langai.hufs.ac.kr/langai/m03_s02.do"
+            },
+            {
+              "label": "학교·학과 추가 졸업 기준",
+              "url": "https://www.hufs.ac.kr/hufs/11373/subview.do"
+            },
+            {
+              "label": "서울 2026-2 수강편람",
+              "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "career": {
+        "status": "unverified",
+        "summary": "언어공학·자연어처리·음성기술 관련 IT 기업, 연구소, 정부기관과 교육기관 등이 진로다.",
+        "basis": {
+          "applies": "학과에서 안내하는 진로",
+          "source_label": "졸업 후 진로",
+          "sources": [
+            {
+              "label": "졸업 후 진로",
+              "url": "https://langai.hufs.ac.kr/langai/10830/subview.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "double": {
+        "status": "unverified",
+        "facts": [
+          {
+            "label": "대상",
+            "value": "학교 공통 · 최초: 1학년 2학기 재학생 또는 해당 학기 편입 희망자 / 변경: 3학기 이상 재학생·휴학생"
+          },
+          {
+            "label": "부전공 신청 자격",
+            "value": "서울 AI융합대학의 부전공 선발 인원에는 편제 완성 전 제한이 적용될 수 있음. 해당 학기 공지 확인."
+          },
+          {
+            "label": "선발",
+            "value": "학교 공통 · 두 학기 이수 후 15~24학번 34학점, 25학번 이후 32학점 이상 취득자 우선 배정. 학과별 합격선·추가 심사 확인 필요."
+          },
+          {
+            "label": "부전공 선발",
+            "value": "학교 공통 · 신청한 부전공으로 배정. 학과·캠퍼스별 신청 제한은 원문 확인."
+          },
+          {
+            "label": "필수(15~24학번)",
+            "value": "지정 전공필수 최소 21학점. 공통기초 4과목(12학점)은 학점교류로 이수한 경우 전공학점 인정."
+          },
+          {
+            "label": "필수(25학번 이후)",
+            "value": "지정 전공필수 최소 21학점. 공통기초는 최대 2과목(6학점)까지 전공학점 인정."
+          }
+        ],
+        "basis": {
+          "applies": "학교 공통 신청 기준 및 학과별 선발·이수 기준",
+          "source_label": "학과 전공필수 안내",
+          "sources": [
+            {
+              "label": "학과 전공필수 안내",
+              "url": "https://langai.hufs.ac.kr/langai/m03_s02.do"
+            },
+            {
+              "label": "서울 2026-2 수강편람",
+              "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+            },
+            {
+              "label": "학과 공식 홈페이지",
+              "url": "https://langai.hufs.ac.kr/langai/index.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      }
+    }
+  },
+  "ld": {
+    "home_url": "https://ld.hufs.ac.kr/ld/index.do",
+    "cells": {
+      "intro": {
+        "status": "unverified",
+        "summary": "외국어와 국제정치·국제법·경제학을 함께 공부하고 외교 실무 역량을 기른다.",
+        "basis": {
+          "applies": "학과 소개",
+          "source_label": "학과 소개",
+          "sources": [
+            {
+              "label": "학과 소개",
+              "url": "https://ld.hufs.ac.kr/ld/m01_s01.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "graduation": {
+        "status": "unverified",
+        "summary": "학부 내규는 졸업자격·졸업시험·전공필수 충족을 원칙으로 한다. 시험은 국제관계학·국제법·경제학 중 2과목, 각 60점 이상과 평균 70점 이상. 평점이나 국가시험 성적에 따른 면제 및 전공 구분별 특례는 원문 확인.",
+        "basis": {
+          "applies": "학번·전공별 적용 범위는 본문 참조",
+          "source_label": "학과 졸업 안내",
+          "sources": [
+            {
+              "label": "학과 졸업 안내",
+              "url": "https://ld.hufs.ac.kr/ld/m03_s02.do"
+            },
+            {
+              "label": "서울 2026-2 수강편람",
+              "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "career": {
+        "status": "unverified",
+        "summary": "외교·국제기구, 정부·공공기관, 통번역, 법조, 기업, 언론 및 대학원 진학 등으로 진출한다.",
+        "basis": {
+          "applies": "학과에서 안내하는 진로",
+          "source_label": "졸업 후 진로",
+          "sources": [
+            {
+              "label": "졸업 후 진로",
+              "url": "https://ld.hufs.ac.kr/ld/m05_s03.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "double": {
+        "status": "unverified",
+        "facts": [
+          {
+            "label": "대상",
+            "value": "학교 수강편람 기준 2017학번부터 LD 이중전공 가능."
+          },
+          {
+            "label": "부전공 신청 자격",
+            "value": "학교 수강편람 기준 LD는 부전공으로 이수할 수 없음."
+          },
+          {
+            "label": "선발",
+            "value": "종합정보시스템 신청 후 LD학부 전형의 서류 제출과 면접이 필요하다. 제2외국어 자격증 가산 및 국립외교원 관련 우대는 해당 학기 공지 확인."
+          },
+          {
+            "label": "부전공 선발",
+            "value": "학교 수강편람 기준 LD는 부전공으로 이수할 수 없음."
+          },
+          {
+            "label": "필수(15~24학번)",
+            "value": "이중전공은 선발된 해에 입학한 제1전공자와 동일한 전공필수를 이수."
+          },
+          {
+            "label": "필수(25학번 이후)",
+            "value": "이중전공은 선발된 해에 입학한 제1전공자와 동일한 전공필수를 이수."
+          },
+          {
+            "label": "부전공 필수 과목",
+            "value": "이수 불가(부전공 미운영)"
+          }
+        ],
+        "basis": {
+          "applies": "학교 공통 신청 기준 및 학과별 선발·이수 기준",
+          "source_label": "학과 이중전공 선발 안내",
+          "sources": [
+            {
+              "label": "학과 이중전공 선발 안내",
+              "url": "https://ld.hufs.ac.kr/ld/m05_s03.do"
+            },
+            {
+              "label": "학과 전공필수 안내",
+              "url": "https://ld.hufs.ac.kr/ld/m03_s02.do"
+            },
+            {
+              "label": "서울 2026-2 수강편람",
+              "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+            },
+            {
+              "label": "학과 공식 홈페이지",
+              "url": "https://ld.hufs.ac.kr/ld/index.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      }
+    }
+  },
+  "lt": {
+    "home_url": "https://lt.hufs.ac.kr/lt/index.do",
+    "cells": {
+      "intro": {
+        "status": "unverified",
+        "summary": "국제통상과 무역·금융의 이론과 실무를 외국어 교육과 함께 공부한다.",
+        "basis": {
+          "applies": "학과 소개",
+          "source_label": "학과 소개",
+          "sources": [
+            {
+              "label": "학과 소개",
+              "url": "https://lt.hufs.ac.kr/lt/m01_s01.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "graduation": {
+        "status": "unverified",
+        "summary": "학부 내규 기준 졸업자격, 시험과 필수과목 충족. 시험은 비외국어 전공 3과목에서 과목별 60점·평균 70점 이상. 성적 기준에 따른 면제 또는 한경 TESAT 2등급·매경TEST 우수 이상 대체 규정이 있다. 부전공은 허용하지 않는다.",
+        "basis": {
+          "applies": "학번·전공별 적용 범위는 본문 참조",
+          "source_label": "학과 졸업 안내",
+          "sources": [
+            {
+              "label": "학과 졸업 안내",
+              "url": "https://lt.hufs.ac.kr/bbs/lt/659/1761/artclView.do"
+            },
+            {
+              "label": "서울 2026-2 수강편람",
+              "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "career": {
+        "status": "unverified",
+        "summary": "국제통상직, 무역·투자 유관기관, 기업·금융 등 국제통상 전문 분야에서 활동할 수 있다.",
+        "basis": {
+          "applies": "학과에서 안내하는 진로",
+          "source_label": "졸업 후 진로",
+          "sources": [
+            {
+              "label": "졸업 후 진로",
+              "url": "https://lt.hufs.ac.kr/lt/m01_s03.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "double": {
+        "status": "unverified",
+        "facts": [
+          {
+            "label": "대상",
+            "value": "학교 편람 기준 2017학번부터. 학부 게시 규정은 타 학과 평점 4.0 이상, 외국어 역량 입증 시 3.8 이상도 지원 가능하다고 안내한다. 최신 모집 공지 확인."
+          },
+          {
+            "label": "부전공 신청 자격",
+            "value": "학부 이중전공 내규에서 LT학부 부전공을 허용하지 않음."
+          },
+          {
+            "label": "선발",
+            "value": "학부 게시 내규 기준 응시서·성적표·자기소개서 제출 후 면접으로 선발. 해당 학기 제출 서류와 일정은 공지 확인."
+          },
+          {
+            "label": "부전공 선발",
+            "value": "학부 이중전공 내규에서 LT학부 부전공을 허용하지 않음."
+          },
+          {
+            "label": "필수(15~24학번)",
+            "value": "선발된 해의 제1전공자와 동일한 전공필수 및 외국어 전공과목 이수. 제2외국어 대체·면제는 학부 세부 규정 확인."
+          },
+          {
+            "label": "필수(25학번 이후)",
+            "value": "선발된 해의 제1전공자와 동일한 전공필수 및 외국어 전공과목 이수. 제2외국어 대체·면제는 학부 세부 규정 확인."
+          },
+          {
+            "label": "부전공 필수 과목",
+            "value": "이수 불가(부전공 미운영)"
+          }
+        ],
+        "basis": {
+          "applies": "학교 공통 신청 기준 및 학과별 선발·이수 기준",
+          "source_label": "학과 이중전공 선발 안내",
+          "sources": [
+            {
+              "label": "학과 이중전공 선발 안내",
+              "url": "https://lt.hufs.ac.kr/bbs/lt/659/1760/artclView.do"
+            },
+            {
+              "label": "학과 전공필수 안내",
+              "url": "https://lt.hufs.ac.kr/bbs/lt/659/1761/artclView.do"
+            },
+            {
+              "label": "서울 2026-2 수강편람",
+              "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+            },
+            {
+              "label": "학과 공식 홈페이지",
+              "url": "https://lt.hufs.ac.kr/lt/index.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      }
+    }
+  },
+  "ssai": {
+    "home_url": "https://ssai.hufs.ac.kr/ssai/index.do",
+    "cells": {
+      "intro": {
+        "status": "unverified",
+        "summary": "사회과학·지역학의 문제를 데이터 분석, 머신러닝과 인공지능으로 탐구한다.",
+        "basis": {
+          "applies": "학과 소개",
+          "source_label": "학과 소개",
+          "sources": [
+            {
+              "label": "학과 소개",
+              "url": "https://ssai.hufs.ac.kr/ssai/10858/subview.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "graduation": {
+        "status": "unverified",
+        "summary": "학부 안내는 2025-1 기준 졸업 총학점 134학점을 표기한다. 25학번 이후의 총학점은 최신 학교 배분표를 우선 확인한다. SSAI 이중전공 42학점·부전공 21학점 이상 기준을 안내하며 별도 시험·논문 적용은 확인 필요.",
+        "basis": {
+          "applies": "학번·전공별 적용 범위는 본문 참조",
+          "source_label": "학과 졸업 안내",
+          "sources": [
+            {
+              "label": "학과 졸업 안내",
+              "url": "https://ssai.hufs.ac.kr/ssai/10868/subview.do"
+            },
+            {
+              "label": "학교·학과 추가 졸업 기준",
+              "url": "https://www.hufs.ac.kr/hufs/11373/subview.do"
+            },
+            {
+              "label": "서울 2026-2 수강편람",
+              "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "career": {
+        "status": "unverified",
+        "summary": "데이터 과학자·엔지니어, 소프트웨어 개발자, 사회과학 분야 연구소 및 관련 대학원 진학을 진로로 안내한다.",
+        "basis": {
+          "applies": "학과에서 안내하는 진로",
+          "source_label": "졸업 후 진로",
+          "sources": [
+            {
+              "label": "졸업 후 진로",
+              "url": "https://ssai.hufs.ac.kr/ssai/10859/subview.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "double": {
+        "status": "unverified",
+        "facts": [
+          {
+            "label": "대상",
+            "value": "2026-2 이중전공 공지: 평점평균 3.5 이상과 TOEIC 750·FLEX 654·TOEFL iBT 87 중 하나 이상을 모두 충족."
+          },
+          {
+            "label": "부전공 신청 자격",
+            "value": "서울 AI융합대학의 부전공 선발 인원에는 편제 완성 전 제한이 적용될 수 있음. 해당 학기 공지 확인."
+          },
+          {
+            "label": "선발",
+            "value": "2026-2 이중전공: 종합정보시스템 신청에 더해 지원서·자기소개서와 영어성적 증빙을 학부 이메일로 제출. 서류 심사 후 면접으로 최종 선발."
+          },
+          {
+            "label": "부전공 선발",
+            "value": "학교 공통 · 신청한 부전공으로 배정. 학과·캠퍼스별 신청 제한은 원문 확인."
+          },
+          {
+            "label": "필수(15~24학번)",
+            "value": "학부 교육과정에 프로그래밍·확률과통계·사회과학연구방법론·기계학습·딥러닝 등이 전공필수로 표시된다. 이중전공의 전체 이수 목록과 면제는 학부에 확인."
+          },
+          {
+            "label": "필수(25학번 이후)",
+            "value": "학부 교육과정에 프로그래밍·확률과통계·사회과학연구방법론·기계학습·딥러닝 등이 전공필수로 표시된다. 이중전공의 전체 이수 목록과 면제는 학부에 확인."
+          }
+        ],
+        "basis": {
+          "applies": "학교 공통 신청 기준 및 학과별 선발·이수 기준",
+          "source_label": "학과 이중전공 선발 안내",
+          "sources": [
+            {
+              "label": "학과 이중전공 선발 안내",
+              "url": "https://ssai.hufs.ac.kr/ssai/10871/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGc3NhaSUyRjIxMDQlMkYyNzExODElMkZhcnRjbFZpZXcuZG8lM0Y%3D"
+            },
+            {
+              "label": "학과 전공필수 안내",
+              "url": "https://ssai.hufs.ac.kr/ssai/10867/subview.do"
+            },
+            {
+              "label": "서울 2026-2 수강편람",
+              "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+            },
+            {
+              "label": "학과 공식 홈페이지",
+              "url": "https://ssai.hufs.ac.kr/ssai/index.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      }
+    }
+  }
+})) {
+  const department = window.BASE_DATA.departments.find(value => value.id === id);
+  department.home_url = profile.home_url;
+  if (profile.name) department.name = profile.name;
+  Object.assign(department.cells, profile.cells);
+}
