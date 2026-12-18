@@ -99,7 +99,7 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
   const recentMinorCredits = await creditsMatch(page, studentCredits, "21학점");
   record("학과별 참고 기준", "기존 부전공 안내와 학과 출처를 펼쳐 볼 수 있음",
     await page.locator('[data-row="credits"] details li').filter({hasText:"42학점 미만"}).count() === 1 &&
-    await page.locator('[data-row="credits"] a[href*="biz.hufs.ac.kr"]').count() === 1);
+    await page.locator('[data-row="credits"] a[href*="biz.hufs.ac.kr"]').count() > 0);
   const cohortOptions = async (tab, selector) =>
     (await tab.locator(selector + " option").evaluateAll(options => options.map(option => option.value))).join("|");
   record("학생 적용 학번", "비교 화면에서 두 학번 구간만 선택 가능",
@@ -125,6 +125,7 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
     await page.locator('#interest-options input[value="courses"], #interest-options input[value="requiredCourses"]').count() === 0);
 
   // ---------- FR-02 / UC-02 ----------
+  await page.goto(`${BASE}/index.html?d=vietnamese,chufs2`);
   const na = await page.$('[data-row="required"] a.btn-unknown');
   const naHref = await na.getAttribute("href");
   const naAttr = [await na.getAttribute("target"), await na.getAttribute("rel"), await na.getAttribute("aria-label")];
@@ -134,7 +135,7 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
   await popup.close();
   const keep = [await page.$$eval("table.compare thead .name", (x) => x.length), await page.$$eval(".chip", (x) => x.length)];
   record("FR-02", "'확인 불가' 클릭 → 학과 홈페이지가 새 탭으로 열림",
-    naAttr[0] === "_blank" && /noopener/.test(naAttr[1]) && /^확인 불가 — 경영학부 홈페이지에서 .+ 보기, 새 탭$/.test(naAttr[2]) && popupUrl === naHref && /biz\.hufs\.ac\.kr/.test(popupUrl),
+    naAttr[0] === "_blank" && /noopener/.test(naAttr[1]) && /^확인 불가 — 베트남어과 홈페이지에서 .+ 보기, 새 탭$/.test(naAttr[2]) && popupUrl === naHref && /vietnamese\.hufs\.ac\.kr/.test(popupUrl),
     `${popupUrl} · "${naAttr[2]}"`);
   record("UC-02", "새 탭을 연 뒤에도 기존 탭의 학과 선택·비교표 유지", keep[0] === 2 && keep[1] === 2, `열 ${keep[0]}개, 칩 ${keep[1]}개`);
   record("편람", "이중전공 최초·변경 일정과 편람 출처", await page.locator('[data-row=period] td').evaluateAll(cells => cells.length === 2 && cells.every(c => /11월 말/.test(c.innerText) && /11월 초/.test(c.innerText) && c.querySelector('a[href*="20260818_sugang_h1"]'))));
@@ -142,8 +143,11 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
   const bad = await page.$$eval("table.compare tbody tr", (trs) => {
     const out = [];
     trs.forEach((tr) => tr.querySelectorAll("td").forEach((td, i) => {
-      const host = i === 0 ? "biz.hufs.ac.kr" : "chufs2.hufs.ac.kr";
-      td.querySelectorAll("a[href]").forEach((a) => { if (a.textContent.includes("수강편람") ? a.href !== "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1" : a.hostname !== host) out.push(a.href); });
+      const host = i === 0 ? "vietnamese.hufs.ac.kr" : "chufs2.hufs.ac.kr";
+      td.querySelectorAll("a[href]").forEach(link => {
+        const schoolSource = ["haksa.hufs.ac.kr", "e-book.hufs.ac.kr"].includes(link.hostname);
+        if (!schoolSource && link.hostname !== host) out.push(link.href);
+      });
     }));
     return out;
   });
@@ -162,7 +166,7 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
   const doneText = await page.textContent(".dialog");
   await shot(page, "03_report_done.png", false);
   record("UC-04", "신고 창(학과·항목·주소 자동) → 유형 선택·제출 → 접수 완료",
-    dlg && /경영학부/.test(ctxText) && /전공 필수 과목/.test(ctxText) && /biz\.hufs\.ac\.kr/.test(ctxText) && defKind === "not_open" && /신고가 접수되었어요/.test(doneText),
+    dlg && /베트남어과/.test(ctxText) && /전공 필수 과목/.test(ctxText) && /vietnamese\.hufs\.ac\.kr/.test(ctxText) && defKind === "not_open" && /신고가 접수되었어요/.test(doneText),
     doneText.replace(/\s+/g, " ").trim().slice(0, 60));
   await page.click("#rd-back");
   const focusBack = await page.evaluate(() => document.activeElement && document.activeElement.matches("button[data-report]"));
@@ -182,8 +186,8 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
   // 칩 빼기
   await page.click('[data-remove="chufs2"]');
   const afterRemove = await page.textContent("#table-area");
-  record("UC-01b", "칩 ✕로 학과 빼기 → 2개 미만이면 표 대신 안내", /하나 더/.test(afterRemove) && new URL(page.url()).searchParams.get("d") === "biz", "");
-  await page.goto(`${BASE}/index.html?d=biz,chufs2`);
+  record("UC-01b", "칩 ✕로 학과 빼기 → 2개 미만이면 표 대신 안내", /하나 더/.test(afterRemove) && new URL(page.url()).searchParams.get("d") === "vietnamese", "");
+  await page.goto(`${BASE}/index.html?d=vietnamese,chufs2`);
 
   // ---------- 새 서울캠퍼스 학과 및 상한 3개 ----------
   const expanded = await ctx.newPage();
@@ -278,6 +282,35 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
   record("LD·LT 부전공 제한", "학교 공통 행과 별개로 해당 학부의 부전공 제한 표시",
     (await expanded.locator('[data-row="required"] td .answer').allTextContents())
       .every(answer => answer === "이수 불가(부전공 미운영)"));
+  await expanded.goto(`${BASE}/index.html?d=biz,chufs2,mongolian`);
+  await expanded.selectOption("#year","15~24학번");
+  const previousRequirements = await expanded.locator('[data-row="required"] .answer').allTextContents();
+  await expanded.selectOption("#track","부전공");
+  const earlierMinor = await expanded.locator('[data-row="required"] .answer').allTextContents();
+  await expanded.selectOption("#year","25학번 이후");
+  const recentMinor = await expanded.locator('[data-row="required"] .answer').allTextContents();
+  record("전공필수 학번별 보완", "중국외교통상 15~24학번과 몽골학과 부전공 예외 표시",
+    previousRequirements[0].includes("중급재무회계") && previousRequirements[1].includes("생활중국어") &&
+    earlierMinor[2].includes("초급몽골어문법") && recentMinor[2].includes("지정 전공필수 없음"));
+
+  await expanded.goto(`${BASE}/index.html?d=vietnamese,somd`);
+  const currentNotes = await expanded.locator('[data-row="required"] .unknown p').allTextContents();
+  await expanded.selectOption("#year","15~24학번");
+  const earlierUnknown = await expanded.locator('[data-row="required"] .unknown p').allTextContents();
+  record("확인 불가 사유", "베트남어과 필수 과목명과 자유전공학부 타 학과 진입 미확인 사유 표시",
+    currentNotes.length === 2 && currentNotes[0].includes("필수 과목명") &&
+    currentNotes[1].includes("타 학과 학생") && earlierUnknown.length === 1 &&
+    earlierUnknown[0].includes("15학번 적용 여부") &&
+    (await expanded.locator('[data-row="required"] .answer').last().textContent()).includes("이수 불가"));
+  record("전공필수 미확인 전체 집계", "학생·운영자 공통 데이터에서 4칸만 미확인 상태",
+    await expanded.evaluate(() => {
+      const {rows, cohorts, tracks, answer} = window.CompareRows;
+      const missing = window.Store.loadData().departments.flatMap(dept => cohorts.flatMap(year =>
+        tracks.flatMap(track => rows.filter(row => !answer(dept, row, year, track).text)
+          .map(row => [dept.id, year, track, row.id].join("/")))));
+      return missing.length === 4 &&
+        missing.every(entry => entry.startsWith("vietnamese/") || entry.startsWith("somd/25학번 이후/"));
+    }));
   await expanded.close();
   const p3 = await ctx.newPage();
   watch(p3);
@@ -343,11 +376,11 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
   await a.click(ed("save"));
   const em = await a.textContent(ed("err"));
   record("NFR-01c", "올바르지 않은 링크 저장 거부", /http/.test(em), em.trim());
-  await a.fill(ed("url"), "https://biz.hufs.ac.kr/biz/7858/subview.do");
+  await a.fill(ed("url"), "https://vietnamese.hufs.ac.kr/vietnamese/4695/subview.do");
   await a.check('#edit-reports input[value="verified"]');
   await a.fill(ed("summary"), "<img src=x onerror=alert(1)> 시험: 전공 필수 과목을 확인했습니다.");
   await a.fill(ed("applies"), "시험용 기준");
-  await a.fill(ed("label"), "경영학부 › 소개");
+  await a.fill(ed("label"), "베트남어과 › 교과목 안내");
   await a.click(ed("save"));
   await a.waitForSelector("#edit-reports .msg-ok");
   const st = await a.textContent("#report-list tbody tr .st");
@@ -361,6 +394,7 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
   record("UC-03b", "운영자 저장 → 열려 있던 학생 화면이 자동 갱신 · 원본 대조일 표시", cell.includes(`원본 대조 ${todayDot}`) && !/btn-unknown/.test(cell), "");
   record("보안", "운영자 입력의 HTML이 실행되지 않고 글자로 표시", !(await page.$("table.compare img")) && cell.includes("&lt;img"), "");
   await shot(page, "07_student_after_update.png");
+  await page.goto(`${BASE}/index.html?d=biz,chufs2`);
 
   // 학과 정보 관리 탭
   await a.click("#tab-manage");
@@ -378,6 +412,9 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
     (await a.textContent('#row-matrix [data-question="graduation"]')).includes("TESAT 2등급") &&
     (await a.textContent('#row-matrix [data-question="required"]')).includes("미시경제학") &&
     (await a.textContent("#grid-sum")).includes("확인 불가 0"));
+  await a.selectOption("#row-dept","somd");
+  record("운영자 미확인 사유", "운영자 비교표에 자유전공학부의 미확인 사유 표시",
+    (await a.textContent('#row-matrix [data-question="required"]')).includes("타 학과 학생"));
   await a.selectOption("#row-dept","chufs2");
   await a.locator("#source-records summary").click();
   const grid = await a.textContent("#grid-sum");

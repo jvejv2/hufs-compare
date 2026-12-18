@@ -224,8 +224,9 @@
     const scope = {row, year: $("#row-year").value, track: $("#row-track").value};
     const items = CompareRows.rows.map(question => {
       const result = CompareRows.answer(d, question, scope.year, scope.track);
+      const text = result.text || ["확인 불가", result.unavailableNote].filter(Boolean).join(" · ");
       return `<tr><th scope="row">${esc(question.label)}</th><td>
-        <button type="button" class="matrix-cell" data-dept="${esc(d.id)}" data-question="${esc(question.id)}" aria-pressed="${question.id === row.id}" aria-label="${esc(question.label + ' 수정')}">${esc(result.text || "확인 불가")}</button></td></tr>`;
+        <button type="button" class="matrix-cell" data-dept="${esc(d.id)}" data-question="${esc(question.id)}" aria-pressed="${question.id === row.id}" aria-label="${esc(question.label + ' 수정')}">${esc(text)}</button></td></tr>`;
     });
     matrix.innerHTML = `<table class="grid-status department-items"><thead><tr><th scope="col">항목</th><th scope="col">${esc(d.name)} 현재 내용</th></tr></thead><tbody>${items.join("")}</tbody></table>`;
     renderEditor(editor, d.id, row.key, null, scope);

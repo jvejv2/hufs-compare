@@ -92,11 +92,12 @@
   }
 
   // ---------- 비교표 (정상 흐름 4, A-1, E-1, E-3) ----------
-  function unknownBlock(d, it, url, label) {
+  function unknownBlock(d, it, url, label, note) {
     const what = label || it.label;
     return `<div class="unknown">
         <a class="btn-unknown" href="${esc(safeUrl(url))}" target="_blank" rel="noopener" aria-label="확인 불가 — ${esc(d.name)} 홈페이지에서 ${esc(what)} 보기, 새 탭">확인 불가 <span class="go">학과 홈페이지에서 보기 ${ICON.ext}</span></a>
 
+        ${note ? `<p>${esc(note)}</p>` : ""}
         <button type="button" class="link-btn" data-report="${esc(d.id)}|${esc(it.key)}|${esc(url)}|${esc(label || "")}">연결이 안 되나요? 개발자에게 신고</button>
       </div>`;
   }
@@ -129,7 +130,7 @@
   function cellHtml(d, row, result, highlight, basisDiff) {
     const {cell, text, sources, url} = result;
     const b = cell.basis;
-    if (!text) return unknownBlock(d, row, url, row.label);
+    if (!text) return unknownBlock(d, row, url, row.label, result.unavailableNote);
     const details = b.quote ? ["원문 인용 · " + b.quote] : [];
     let short = text;
     if (row.id === "career") {

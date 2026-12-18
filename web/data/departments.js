@@ -4324,3 +4324,337 @@ for (const [id, profile] of Object.entries({
   if (profile.name) department.name = profile.name;
   Object.assign(department.cells, profile.cells);
 }
+
+// 학번·전공 구분별 필수과목 보완. 학과 내규가 있으면 학교 공통 기준보다 먼저 적용한다.
+{
+  const schoolMinorRule = {"label":"학교 전공필수 이수 기준(부전공 제외)","url":"https://haksa.hufs.ac.kr/hufs/11371/subview.do"};
+  const minorRuleDepartments = new Set(["elc","hufsfr","deutsch","italiano","portuguese","neds","scan","malayindo","arab","thai","vietnamese","india","turkazeri","iran","hufspa","ssai","hufskfl"]);
+  const requirements = {
+  "biz": {
+    "facts": [
+      {
+        "label": "필수(15~24학번)",
+        "value": "경영학원론, 기초재무회계, 마케팅관리, 경영정보학개론, 재무관리, 운영관리, 국제경영론, 조직행동, 중급재무회계(1), 경영통계학 대체 과목(비즈니스데이터분석 또는 비즈니스통계학)."
+      },
+      {
+        "label": "필수(25학번 이후)",
+        "value": "마케팅관리, 경영정보학개론, 재무관리, 운영관리, 국제경영론, 조직행동, 기초재무회계. 기초는 경영학원론·비즈니스통계학·회계와기업경영이며, 이중전공은 최대 9학점까지 전공학점으로 전환 가능."
+      },
+      {
+        "label": "부전공 필수 과목(15~24학번)",
+        "value": "의무 없음"
+      },
+      {
+        "label": "부전공 필수 과목(25학번 이후)",
+        "value": "지정 전공필수 없음. 기초 경영학원론·비즈니스통계학·회계와기업경영을 이수하면 최대 9학점까지 부전공 학점으로 전환 가능."
+      }
+    ],
+    "sources": [
+      {
+        "label": "경영학부 학번별 전공필수",
+        "url": "https://biz.hufs.ac.kr/biz/7867/subview.do"
+      },
+      {
+        "label": "서울 2026-2 수강편람 전공필수 부록",
+        "url": "https://haksa.hufs.ac.kr/sites/haksa/manual/H1/H1_2026-2_manual.xls"
+      },
+      {
+        "label": "학교 전공필수 이수 기준(부전공 제외)",
+        "url": "https://haksa.hufs.ac.kr/hufs/11371/subview.do"
+      }
+    ]
+  },
+  "chufs2": {
+    "facts": [
+      {
+        "label": "필수(15~24학번)",
+        "value": "기초중국어(1)·(2), 생활중국어(현 실용중국어)(1)·(2), 중국학개론(1)·(2), 경제·정치·공통에서 7과목. 기초중국어 미수강자는 기초 영역의 초급중국어로 이수하며, 중국언어문화학부 학생의 교차수강 제한은 학부 규정 확인."
+      }
+    ],
+    "sources": [
+      {
+        "label": "중국외교통상학부 이중·부전공 이수규정",
+        "url": "https://chufs2.hufs.ac.kr/chufs2/18902/subview.do"
+      }
+    ]
+  },
+  "elc": {
+    "facts": [
+      {
+        "label": "필수",
+        "value": "공개 교과과정과 서울 2026-2 전공필수표에 지정 전공필수 과목이 표시되지 않음."
+      }
+    ],
+    "sources": [
+      {
+        "label": "영미문학·문화학과 교과목 구분",
+        "url": "https://elc.hufs.ac.kr/hufselc/m03_s01.do"
+      },
+      {
+        "label": "서울 2026-2 수강편람 전공필수 부록",
+        "url": "https://haksa.hufs.ac.kr/sites/haksa/manual/H1/H1_2026-2_manual.xls"
+      }
+    ]
+  },
+  "vietnamese": {
+    "facts": [
+      {
+        "label": "필수(15~24학번)",
+        "unavailable": true,
+        "note": "2026-2 학과 공지는 16학번부터 전공필수 이수를 요구하지만 과목명을 제시하지 않는다. 15학번 적용 여부와 해당 과목은 학과 확인 필요.",
+        "url": "https://vietnamese.hufs.ac.kr/vietnamese/4705/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGdmlldG5hbWVzZSUyRjg5NCUyRjI3NjY1MSUyRmFydGNsVmlldy5kbyUzRg%3D%3D"
+      },
+      {
+        "label": "필수(25학번 이후)",
+        "unavailable": true,
+        "note": "2026-2 학과 공지에서 전공필수 의무를 확인했다. 공개 교과과정에는 필수·선택 구분이나 이중전공 필수 과목명이 없어 학과 확인 필요.",
+        "url": "https://vietnamese.hufs.ac.kr/vietnamese/4705/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGdmlldG5hbWVzZSUyRjg5NCUyRjI3NjY1MSUyRmFydGNsVmlldy5kbyUzRg%3D%3D"
+      }
+    ],
+    "sources": [
+      {
+        "label": "베트남어과 2026-2 졸업시험 성적보고서 공지",
+        "url": "https://vietnamese.hufs.ac.kr/vietnamese/4705/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGdmlldG5hbWVzZSUyRjg5NCUyRjI3NjY1MSUyRmFydGNsVmlldy5kbyUzRg%3D%3D"
+      },
+      {
+        "label": "베트남어과 공개 교과목",
+        "url": "https://vietnamese.hufs.ac.kr/vietnamese/4695/subview.do"
+      }
+    ]
+  },
+  "turkazeri": {
+    "facts": [
+      {
+        "label": "필수(15~24학번)",
+        "value": "21~23학번: 초급터키어문법·강독·회화, 터키어문장연습 각 (1)·(2). 24학번: 위 8과목에 터키문학과사회, 터키문화사개론, 터키학입문 추가. 15~20학번은 공개 공지에 적용 과목이 명시되지 않아 학과 확인 필요."
+      },
+      {
+        "label": "필수(25학번 이후)",
+        "value": "초급터키어문법·강독·회화, 터키어문장연습 각 (1)·(2), 터키문학과사회, 터키문화사개론, 터키학입문."
+      }
+    ],
+    "sources": [
+      {
+        "label": "튀르키예·아제르바이잔학과 전공필수 공지",
+        "url": "https://turkazeri.hufs.ac.kr/turkazeri/3037/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGdHVya2F6ZXJpJTJGNTU0JTJGMjY0OTU0JTJGYXJ0Y2xWaWV3LmRvJTNG"
+      },
+      {
+        "label": "서울 2026-2 수강편람 전공필수 부록",
+        "url": "https://haksa.hufs.ac.kr/sites/haksa/manual/H1/H1_2026-2_manual.xls"
+      }
+    ]
+  },
+  "mongolian": {
+    "facts": [
+      {
+        "label": "부전공 필수 과목(15~24학번)",
+        "value": "초급몽골어문법(1)·(2), 초급몽골어회화(1). 성적 취득 후 학과 사무실에 전공학점 인정을 요청해야 함."
+      },
+      {
+        "label": "부전공 필수 과목(25학번 이후)",
+        "value": "학교 공통 기준 지정 전공필수 없음. 이전 학번의 지정 3과목은 25학번 이후 기초과목으로 분류."
+      }
+    ],
+    "sources": [
+      {
+        "label": "몽골학과 학번별 부전공 필수과목",
+        "url": "https://mongolian.hufs.ac.kr/mongolian/m03_s01.do"
+      },
+      {
+        "label": "학교 전공필수 이수 기준(부전공 제외)",
+        "url": "https://haksa.hufs.ac.kr/hufs/11371/subview.do"
+      }
+    ]
+  },
+  "chufs1": {
+    "facts": [
+      {
+        "label": "부전공 필수 과목",
+        "value": "지정 필수과목 없음. 학부 규정 제14조에 따라 인정되는 과목에서 21학점 이상 이수하며, 타 학부 교차수강 인정 범위는 규정 확인."
+      }
+    ],
+    "sources": [
+      {
+        "label": "중국언어문화학부 졸업요건규정 제14조",
+        "url": "https://chufs1.hufs.ac.kr/chufs/3990/subview.do"
+      },
+      {
+        "label": "학교 전공필수 이수 기준(부전공 제외)",
+        "url": "https://haksa.hufs.ac.kr/hufs/11371/subview.do"
+      }
+    ]
+  },
+  "hufskle": {
+    "facts": [
+      {
+        "label": "부전공 필수 과목",
+        "value": "학교 공통 기준 지정 전공필수 없음. 한국어교원 자격을 목표로 할 경우 별도 5개 영역에서 총 21학점 이수 기준 확인."
+      }
+    ],
+    "sources": [
+      {
+        "label": "한국어교육과 한국어교원 자격 취득 안내",
+        "url": "https://hufskle.hufs.ac.kr/hufskle/8847/subview.do"
+      },
+      {
+        "label": "학교 전공필수 이수 기준(부전공 제외)",
+        "url": "https://haksa.hufs.ac.kr/hufs/11371/subview.do"
+      },
+      {
+        "label": "학교 사범대학 신청 제한과 부전공 공통 기준",
+        "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+      }
+    ]
+  },
+  "langai": {
+    "facts": [
+      {
+        "label": "부전공 필수 과목(15~24학번)",
+        "value": "지정 전공필수 없음. 공통기초 4과목(12학점)은 학점교류로 이수한 경우 전공학점 인정."
+      },
+      {
+        "label": "부전공 필수 과목(25학번 이후)",
+        "value": "지정 전공필수 없음. 공통기초는 최대 2과목(6학점)까지 전공학점 인정."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Language & AI 융합학부 학번별 공통기초 인정",
+        "url": "https://langai.hufs.ac.kr/langai/m03_s02.do"
+      },
+      {
+        "label": "학교 전공필수 이수 기준(부전공 제외)",
+        "url": "https://haksa.hufs.ac.kr/hufs/11371/subview.do"
+      }
+    ]
+  },
+  "ssai": {
+    "facts": [],
+    "sources": [
+      {
+        "label": "SSAI 부전공 졸업요건",
+        "url": "https://ssai.hufs.ac.kr/ssai/10868/subview.do"
+      }
+    ]
+  },
+  "hufskfl": {
+    "facts": [],
+    "sources": [
+      {
+        "label": "KFL학부 전공필수 적용 대상",
+        "url": "https://hufskfl.hufs.ac.kr/hufskfl/m03_s02.do"
+      }
+    ]
+  },
+  "somd": {
+    "facts": [
+      {
+        "label": "필수(15~24학번)",
+        "value": "15~24학번 이수 불가. 서울 자유전공학부는 2025학년도에 신설됐으며 학교 편람은 본인 학번에 없던 학과의 이수를 제한한다."
+      },
+      {
+        "label": "부전공 필수 과목(15~24학번)",
+        "value": "15~24학번 이수 불가. 서울 자유전공학부는 2025학년도 신설이며, 본인 학번 이후 신설 전공은 부전공으로 이수할 수 없음."
+      },
+      {
+        "label": "필수(25학번 이후)",
+        "unavailable": true,
+        "note": "학부 공개 안내는 소속 학생이 다른 전공을 고르는 절차를 다룬다. 타 학과 학생이 자유전공학부 자체를 이중전공으로 신청할 수 있는지와 필수과목은 학사종합지원센터 확인 필요.",
+        "url": "https://somd.hufs.ac.kr/somd/m03_s02.do"
+      },
+      {
+        "label": "부전공 필수 과목(25학번 이후)",
+        "unavailable": true,
+        "note": "타 학과 학생이 자유전공학부 자체를 부전공으로 이수할 수 있는지와 부전공 필수과목을 공개 안내에서 확인할 수 없어 학사종합지원센터 확인 필요.",
+        "url": "https://somd.hufs.ac.kr/somd/m03_s02.do"
+      }
+    ],
+    "sources": [
+      {
+        "label": "서울 자유전공학부 신설 및 전공선택 안내",
+        "url": "https://somd.hufs.ac.kr/somd/15232/subview.do"
+      },
+      {
+        "label": "서울 자유전공학부 전공선택 제도",
+        "url": "https://somd.hufs.ac.kr/somd/m03_s02.do"
+      },
+      {
+        "label": "서울 2026-2 수강편람",
+        "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+      }
+    ]
+  },
+  "hufsee": {
+    "facts": [
+      {
+        "label": "부전공 필수 과목",
+        "value": "학교 공통 기준 지정 전공필수 없음. 비사범대 학생은 사범대학 학과를 부전공으로 이수할 수 없음."
+      }
+    ],
+    "sources": [
+      {
+        "label": "학교 사범대학 신청 제한과 부전공 공통 기준",
+        "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+      }
+    ]
+  },
+  "fe": {
+    "facts": [
+      {
+        "label": "부전공 필수 과목",
+        "value": "학교 공통 기준 지정 전공필수 없음. 비사범대 학생은 사범대학 학과를 부전공으로 이수할 수 없음."
+      }
+    ],
+    "sources": [
+      {
+        "label": "학교 사범대학 신청 제한과 부전공 공통 기준",
+        "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+      }
+    ]
+  },
+  "germanedu": {
+    "facts": [
+      {
+        "label": "부전공 필수 과목",
+        "value": "학교 공통 기준 지정 전공필수 없음. 비사범대 학생은 사범대학 학과를 부전공으로 이수할 수 없음."
+      }
+    ],
+    "sources": [
+      {
+        "label": "학교 사범대학 신청 제한과 부전공 공통 기준",
+        "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+      }
+    ]
+  },
+  "cle": {
+    "facts": [
+      {
+        "label": "부전공 필수 과목",
+        "value": "학교 공통 기준 지정 전공필수 없음. 비사범대 학생은 사범대학 학과를 부전공으로 이수할 수 없음."
+      }
+    ],
+    "sources": [
+      {
+        "label": "학교 사범대학 신청 제한과 부전공 공통 기준",
+        "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+      }
+    ]
+  }
+  };
+  for (const department of window.BASE_DATA.departments) {
+    const profile = requirements[department.id];
+    const usesSchoolRule = minorRuleDepartments.has(department.id);
+    if (!profile && !usesSchoolRule) continue;
+
+    const cell = department.cells.double;
+    cell.facts = [...(cell.facts || []), ...(profile?.facts || [])];
+    if (usesSchoolRule) cell.facts.push({label:"부전공 필수 과목", value:"의무 없음"});
+
+    const sources = [...cell.basis.sources, ...(profile?.sources || [])];
+    if (usesSchoolRule) sources.push(schoolMinorRule);
+    cell.basis.sources = sources.filter((source, index) =>
+      sources.findIndex(candidate => candidate.url === source.url) === index
+    );
+    cell.basis.collected_at = "2026-12-18";
+  }
+}

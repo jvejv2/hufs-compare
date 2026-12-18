@@ -16,23 +16,46 @@
       "sources": {
         "intro": {
           "pages": [
-            { "label": "경영학부 소개", "url": "https://biz.hufs.ac.kr/biz/7858/subview.do" },
-            { "label": "인사말", "url": "https://biz.hufs.ac.kr/biz/7859/subview.do" }
+            {
+              "label": "경영학부 소개",
+              "url": "https://biz.hufs.ac.kr/biz/7858/subview.do"
+            },
+            {
+              "label": "인사말",
+              "url": "https://biz.hufs.ac.kr/biz/7859/subview.do"
+            }
           ]
         },
         "career": {
           "pages": [
-            { "label": "경영학부 소개 > 졸업 후 진로 문단", "url": "https://biz.hufs.ac.kr/biz/7858/subview.do" }
+            {
+              "label": "경영학부 소개 > 졸업 후 진로 문단",
+              "url": "https://biz.hufs.ac.kr/biz/7858/subview.do"
+            }
           ]
         },
         "graduation": {
           "pages": [
-            { "label": "학사안내 > 졸업요건", "url": "https://biz.hufs.ac.kr/biz/7865/subview.do" }
+            {
+              "label": "학사안내 > 졸업요건",
+              "url": "https://biz.hufs.ac.kr/biz/7865/subview.do"
+            }
           ]
         },
         "double": {
           "pages": [
-            { "label": "학사안내 > 이중전공", "url": "https://biz.hufs.ac.kr/biz/7870/subview.do" }
+            {
+              "label": "학사안내 > 이중전공",
+              "url": "https://biz.hufs.ac.kr/biz/7870/subview.do"
+            },
+            {
+              "label": "경영학부 학번별 전공필수",
+              "url": "https://biz.hufs.ac.kr/biz/7867/subview.do"
+            },
+            {
+              "label": "학교 전공필수 이수 기준(부전공 제외)",
+              "url": "https://haksa.hufs.ac.kr/hufs/11371/subview.do"
+            }
           ],
           "fallback_url": "https://biz.hufs.ac.kr/biz/7862/subview.do",
           "note": "이중전공 신청 기간은 '경영대학 홈페이지 공지사항 참조'로 안내됨. 공지사항은 게시판(/bbs/)이라 robots.txt상 수집 금지."
@@ -48,23 +71,38 @@
       "sources": {
         "intro": {
           "pages": [
-            { "label": "학부소개(학부장 인사)", "url": "https://chufs2.hufs.ac.kr/chufs2/m01_s01.do" },
-            { "label": "교육목표", "url": "https://chufs2.hufs.ac.kr/chufs2/m01_s02.do" }
+            {
+              "label": "학부소개(학부장 인사)",
+              "url": "https://chufs2.hufs.ac.kr/chufs2/m01_s01.do"
+            },
+            {
+              "label": "교육목표",
+              "url": "https://chufs2.hufs.ac.kr/chufs2/m01_s02.do"
+            }
           ]
         },
         "career": {
           "pages": [
-            { "label": "졸업 후 진로", "url": "https://chufs2.hufs.ac.kr/chufs2/4427/subview.do" }
+            {
+              "label": "졸업 후 진로",
+              "url": "https://chufs2.hufs.ac.kr/chufs2/4427/subview.do"
+            }
           ]
         },
         "graduation": {
           "pages": [
-            { "label": "학사정보 > 졸업요건(제1전공)", "url": "https://chufs2.hufs.ac.kr/chufs2/m03_s01.do" }
+            {
+              "label": "학사정보 > 졸업요건(제1전공)",
+              "url": "https://chufs2.hufs.ac.kr/chufs2/m03_s01.do"
+            }
           ]
         },
         "double": {
           "pages": [
-            { "label": "학사정보 > 이중(부)전공", "url": "https://chufs2.hufs.ac.kr/chufs2/18902/subview.do" }
+            {
+              "label": "학사정보 > 이중(부)전공",
+              "url": "https://chufs2.hufs.ac.kr/chufs2/18902/subview.do"
+            }
           ],
           "fallback_url": "https://chufs2.hufs.ac.kr/chufs2/18902/subview.do",
           "note": "이수 규정은 있으나 신청 시기는 학부 페이지에서 찾지 못함."
@@ -159,6 +197,14 @@
             {
               "label": "학과 공식 홈페이지",
               "url": "https://elc.hufs.ac.kr/hufselc/index.do"
+            },
+            {
+              "label": "영미문학·문화학과 교과목 구분",
+              "url": "https://elc.hufs.ac.kr/hufselc/m03_s01.do"
+            },
+            {
+              "label": "학교 전공필수 이수 기준(부전공 제외)",
+              "url": "https://haksa.hufs.ac.kr/hufs/11371/subview.do"
             }
           ],
           "fallback_url": "https://elc.hufs.ac.kr/hufselc/index.do"
@@ -256,6 +302,10 @@
             {
               "label": "학과 공식 홈페이지",
               "url": "https://hufsfr.hufs.ac.kr/hufsfr/index.do"
+            },
+            {
+              "label": "학교 전공필수 이수 기준(부전공 제외)",
+              "url": "https://haksa.hufs.ac.kr/hufs/11371/subview.do"
             }
           ],
           "fallback_url": "https://hufsfr.hufs.ac.kr/hufsfr/index.do"
@@ -301,6 +351,10 @@
             {
               "label": "학과 공식 홈페이지",
               "url": "https://deutsch.hufs.ac.kr/deutsch/index.do"
+            },
+            {
+              "label": "학교 전공필수 이수 기준(부전공 제외)",
+              "url": "https://haksa.hufs.ac.kr/hufs/11371/subview.do"
             }
           ],
           "fallback_url": "https://deutsch.hufs.ac.kr/deutsch/index.do"
@@ -446,6 +500,10 @@
             {
               "label": "학과 공식 홈페이지",
               "url": "https://italiano.hufs.ac.kr/italiano/index.do"
+            },
+            {
+              "label": "학교 전공필수 이수 기준(부전공 제외)",
+              "url": "https://haksa.hufs.ac.kr/hufs/11371/subview.do"
             }
           ],
           "fallback_url": "https://italiano.hufs.ac.kr/italiano/index.do"
@@ -499,6 +557,10 @@
             {
               "label": "학과 공식 홈페이지",
               "url": "https://portuguese.hufs.ac.kr/portuguese/index.do"
+            },
+            {
+              "label": "학교 전공필수 이수 기준(부전공 제외)",
+              "url": "https://haksa.hufs.ac.kr/hufs/11371/subview.do"
             }
           ],
           "fallback_url": "https://portuguese.hufs.ac.kr/portuguese/index.do"
@@ -552,6 +614,10 @@
             {
               "label": "학과 공식 홈페이지",
               "url": "https://neds.hufs.ac.kr/neds/index.do"
+            },
+            {
+              "label": "학교 전공필수 이수 기준(부전공 제외)",
+              "url": "https://haksa.hufs.ac.kr/hufs/11371/subview.do"
             }
           ],
           "fallback_url": "https://neds.hufs.ac.kr/neds/index.do"
@@ -601,6 +667,10 @@
             {
               "label": "학과 공식 홈페이지",
               "url": "https://scan.hufs.ac.kr/hufsscan/index.do"
+            },
+            {
+              "label": "학교 전공필수 이수 기준(부전공 제외)",
+              "url": "https://haksa.hufs.ac.kr/hufs/11371/subview.do"
             }
           ],
           "fallback_url": "https://scan.hufs.ac.kr/hufsscan/index.do"
@@ -645,6 +715,10 @@
             {
               "label": "학과 공식 홈페이지",
               "url": "https://hufsmain.hufs.ac.kr/malayindo/index.do"
+            },
+            {
+              "label": "학교 전공필수 이수 기준(부전공 제외)",
+              "url": "https://haksa.hufs.ac.kr/hufs/11371/subview.do"
             }
           ],
           "fallback_url": "https://hufsmain.hufs.ac.kr/malayindo/index.do"
@@ -689,6 +763,10 @@
             {
               "label": "학과 공식 홈페이지",
               "url": "https://arab.hufs.ac.kr/arab/index.do"
+            },
+            {
+              "label": "학교 전공필수 이수 기준(부전공 제외)",
+              "url": "https://haksa.hufs.ac.kr/hufs/11371/subview.do"
             }
           ],
           "fallback_url": "https://arab.hufs.ac.kr/arab/index.do"
@@ -738,6 +816,10 @@
             {
               "label": "학과 공식 홈페이지",
               "url": "https://thai.hufs.ac.kr/thai/index.do"
+            },
+            {
+              "label": "학교 전공필수 이수 기준(부전공 제외)",
+              "url": "https://haksa.hufs.ac.kr/hufs/11371/subview.do"
             }
           ],
           "fallback_url": "https://thai.hufs.ac.kr/thai/index.do"
@@ -778,6 +860,14 @@
             {
               "label": "학과 공식 홈페이지",
               "url": "https://vietnamese.hufs.ac.kr/vietnamese/index.do"
+            },
+            {
+              "label": "베트남어과 공개 교과목",
+              "url": "https://vietnamese.hufs.ac.kr/vietnamese/4695/subview.do"
+            },
+            {
+              "label": "학교 전공필수 이수 기준(부전공 제외)",
+              "url": "https://haksa.hufs.ac.kr/hufs/11371/subview.do"
             }
           ],
           "fallback_url": "https://vietnamese.hufs.ac.kr/vietnamese/index.do"
@@ -826,6 +916,10 @@
             {
               "label": "학과 공식 홈페이지",
               "url": "https://india.hufs.ac.kr/india/index.do"
+            },
+            {
+              "label": "학교 전공필수 이수 기준(부전공 제외)",
+              "url": "https://haksa.hufs.ac.kr/hufs/11371/subview.do"
             }
           ],
           "fallback_url": "https://india.hufs.ac.kr/india/index.do"
@@ -871,6 +965,10 @@
             {
               "label": "학과 공식 홈페이지",
               "url": "https://turkazeri.hufs.ac.kr/turkazeri/index.do"
+            },
+            {
+              "label": "학교 전공필수 이수 기준(부전공 제외)",
+              "url": "https://haksa.hufs.ac.kr/hufs/11371/subview.do"
             }
           ],
           "fallback_url": "https://turkazeri.hufs.ac.kr/turkazeri/index.do"
@@ -920,6 +1018,10 @@
             {
               "label": "학과 공식 홈페이지",
               "url": "https://iran.hufs.ac.kr/iran/index.do"
+            },
+            {
+              "label": "학교 전공필수 이수 기준(부전공 제외)",
+              "url": "https://haksa.hufs.ac.kr/hufs/11371/subview.do"
             }
           ],
           "fallback_url": "https://iran.hufs.ac.kr/iran/index.do"
@@ -969,6 +1071,10 @@
             {
               "label": "학과 공식 홈페이지",
               "url": "https://mongolian.hufs.ac.kr/mongolian/index.do"
+            },
+            {
+              "label": "학교 전공필수 이수 기준(부전공 제외)",
+              "url": "https://haksa.hufs.ac.kr/hufs/11371/subview.do"
             }
           ],
           "fallback_url": "https://mongolian.hufs.ac.kr/mongolian/index.do"
@@ -1018,6 +1124,10 @@
             {
               "label": "학과 공식 홈페이지",
               "url": "https://chufs1.hufs.ac.kr/chufs/index.do"
+            },
+            {
+              "label": "학교 전공필수 이수 기준(부전공 제외)",
+              "url": "https://haksa.hufs.ac.kr/hufs/11371/subview.do"
             }
           ],
           "fallback_url": "https://chufs1.hufs.ac.kr/chufs/index.do"
@@ -1208,6 +1318,10 @@
             {
               "label": "학과 공식 홈페이지",
               "url": "https://hufspa.hufs.ac.kr/hufspa/index.do"
+            },
+            {
+              "label": "학교 전공필수 이수 기준(부전공 제외)",
+              "url": "https://haksa.hufs.ac.kr/hufs/11371/subview.do"
             }
           ],
           "fallback_url": "https://hufspa.hufs.ac.kr/hufspa/index.do"
@@ -1457,6 +1571,14 @@
             {
               "label": "학과 공식 홈페이지",
               "url": "https://hufskle.hufs.ac.kr/hufskle/index.do"
+            },
+            {
+              "label": "한국어교육과 한국어교원 자격 취득 안내",
+              "url": "https://hufskle.hufs.ac.kr/hufskle/8847/subview.do"
+            },
+            {
+              "label": "학교 전공필수 이수 기준(부전공 제외)",
+              "url": "https://haksa.hufs.ac.kr/hufs/11371/subview.do"
             }
           ],
           "fallback_url": "https://hufskle.hufs.ac.kr/hufskle/index.do"
@@ -1652,6 +1774,10 @@
             {
               "label": "학과 공식 홈페이지",
               "url": "https://langai.hufs.ac.kr/langai/index.do"
+            },
+            {
+              "label": "학교 전공필수 이수 기준(부전공 제외)",
+              "url": "https://haksa.hufs.ac.kr/hufs/11371/subview.do"
             }
           ],
           "fallback_url": "https://langai.hufs.ac.kr/langai/index.do"
@@ -1705,6 +1831,14 @@
             {
               "label": "학과 공식 홈페이지",
               "url": "https://ssai.hufs.ac.kr/ssai/index.do"
+            },
+            {
+              "label": "SSAI 부전공 졸업요건",
+              "url": "https://ssai.hufs.ac.kr/ssai/10868/subview.do"
+            },
+            {
+              "label": "학교 전공필수 이수 기준(부전공 제외)",
+              "url": "https://haksa.hufs.ac.kr/hufs/11371/subview.do"
             }
           ],
           "fallback_url": "https://ssai.hufs.ac.kr/ssai/index.do"
@@ -1900,6 +2034,10 @@
             {
               "label": "학과 공식 홈페이지",
               "url": "https://hufskfl.hufs.ac.kr/hufskfl/index.do"
+            },
+            {
+              "label": "학교 전공필수 이수 기준(부전공 제외)",
+              "url": "https://haksa.hufs.ac.kr/hufs/11371/subview.do"
             }
           ],
           "fallback_url": "https://hufskfl.hufs.ac.kr/hufskfl/index.do"
@@ -1949,6 +2087,10 @@
             {
               "label": "학과 공식 홈페이지",
               "url": "https://somd.hufs.ac.kr/somd/index.do"
+            },
+            {
+              "label": "서울 자유전공학부 신설 및 전공선택 안내",
+              "url": "https://somd.hufs.ac.kr/somd/15232/subview.do"
             }
           ],
           "fallback_url": "https://somd.hufs.ac.kr/somd/index.do"

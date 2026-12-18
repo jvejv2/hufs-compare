@@ -18,14 +18,18 @@
     if (text.includes("학번") && !text.includes(year)) return "";
     return text.split("(")[0].trim();
   }
+  function requiredFact(cell, year, track) {
+    const label = track === "부전공" ? "부전공 필수 과목" : "필수";
+    return fact(cell, label + "(" + year + ")") || fact(cell, label);
+  }
   function required(cell, year, track) {
+    const entry = requiredFact(cell, year, track);
+    if (entry?.unavailable) return "";
     if (track === "부전공") {
-      if (/전공\s*필수\s*과목\s*없음/.test(value(cell, track))) return "의무 없음";
-      return value(cell, "부전공 필수 과목");
+      return entry?.value || (/전공\s*필수\s*과목\s*없음/.test(value(cell, track)) ? "의무 없음" : "");
     }
-    const scoped = value(cell, "필수(" + year + ")");
-    if (scoped) return scoped;
-    const text = value(cell, "필수");
+    const text = entry?.value || "";
+    if (entry?.label !== "필수") return text;
     if (text.includes("학번") && !text.includes(year)) return "";
     return text.replace(/\s*\([^()]*학번[^()]*\)$/, "");
   }
@@ -138,8 +142,10 @@
     if (text && canonical(text) === "의무없음") text = "의무 없음";
     const period = !edit && row.id === "period" && (fact(cell,track+" 시기") || fact(cell,"시기"));
     const sources = (cell.basis.sources || []).filter(s => /^https?:\/\//i.test(s.url));
-    const url = (period && period.url) || sources[0]?.url || dept.home_url;
-    return {cell, text, url, sources, edited: !!edit, comparison: text ? canonical(text) : null};
+    const missingRequired = !edit && !text && row.id === "required" ? requiredFact(cell, year, track) : null;
+    const url = (period && period.url) || missingRequired?.url || sources[0]?.url || dept.home_url;
+    const unavailableNote = missingRequired?.unavailable ? missingRequired.note : undefined;
+    return {cell, text, url, sources, unavailableNote, edited: !!edit, comparison: text ? canonical(text) : null};
   }
   window.CompareRows = {rows, cohorts, tracks, answer, editKey};
 })();
