@@ -9,6 +9,7 @@
 - 최종 시제품 범위: 서울캠퍼스 41개 학과·학부 중 2~3개를 선택해 비교합니다.
 - 적용 학번은 **15~24학번**, **25학번 이후** 두 구간이며, 이중전공과 부전공을 전환할 수 있습니다.
 - 비교표에는 신청 자격·선발 방식·신청 시기·신청 방법·이수학점·전공 필수 과목·졸업요건·학과 소개·졸업 후 진로가 표시됩니다. 관심 항목을 여러 개 선택하거나 차이가 있는 행만 볼 수 있습니다. 졸업 기준은 ‘졸업요건’ 한 행에 모았습니다.
+- 학생과 운영자 화면에서 신청 대상과 학과별 조건을 구분하고 학점·어학 점수를 강조합니다. 비교표에 여러 출처가 있는 경우 ‘원문 N개 보기’를 펼쳐 확인할 수 있습니다.
 
 > AI 도구나 새 개발자는 작업 전에 [`AGENTS.md`](AGENTS.md)(규칙·파일 지도·자주 하는 작업)를 먼저 읽으세요.
 
@@ -16,7 +17,7 @@
 
 - [제출 시제품 · 3개 학과 비교](https://jvejv2.github.io/hufs-compare/?d=biz,somd,hufsee)
 - [‘확인 불가’ 및 원본 연결 시연](https://jvejv2.github.io/hufs-compare/?d=vietnamese,somd) · [운영자 화면](https://jvejv2.github.io/hufs-compare/admin.html)
-- 2026.12.18 제출 기준 [소스 `8297dea`](https://github.com/jvejv2/hufs-compare/tree/8297deaf9735f794e38569170046cc12edd64183) · [GitHub Pages 배포본 `209bbfb`](https://github.com/jvejv2/hufs-compare/tree/209bbfba6f67bbc0d52fc6a323081e9d7d6bc1d5)
+- 2026.12.18 제출 기준 [소스 `022e9c3`](https://github.com/jvejv2/hufs-compare/tree/022e9c396cdf23f5aeba1e6c90051bbd8e1eb670) · [GitHub Pages 배포본 `eb87944`](https://github.com/jvejv2/hufs-compare/tree/eb87944206c0f25616eb5136370c3ef7005734fc)
 
 GitHub Pages는 `gh-pages` 브랜치의 루트에서 `web/` 파일을 제공합니다.
 
@@ -57,7 +58,7 @@ npx playwright install chromium
 
 한 터미널에서 `python3 -m http.server 8765 --directory web`를 실행하고, 다른 터미널에서 저장소 루트를 기준으로 `node tests/e2e.js`를 실행합니다. 결과 JSON과 화면 캡처는 `tests/results/`에 저장됩니다.
 
-2026.12.18 제출 검증에서는 공개본의 파일을 로컬에서 실행해 **78개 시험 중 78개 통과**를 확인했습니다. 외부 학과 원본 탭은 모의 응답으로 시험했고, 2026-2학기 최초 이중전공 공고와 첨부 자료는 별도로 대조했습니다. [제출 버전 자동 시험 코드](https://github.com/jvejv2/hufs-compare/blob/8297deaf9735f794e38569170046cc12edd64183/tests/e2e.js)
+2026.12.18 제출 검증에서는 공개본의 파일을 로컬에서 실행해 **78개 시험 중 78개 통과**를 확인했습니다. 외부 학과 원본 탭은 모의 응답으로 시험했고, 2026-2학기 최초 이중전공 공고와 첨부 자료는 별도로 대조했습니다. [제출 버전 자동 시험 코드](https://github.com/jvejv2/hufs-compare/blob/022e9c396cdf23f5aeba1e6c90051bbd8e1eb670/tests/e2e.js)
 
 ## 폴더 구조
 
