@@ -1309,12 +1309,60 @@
       "name": "경제학부",
       "college": "상경대학",
       "campus": "서울",
-      "home_url": "https://econ.hufs.ac.kr/",
+      "home_url": "https://econ.hufs.ac.kr/econ/index.do",
       "sources": {
-        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://econ.hufs.ac.kr/" }] },
-        "career": { "pages": [], "fallback_url": "https://econ.hufs.ac.kr/" },
-        "graduation": { "pages": [], "fallback_url": "https://econ.hufs.ac.kr/" },
-        "double": { "pages": [], "fallback_url": "https://econ.hufs.ac.kr/" }
+        "intro": {
+          "pages": [
+            {
+              "label": "학부 목표",
+              "url": "https://econ.hufs.ac.kr/econ/m01_s03.do"
+            },
+            {
+              "label": "학부장 인사말",
+              "url": "https://econ.hufs.ac.kr/econ/m01_s01.do"
+            }
+          ],
+          "fallback_url": "https://econ.hufs.ac.kr/econ/index.do"
+        },
+        "career": {
+          "pages": [
+            {
+              "label": "학부 목표 · 진출 분야",
+              "url": "https://econ.hufs.ac.kr/econ/m01_s03.do"
+            }
+          ],
+          "fallback_url": "https://econ.hufs.ac.kr/econ/index.do"
+        },
+        "graduation": {
+          "pages": [
+            {
+              "label": "학교 졸업 공통 요건",
+              "url": "https://www.hufs.ac.kr/hufs/11390/subview.do"
+            },
+            {
+              "label": "학교 졸업학점 배분표",
+              "url": "https://haksa.hufs.ac.kr/hufs/11373/subview.do"
+            }
+          ],
+          "fallback_url": "https://econ.hufs.ac.kr/bbs/econ/710/1990/artclView.do"
+        },
+        "double": {
+          "pages": [
+            {
+              "label": "학교 이중전공 안내",
+              "url": "https://haksa.hufs.ac.kr/hufs/11384/subview.do"
+            },
+            {
+              "label": "학교 부전공 안내",
+              "url": "https://haksa.hufs.ac.kr/hufs/11385/subview.do"
+            },
+            {
+              "label": "학교 전공과정 및 전공필수 적용",
+              "url": "https://haksa.hufs.ac.kr/hufs/11371/subview.do"
+            }
+          ],
+          "fallback_url": "https://econ.hufs.ac.kr/econ/index.do"
+        }
       }
     },
     {

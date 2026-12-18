@@ -1871,6 +1871,128 @@ for (const [id, profile] of Object.entries({
 
 // 서울캠퍼스 학과별 공식 출처와 학번별 비교 항목.
 for (const [id, profile] of Object.entries({
+  "econ": {
+    "home_url": "https://econ.hufs.ac.kr/econ/index.do",
+    "cells": {
+      "intro": {
+        "status": "unverified",
+        "summary": "미시·거시경제학과 계량경제학으로 상품·금융시장의 움직임을 분석하고, 경제사·국제무역·국제금융을 통해 국내외 경제 문제를 공부한다.",
+        "basis": {
+          "applies": "서울캠퍼스 경제학부",
+          "source_label": "학부 목표",
+          "sources": [
+            {
+              "label": "학부 목표",
+              "url": "https://econ.hufs.ac.kr/econ/m01_s03.do"
+            },
+            {
+              "label": "학부장 인사말",
+              "url": "https://econ.hufs.ac.kr/econ/m01_s01.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "graduation": {
+        "status": "unverified",
+        "summary": "제1전공·이중전공은 해당 전공학점과 지정 필수 4과목을 채우고, 매경TEST 상위 30% 또는 TESAT 2등급 이상 성적을 제출한다. 2026-2 공지의 외국인 학생 기준은 매경TEST 경제 영역 200점 이상 또는 TESAT 5등급 이상이며, 외국인 대상 논문 제출은 별도 공지한다.\n이중전공은 경제학 42학점. 부전공은 21학점이며 2026-2 경제학부 졸업서류 제출 대상에서 제외된다. 총 졸업학점과 영역별 학점은 본인 학번·이수 유형의 학교 배분표를 따른다.",
+        "basis": {
+          "applies": "졸업 전공 구분별 기준 및 2026-2 학부 공지",
+          "source_label": "경제학부 졸업요건",
+          "sources": [
+            {
+              "label": "경제학부 졸업요건",
+              "url": "https://econ.hufs.ac.kr/bbs/econ/710/1990/artclView.do"
+            },
+            {
+              "label": "2026-2 졸업 서류 안내",
+              "url": "https://econ.hufs.ac.kr/econ/3802/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGZWNvbiUyRjcwOSUyRjI2NTIxMyUyRmFydGNsVmlldy5kbyUzRg%3D%3D"
+            },
+            {
+              "label": "2026-2 외국인 학생 졸업논문 공지",
+              "url": "https://econ.hufs.ac.kr/econ/3802/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGZWNvbiUyRjcwOSUyRjI2ODM5NSUyRmFydGNsVmlldy5kbyUzRg%3D%3D"
+            },
+            {
+              "label": "학교 졸업학점 배분표",
+              "url": "https://haksa.hufs.ac.kr/hufs/11373/subview.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "career": {
+        "status": "unverified",
+        "summary": "금융권·일반 기업, 정부·공기업 등으로 진출하거나, 경제학 대학원·법학전문대학원에 진학할 수 있다.",
+        "basis": {
+          "applies": "경제학부가 안내하는 진출 분야",
+          "source_label": "학부 목표 · 진출 분야",
+          "sources": [
+            {
+              "label": "학부 목표 · 진출 분야",
+              "url": "https://econ.hufs.ac.kr/econ/m01_s03.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      },
+      "double": {
+        "status": "unverified",
+        "facts": [
+          {
+            "label": "대상",
+            "value": "학교 공통 · 최초: 1학년 2학기 재학생 또는 해당 학기 편입 희망자 / 변경: 3학기 이상 재학생·휴학생"
+          },
+          {
+            "label": "부전공 신청 자격",
+            "value": "학교 공통 · 2개 학기 이상 재학생·휴학생"
+          },
+          {
+            "label": "선발",
+            "value": "학교 공통 · 1학년 두 학기 이수 후 15~24학번 34학점, 25학번 이후 32학점 이상 취득자를 우선 배정한다. 경제학부의 별도 합격선과 추가 심사 여부는 학부 확인 필요."
+          },
+          {
+            "label": "부전공 선발",
+            "value": "학교 공통 · 배정 비율 제한 없이 신청한 부전공으로 배정한다."
+          },
+          {
+            "label": "필수",
+            "value": "경제학원론(1)·(2), 미시경제학, 거시경제학. 타 학과에서 같은 과목을 자유선택으로 들은 경우 경제학부 이중전공 필수과목으로 재수강하며, 중복수강 제한 시 학부에 신청한다."
+          },
+          {
+            "label": "부전공 필수 과목",
+            "value": "의무 없음"
+          }
+        ],
+        "basis": {
+          "applies": "학교 공통 신청·선발 기준과 경제학부 이수 기준",
+          "source_label": "서울 2026-2 수강편람",
+          "sources": [
+            {
+              "label": "서울 2026-2 수강편람",
+              "url": "https://e-book.hufs.ac.kr/src/viewer/dt.php?host=main&site=20260818_sugang_h1"
+            },
+            {
+              "label": "경제학부 전공필수 안내",
+              "url": "https://econ.hufs.ac.kr/bbs/econ/710/1990/artclView.do"
+            },
+            {
+              "label": "서울 2026-2 수강편람 전공필수 부록",
+              "url": "https://haksa.hufs.ac.kr/sites/haksa/manual/H1/H1_2026-2_manual.xls"
+            },
+            {
+              "label": "학교 부전공 전공필수 면제 기준",
+              "url": "https://haksa.hufs.ac.kr/hufs/11371/subview.do"
+            },
+            {
+              "label": "경제학부 공식 홈페이지",
+              "url": "https://econ.hufs.ac.kr/econ/index.do"
+            }
+          ],
+          "collected_at": "2026-12-18"
+        }
+      }
+    }
+  },
   "cle": {
     "home_url": "https://cle.hufs.ac.kr/cle/index.do",
     "cells": {

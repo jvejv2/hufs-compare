@@ -212,7 +212,26 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
   record("서울캠퍼스 학과 확대", "새 학과를 비교하고, 미확인 학사정보는 공식 학과 링크로 안내",
     expandedNames.join(",") === "ELLT학과,경제학부,자유전공학부(서울)" &&
     await expanded.locator('[data-row="intro"] td .answer').count() === 3 &&
-    await expanded.locator('[data-row="graduation"] td a.btn-unknown').count() === 1);
+    await expanded.locator('[data-row="graduation"] td a.btn-unknown').count() === 0);
+  const econCell = id => expanded.locator(`[data-row="${id}"] td`).nth(1);
+  const missingEconomics = async () => expanded.locator("table.compare tbody tr").evaluateAll(rows =>
+    rows.some(row => row.querySelectorAll("td")[1]?.querySelector(".btn-unknown")));
+  record("경제학부 공식 자료", "졸업 규정·진로·이중전공 필수와 경제학부 원본 링크 표시",
+    !(await missingEconomics()) &&
+    (await econCell("graduation").innerText()).includes("TESAT 2등급 이상") &&
+    (await econCell("career").innerText()).includes("금융권") &&
+    (await econCell("required").innerText()).includes("거시경제학") &&
+    await econCell("graduation").locator('a[href*="/bbs/econ/710/1990/"]').count() === 1);
+  for (const year of ["15~24학번", "25학번 이후"]) {
+    await expanded.selectOption("#year", year);
+    await expanded.selectOption("#track", "부전공");
+    record("경제학부 부전공 " + year, "전공필수 의무 없음과 공통 21학점 표시",
+      (await econCell("required").locator(".answer").textContent()) === "의무 없음" &&
+      (await econCell("credits").locator(".answer").textContent()) === "21학점" && !(await missingEconomics()));
+    await expanded.selectOption("#track", "이중전공");
+    record("경제학부 이중전공 " + year, "전공필수 4과목과 신청 자격·선발 방식 표시",
+      (await econCell("required").innerText()).includes("경제학원론(1)·(2)") && !(await missingEconomics()));
+  }
   await expanded.click("#add-btn");
   record("학과 목록", "서울캠퍼스 41개 학과·학부 제공",
     await expanded.locator("#picker [data-toggle]").count() === 41);
@@ -222,7 +241,7 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
     (await ielText("career")).includes("국제기구") && (await ielText("graduation")).includes("126학점") &&
     (await ielText("graduation")).includes("134학점") && (await ielText("eligibility")).includes("1학년 2학기") &&
     (await ielText("selection")).includes("32학점 이상") && (await ielText("required")).includes("이중전공에 적용되는 과목과 예외는 학과 확인 필요") &&
-    await expanded.locator('[data-row="required"] a[href*="H1_2026-2_manual.xls"]').count() === 1);
+    await expanded.locator('[data-row="required"] td').first().locator('a[href*="H1_2026-2_manual.xls"]').count() === 1);
   await expanded.goto(`${BASE}/index.html?d=hufsdis,hufsrussia,eicc`);
   const firstRequired = () => expanded.locator('[data-row="required"] td .answer').allTextContents();
   const recentRequired = await firstRequired();
@@ -355,6 +374,10 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
   record("학과 한 곳만 표시", "학과를 선택하면 현재 학과의 내용만 표시",
     econItems && (await a.textContent("#row-matrix thead")).includes("경제학부") &&
     await a.locator('#grid [data-cell^="econ|"]').count() === 4);
+  record("운영자 경제학부", "선택한 경제학부의 졸업요건·전공필수 표시와 자료 상태",
+    (await a.textContent('#row-matrix [data-question="graduation"]')).includes("TESAT 2등급") &&
+    (await a.textContent('#row-matrix [data-question="required"]')).includes("미시경제학") &&
+    (await a.textContent("#grid-sum")).includes("확인 불가 0"));
   await a.selectOption("#row-dept","chufs2");
   await a.locator("#source-records summary").click();
   const grid = await a.textContent("#grid-sum");
