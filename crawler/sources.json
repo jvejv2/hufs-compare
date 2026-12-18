@@ -76,12 +76,48 @@
       "name": "ELLT학과",
       "college": "영어대학",
       "campus": "서울",
-      "home_url": "https://ellt.hufs.ac.kr/",
+      "home_url": "https://ellt.hufs.ac.kr/ellt/index.do",
       "sources": {
-        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://ellt.hufs.ac.kr/" }] },
-        "career": { "pages": [], "fallback_url": "https://ellt.hufs.ac.kr/" },
-        "graduation": { "pages": [], "fallback_url": "https://ellt.hufs.ac.kr/" },
-        "double": { "pages": [], "fallback_url": "https://ellt.hufs.ac.kr/" }
+        "intro": {
+          "pages": [
+            {
+              "label": "학과 소개",
+              "url": "https://ellt.hufs.ac.kr/ellt/about/welcome.do"
+            }
+          ],
+          "fallback_url": "https://ellt.hufs.ac.kr/ellt/index.do"
+        },
+        "career": {
+          "pages": [
+            {
+              "label": "졸업 후 진로",
+              "url": "https://ellt.hufs.ac.kr/ellt/about/welcome.do"
+            }
+          ],
+          "fallback_url": "https://ellt.hufs.ac.kr/ellt/index.do"
+        },
+        "graduation": {
+          "pages": [
+            {
+              "label": "학과 졸업 안내",
+              "url": "https://ellt.hufs.ac.kr/ellt/academics/majorInfo.do"
+            }
+          ],
+          "fallback_url": "https://ellt.hufs.ac.kr/ellt/index.do"
+        },
+        "double": {
+          "pages": [
+            {
+              "label": "학과 전공필수 안내",
+              "url": "https://ellt.hufs.ac.kr/ellt/academics/majorInfo.do"
+            },
+            {
+              "label": "학과 공식 홈페이지",
+              "url": "https://ellt.hufs.ac.kr/ellt/index.do"
+            }
+          ],
+          "fallback_url": "https://ellt.hufs.ac.kr/ellt/index.do"
+        }
       }
     },
     {
@@ -183,12 +219,47 @@
       "name": "프랑스어학부",
       "college": "서양어대학",
       "campus": "서울",
-      "home_url": "https://hufsfr.hufs.ac.kr/",
+      "home_url": "https://hufsfr.hufs.ac.kr/hufsfr/index.do",
       "sources": {
-        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://hufsfr.hufs.ac.kr/" }] },
-        "career": { "pages": [], "fallback_url": "https://hufsfr.hufs.ac.kr/" },
-        "graduation": { "pages": [], "fallback_url": "https://hufsfr.hufs.ac.kr/" },
-        "double": { "pages": [], "fallback_url": "https://hufsfr.hufs.ac.kr/" }
+        "intro": {
+          "pages": [
+            {
+              "label": "학과 소개",
+              "url": "https://hufsfr.hufs.ac.kr/hufsfr/4829/subview.do"
+            }
+          ],
+          "fallback_url": "https://hufsfr.hufs.ac.kr/hufsfr/index.do"
+        },
+        "career": {
+          "pages": [],
+          "fallback_url": "https://hufsfr.hufs.ac.kr/hufsfr/index.do"
+        },
+        "graduation": {
+          "pages": [
+            {
+              "label": "학과 졸업 안내",
+              "url": "https://hufsfr.hufs.ac.kr/hufsfr/8730/subview.do"
+            }
+          ],
+          "fallback_url": "https://hufsfr.hufs.ac.kr/hufsfr/index.do"
+        },
+        "double": {
+          "pages": [
+            {
+              "label": "학과 이중전공 선발 안내",
+              "url": "https://hufsfr.hufs.ac.kr/hufsfr/8731/subview.do"
+            },
+            {
+              "label": "학과 전공필수 안내",
+              "url": "https://hufsfr.hufs.ac.kr/hufsfr/8729/subview.do"
+            },
+            {
+              "label": "학과 공식 홈페이지",
+              "url": "https://hufsfr.hufs.ac.kr/hufsfr/index.do"
+            }
+          ],
+          "fallback_url": "https://hufsfr.hufs.ac.kr/hufsfr/index.do"
+        }
       }
     },
     {
@@ -338,12 +409,47 @@
       "name": "이탈리아어과",
       "college": "서양어대학",
       "campus": "서울",
-      "home_url": "https://italiano.hufs.ac.kr/",
+      "home_url": "https://italiano.hufs.ac.kr/italiano/index.do",
       "sources": {
-        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://italiano.hufs.ac.kr/" }] },
-        "career": { "pages": [], "fallback_url": "https://italiano.hufs.ac.kr/" },
-        "graduation": { "pages": [], "fallback_url": "https://italiano.hufs.ac.kr/" },
-        "double": { "pages": [], "fallback_url": "https://italiano.hufs.ac.kr/" }
+        "intro": {
+          "pages": [
+            {
+              "label": "학과 소개",
+              "url": "https://italiano.hufs.ac.kr/italiano/3468/subview.do"
+            }
+          ],
+          "fallback_url": "https://italiano.hufs.ac.kr/italiano/index.do"
+        },
+        "career": {
+          "pages": [],
+          "fallback_url": "https://italiano.hufs.ac.kr/italiano/index.do"
+        },
+        "graduation": {
+          "pages": [
+            {
+              "label": "학과 졸업 안내",
+              "url": "https://italiano.hufs.ac.kr/italiano/3485/subview.do"
+            },
+            {
+              "label": "학교·학과 추가 졸업 기준",
+              "url": "https://www.hufs.ac.kr/hufs/11373/subview.do"
+            }
+          ],
+          "fallback_url": "https://italiano.hufs.ac.kr/italiano/index.do"
+        },
+        "double": {
+          "pages": [
+            {
+              "label": "학과 전공필수 안내",
+              "url": "https://italiano.hufs.ac.kr/italiano/3468/subview.do"
+            },
+            {
+              "label": "학과 공식 홈페이지",
+              "url": "https://italiano.hufs.ac.kr/italiano/index.do"
+            }
+          ],
+          "fallback_url": "https://italiano.hufs.ac.kr/italiano/index.do"
+        }
       }
     },
     {
@@ -351,12 +457,52 @@
       "name": "포르투갈어과",
       "college": "서양어대학",
       "campus": "서울",
-      "home_url": "https://portuguese.hufs.ac.kr/",
+      "home_url": "https://portuguese.hufs.ac.kr/portuguese/index.do",
       "sources": {
-        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://portuguese.hufs.ac.kr/" }] },
-        "career": { "pages": [], "fallback_url": "https://portuguese.hufs.ac.kr/" },
-        "graduation": { "pages": [], "fallback_url": "https://portuguese.hufs.ac.kr/" },
-        "double": { "pages": [], "fallback_url": "https://portuguese.hufs.ac.kr/" }
+        "intro": {
+          "pages": [
+            {
+              "label": "학과 소개",
+              "url": "https://portuguese.hufs.ac.kr/portuguese/4721/subview.do"
+            }
+          ],
+          "fallback_url": "https://portuguese.hufs.ac.kr/portuguese/index.do"
+        },
+        "career": {
+          "pages": [
+            {
+              "label": "졸업 후 진로",
+              "url": "https://portuguese.hufs.ac.kr/portuguese/4722/subview.do"
+            }
+          ],
+          "fallback_url": "https://portuguese.hufs.ac.kr/portuguese/index.do"
+        },
+        "graduation": {
+          "pages": [
+            {
+              "label": "학과 졸업 안내",
+              "url": "https://portuguese.hufs.ac.kr/portuguese/4731/subview.do"
+            },
+            {
+              "label": "학교·학과 추가 졸업 기준",
+              "url": "https://portuguese.hufs.ac.kr/portuguese/8824/subview.do"
+            }
+          ],
+          "fallback_url": "https://portuguese.hufs.ac.kr/portuguese/index.do"
+        },
+        "double": {
+          "pages": [
+            {
+              "label": "학과 전공필수 안내",
+              "url": "https://portuguese.hufs.ac.kr/portuguese/8824/subview.do"
+            },
+            {
+              "label": "학과 공식 홈페이지",
+              "url": "https://portuguese.hufs.ac.kr/portuguese/index.do"
+            }
+          ],
+          "fallback_url": "https://portuguese.hufs.ac.kr/portuguese/index.do"
+        }
       }
     },
     {
@@ -554,12 +700,48 @@
       "name": "태국학과",
       "college": "아시아언어문화대학",
       "campus": "서울",
-      "home_url": "https://thai.hufs.ac.kr/",
+      "home_url": "https://thai.hufs.ac.kr/thai/index.do",
       "sources": {
-        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://thai.hufs.ac.kr/" }] },
-        "career": { "pages": [], "fallback_url": "https://thai.hufs.ac.kr/" },
-        "graduation": { "pages": [], "fallback_url": "https://thai.hufs.ac.kr/" },
-        "double": { "pages": [], "fallback_url": "https://thai.hufs.ac.kr/" }
+        "intro": {
+          "pages": [
+            {
+              "label": "학과 소개",
+              "url": "https://thai.hufs.ac.kr/thai/m01_s01.do"
+            }
+          ],
+          "fallback_url": "https://thai.hufs.ac.kr/thai/index.do"
+        },
+        "career": {
+          "pages": [
+            {
+              "label": "한국외대 학과 소개",
+              "url": "https://www.hufs.ac.kr/hufs/11226/subview.do"
+            }
+          ],
+          "fallback_url": "https://thai.hufs.ac.kr/thai/index.do"
+        },
+        "graduation": {
+          "pages": [
+            {
+              "label": "학과 졸업 안내",
+              "url": "https://thai.hufs.ac.kr/thai/m03_s02.do"
+            }
+          ],
+          "fallback_url": "https://thai.hufs.ac.kr/thai/index.do"
+        },
+        "double": {
+          "pages": [
+            {
+              "label": "학과 전공필수 안내",
+              "url": "https://thai.hufs.ac.kr/thai/3290/subview.do"
+            },
+            {
+              "label": "학과 공식 홈페이지",
+              "url": "https://thai.hufs.ac.kr/thai/index.do"
+            }
+          ],
+          "fallback_url": "https://thai.hufs.ac.kr/thai/index.do"
+        }
       }
     },
     {
@@ -604,15 +786,50 @@
     },
     {
       "id": "india",
-      "name": "인도어과",
+      "name": "인도·남아시아학과",
       "college": "아시아언어문화대학",
       "campus": "서울",
-      "home_url": "https://india.hufs.ac.kr/",
+      "home_url": "https://india.hufs.ac.kr/india/index.do",
       "sources": {
-        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://india.hufs.ac.kr/" }] },
-        "career": { "pages": [], "fallback_url": "https://india.hufs.ac.kr/" },
-        "graduation": { "pages": [], "fallback_url": "https://india.hufs.ac.kr/" },
-        "double": { "pages": [], "fallback_url": "https://india.hufs.ac.kr/" }
+        "intro": {
+          "pages": [
+            {
+              "label": "학과 소개",
+              "url": "https://india.hufs.ac.kr/india/m01_s02.do"
+            }
+          ],
+          "fallback_url": "https://india.hufs.ac.kr/india/index.do"
+        },
+        "career": {
+          "pages": [],
+          "fallback_url": "https://india.hufs.ac.kr/india/index.do"
+        },
+        "graduation": {
+          "pages": [
+            {
+              "label": "학과 졸업 안내",
+              "url": "https://india.hufs.ac.kr/india/m03_s04.do"
+            },
+            {
+              "label": "학교·학과 추가 졸업 기준",
+              "url": "https://www.hufs.ac.kr/hufs/11373/subview.do"
+            }
+          ],
+          "fallback_url": "https://india.hufs.ac.kr/india/index.do"
+        },
+        "double": {
+          "pages": [
+            {
+              "label": "학과 전공필수 안내",
+              "url": "https://india.hufs.ac.kr/india/m03_s04.do"
+            },
+            {
+              "label": "학과 공식 홈페이지",
+              "url": "https://india.hufs.ac.kr/india/index.do"
+            }
+          ],
+          "fallback_url": "https://india.hufs.ac.kr/india/index.do"
+        }
       }
     },
     {
@@ -620,12 +837,44 @@
       "name": "튀르키예·아제르바이잔학과",
       "college": "아시아언어문화대학",
       "campus": "서울",
-      "home_url": "https://turkazeri.hufs.ac.kr/",
+      "home_url": "https://turkazeri.hufs.ac.kr/turkazeri/index.do",
       "sources": {
-        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://turkazeri.hufs.ac.kr/" }] },
-        "career": { "pages": [], "fallback_url": "https://turkazeri.hufs.ac.kr/" },
-        "graduation": { "pages": [], "fallback_url": "https://turkazeri.hufs.ac.kr/" },
-        "double": { "pages": [], "fallback_url": "https://turkazeri.hufs.ac.kr/" }
+        "intro": {
+          "pages": [
+            {
+              "label": "학과 소개",
+              "url": "https://turkazeri.hufs.ac.kr/turkazeri/m01_s02.do"
+            }
+          ],
+          "fallback_url": "https://turkazeri.hufs.ac.kr/turkazeri/index.do"
+        },
+        "career": {
+          "pages": [
+            {
+              "label": "졸업 후 진로",
+              "url": "https://turkazeri.hufs.ac.kr/turkazeri/3051/subview.do"
+            }
+          ],
+          "fallback_url": "https://turkazeri.hufs.ac.kr/turkazeri/index.do"
+        },
+        "graduation": {
+          "pages": [
+            {
+              "label": "학과 졸업 안내",
+              "url": "https://turkazeri.hufs.ac.kr/turkazeri/3036/subview.do"
+            }
+          ],
+          "fallback_url": "https://turkazeri.hufs.ac.kr/turkazeri/index.do"
+        },
+        "double": {
+          "pages": [
+            {
+              "label": "학과 공식 홈페이지",
+              "url": "https://turkazeri.hufs.ac.kr/turkazeri/index.do"
+            }
+          ],
+          "fallback_url": "https://turkazeri.hufs.ac.kr/turkazeri/index.do"
+        }
       }
     },
     {
@@ -633,12 +882,48 @@
       "name": "페르시아어·이란학과",
       "college": "아시아언어문화대학",
       "campus": "서울",
-      "home_url": "https://iran.hufs.ac.kr/",
+      "home_url": "https://iran.hufs.ac.kr/iran/index.do",
       "sources": {
-        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://iran.hufs.ac.kr/" }] },
-        "career": { "pages": [], "fallback_url": "https://iran.hufs.ac.kr/" },
-        "graduation": { "pages": [], "fallback_url": "https://iran.hufs.ac.kr/" },
-        "double": { "pages": [], "fallback_url": "https://iran.hufs.ac.kr/" }
+        "intro": {
+          "pages": [
+            {
+              "label": "학과 소개",
+              "url": "https://iran.hufs.ac.kr/iran/4653/subview.do"
+            }
+          ],
+          "fallback_url": "https://iran.hufs.ac.kr/iran/index.do"
+        },
+        "career": {
+          "pages": [
+            {
+              "label": "졸업 후 진로",
+              "url": "https://iran.hufs.ac.kr/iran/4653/subview.do"
+            }
+          ],
+          "fallback_url": "https://iran.hufs.ac.kr/iran/index.do"
+        },
+        "graduation": {
+          "pages": [
+            {
+              "label": "학과 졸업 안내",
+              "url": "https://iran.hufs.ac.kr/iran/4661/subview.do"
+            }
+          ],
+          "fallback_url": "https://iran.hufs.ac.kr/iran/index.do"
+        },
+        "double": {
+          "pages": [
+            {
+              "label": "학과 전공필수 안내",
+              "url": "https://iran.hufs.ac.kr/iran/4661/subview.do"
+            },
+            {
+              "label": "학과 공식 홈페이지",
+              "url": "https://iran.hufs.ac.kr/iran/index.do"
+            }
+          ],
+          "fallback_url": "https://iran.hufs.ac.kr/iran/index.do"
+        }
       }
     },
     {
@@ -695,12 +980,48 @@
       "name": "중국언어문화학부",
       "college": "중국학대학",
       "campus": "서울",
-      "home_url": "https://chufs1.hufs.ac.kr/",
+      "home_url": "https://chufs1.hufs.ac.kr/chufs/index.do",
       "sources": {
-        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://chufs1.hufs.ac.kr/" }] },
-        "career": { "pages": [], "fallback_url": "https://chufs1.hufs.ac.kr/" },
-        "graduation": { "pages": [], "fallback_url": "https://chufs1.hufs.ac.kr/" },
-        "double": { "pages": [], "fallback_url": "https://chufs1.hufs.ac.kr/" }
+        "intro": {
+          "pages": [
+            {
+              "label": "학과 소개",
+              "url": "https://chufs1.hufs.ac.kr/chufs/3820/subview.do"
+            }
+          ],
+          "fallback_url": "https://chufs1.hufs.ac.kr/chufs/index.do"
+        },
+        "career": {
+          "pages": [
+            {
+              "label": "졸업 후 진로",
+              "url": "https://chufs1.hufs.ac.kr/chufs/3982/subview.do"
+            }
+          ],
+          "fallback_url": "https://chufs1.hufs.ac.kr/chufs/index.do"
+        },
+        "graduation": {
+          "pages": [
+            {
+              "label": "학과 졸업 안내",
+              "url": "https://chufs1.hufs.ac.kr/chufs/3990/subview.do"
+            }
+          ],
+          "fallback_url": "https://chufs1.hufs.ac.kr/chufs/index.do"
+        },
+        "double": {
+          "pages": [
+            {
+              "label": "학과 전공필수 안내",
+              "url": "https://chufs1.hufs.ac.kr/chufs/3990/subview.do"
+            },
+            {
+              "label": "학과 공식 홈페이지",
+              "url": "https://chufs1.hufs.ac.kr/chufs/index.do"
+            }
+          ],
+          "fallback_url": "https://chufs1.hufs.ac.kr/chufs/index.do"
+        }
       }
     },
     {
@@ -708,12 +1029,43 @@
       "name": "일본언어문화학부",
       "college": "일본학대학",
       "campus": "서울",
-      "home_url": "https://hufsjp1.hufs.ac.kr/",
+      "home_url": "https://hufsjp1.hufs.ac.kr/hufsjp/index.do",
       "sources": {
-        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://hufsjp1.hufs.ac.kr/" }] },
-        "career": { "pages": [], "fallback_url": "https://hufsjp1.hufs.ac.kr/" },
-        "graduation": { "pages": [], "fallback_url": "https://hufsjp1.hufs.ac.kr/" },
-        "double": { "pages": [], "fallback_url": "https://hufsjp1.hufs.ac.kr/" }
+        "intro": {
+          "pages": [
+            {
+              "label": "학과 소개",
+              "url": "https://hufsjp1.hufs.ac.kr/hufsjp/index.do"
+            }
+          ],
+          "fallback_url": "https://hufsjp1.hufs.ac.kr/hufsjp/index.do"
+        },
+        "career": {
+          "pages": [],
+          "fallback_url": "https://hufsjp1.hufs.ac.kr/hufsjp/index.do"
+        },
+        "graduation": {
+          "pages": [
+            {
+              "label": "학과 졸업 안내",
+              "url": "https://hufsjp1.hufs.ac.kr/hufsjp/3673/subview.do"
+            }
+          ],
+          "fallback_url": "https://hufsjp1.hufs.ac.kr/hufsjp/index.do"
+        },
+        "double": {
+          "pages": [
+            {
+              "label": "학과 전공필수 안내",
+              "url": "https://hufsjp1.hufs.ac.kr/hufsjp/m03_s02.do"
+            },
+            {
+              "label": "학과 공식 홈페이지",
+              "url": "https://hufsjp1.hufs.ac.kr/hufsjp/index.do"
+            }
+          ],
+          "fallback_url": "https://hufsjp1.hufs.ac.kr/hufsjp/index.do"
+        }
       }
     },
     {
@@ -721,12 +1073,48 @@
       "name": "융합일본지역학부",
       "college": "일본학대학",
       "campus": "서울",
-      "home_url": "https://hufsjp.hufs.ac.kr/",
+      "home_url": "https://hufsjp.hufs.ac.kr/hufsjp2/index.do",
       "sources": {
-        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://hufsjp.hufs.ac.kr/" }] },
-        "career": { "pages": [], "fallback_url": "https://hufsjp.hufs.ac.kr/" },
-        "graduation": { "pages": [], "fallback_url": "https://hufsjp.hufs.ac.kr/" },
-        "double": { "pages": [], "fallback_url": "https://hufsjp.hufs.ac.kr/" }
+        "intro": {
+          "pages": [
+            {
+              "label": "학과 소개",
+              "url": "https://hufsjp.hufs.ac.kr/hufsjp2/4619/subview.do"
+            }
+          ],
+          "fallback_url": "https://hufsjp.hufs.ac.kr/hufsjp2/index.do"
+        },
+        "career": {
+          "pages": [
+            {
+              "label": "졸업 후 진로",
+              "url": "https://hufsjp.hufs.ac.kr/hufsjp2/4619/subview.do"
+            }
+          ],
+          "fallback_url": "https://hufsjp.hufs.ac.kr/hufsjp2/index.do"
+        },
+        "graduation": {
+          "pages": [
+            {
+              "label": "학과 졸업 안내",
+              "url": "https://hufsjp.hufs.ac.kr/hufsjp2/4630/subview.do"
+            }
+          ],
+          "fallback_url": "https://hufsjp.hufs.ac.kr/hufsjp2/index.do"
+        },
+        "double": {
+          "pages": [
+            {
+              "label": "학과 전공필수 안내",
+              "url": "https://hufsjp.hufs.ac.kr/hufsjp2/4627/subview.do"
+            },
+            {
+              "label": "학과 공식 홈페이지",
+              "url": "https://hufsjp.hufs.ac.kr/hufsjp2/index.do"
+            }
+          ],
+          "fallback_url": "https://hufsjp.hufs.ac.kr/hufsjp2/index.do"
+        }
       }
     },
     {
@@ -734,12 +1122,43 @@
       "name": "정치외교학과",
       "college": "사회과학대학",
       "campus": "서울",
-      "home_url": "https://hufspol.hufs.ac.kr/",
+      "home_url": "https://hufspol.hufs.ac.kr/hufspol/index.do",
       "sources": {
-        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://hufspol.hufs.ac.kr/" }] },
-        "career": { "pages": [], "fallback_url": "https://hufspol.hufs.ac.kr/" },
-        "graduation": { "pages": [], "fallback_url": "https://hufspol.hufs.ac.kr/" },
-        "double": { "pages": [], "fallback_url": "https://hufspol.hufs.ac.kr/" }
+        "intro": {
+          "pages": [
+            {
+              "label": "학과 소개",
+              "url": "https://hufspol.hufs.ac.kr/hufspol/m01_s02.do"
+            }
+          ],
+          "fallback_url": "https://hufspol.hufs.ac.kr/hufspol/index.do"
+        },
+        "career": {
+          "pages": [],
+          "fallback_url": "https://hufspol.hufs.ac.kr/hufspol/index.do"
+        },
+        "graduation": {
+          "pages": [
+            {
+              "label": "학과 졸업 안내",
+              "url": "https://hufspol.hufs.ac.kr/hufspol/12226/subview.do"
+            }
+          ],
+          "fallback_url": "https://hufspol.hufs.ac.kr/hufspol/index.do"
+        },
+        "double": {
+          "pages": [
+            {
+              "label": "학과 전공필수 안내",
+              "url": "https://hufspol.hufs.ac.kr/hufspol/12226/subview.do"
+            },
+            {
+              "label": "학과 공식 홈페이지",
+              "url": "https://hufspol.hufs.ac.kr/hufspol/index.do"
+            }
+          ],
+          "fallback_url": "https://hufspol.hufs.ac.kr/hufspol/index.do"
+        }
       }
     },
     {
@@ -747,12 +1166,52 @@
       "name": "행정학과",
       "college": "사회과학대학",
       "campus": "서울",
-      "home_url": "https://hufspa.hufs.ac.kr/",
+      "home_url": "https://hufspa.hufs.ac.kr/hufspa/index.do",
       "sources": {
-        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://hufspa.hufs.ac.kr/" }] },
-        "career": { "pages": [], "fallback_url": "https://hufspa.hufs.ac.kr/" },
-        "graduation": { "pages": [], "fallback_url": "https://hufspa.hufs.ac.kr/" },
-        "double": { "pages": [], "fallback_url": "https://hufspa.hufs.ac.kr/" }
+        "intro": {
+          "pages": [
+            {
+              "label": "학과 소개",
+              "url": "https://hufspa.hufs.ac.kr/hufspa/4961/subview.do"
+            }
+          ],
+          "fallback_url": "https://hufspa.hufs.ac.kr/hufspa/index.do"
+        },
+        "career": {
+          "pages": [
+            {
+              "label": "한국외대 학과 소개",
+              "url": "https://www.hufs.ac.kr/hufs/11229/subview.do"
+            }
+          ],
+          "fallback_url": "https://hufspa.hufs.ac.kr/hufspa/index.do"
+        },
+        "graduation": {
+          "pages": [
+            {
+              "label": "학과 졸업 안내",
+              "url": "https://hufspa.hufs.ac.kr/hufspa/4963/subview.do"
+            },
+            {
+              "label": "학교·학과 추가 졸업 기준",
+              "url": "https://www.hufs.ac.kr/hufs/11373/subview.do"
+            }
+          ],
+          "fallback_url": "https://hufspa.hufs.ac.kr/hufspa/index.do"
+        },
+        "double": {
+          "pages": [
+            {
+              "label": "학과 전공필수 안내",
+              "url": "https://hufspa.hufs.ac.kr/hufspa/4963/subview.do"
+            },
+            {
+              "label": "학과 공식 홈페이지",
+              "url": "https://hufspa.hufs.ac.kr/hufspa/index.do"
+            }
+          ],
+          "fallback_url": "https://hufspa.hufs.ac.kr/hufspa/index.do"
+        }
       }
     },
     {
@@ -912,12 +1371,48 @@
       "name": "한국어교육과",
       "college": "사범대학",
       "campus": "서울",
-      "home_url": "https://hufskle.hufs.ac.kr/",
+      "home_url": "https://hufskle.hufs.ac.kr/hufskle/index.do",
       "sources": {
-        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://hufskle.hufs.ac.kr/" }] },
-        "career": { "pages": [], "fallback_url": "https://hufskle.hufs.ac.kr/" },
-        "graduation": { "pages": [], "fallback_url": "https://hufskle.hufs.ac.kr/" },
-        "double": { "pages": [], "fallback_url": "https://hufskle.hufs.ac.kr/" }
+        "intro": {
+          "pages": [
+            {
+              "label": "학과 소개",
+              "url": "https://hufskle.hufs.ac.kr/hufskle/4484/subview.do"
+            }
+          ],
+          "fallback_url": "https://hufskle.hufs.ac.kr/hufskle/index.do"
+        },
+        "career": {
+          "pages": [
+            {
+              "label": "졸업 후 진로",
+              "url": "https://hufskle.hufs.ac.kr/hufskle/4485/subview.do"
+            }
+          ],
+          "fallback_url": "https://hufskle.hufs.ac.kr/hufskle/index.do"
+        },
+        "graduation": {
+          "pages": [
+            {
+              "label": "학과 졸업 안내",
+              "url": "https://hufskle.hufs.ac.kr/hufskle/4493/subview.do"
+            }
+          ],
+          "fallback_url": "https://hufskle.hufs.ac.kr/hufskle/index.do"
+        },
+        "double": {
+          "pages": [
+            {
+              "label": "학과 전공필수 안내",
+              "url": "https://hufskle.hufs.ac.kr/hufskle/4493/subview.do"
+            },
+            {
+              "label": "학과 공식 홈페이지",
+              "url": "https://hufskle.hufs.ac.kr/hufskle/index.do"
+            }
+          ],
+          "fallback_url": "https://hufskle.hufs.ac.kr/hufskle/index.do"
+        }
       }
     },
     {
@@ -925,12 +1420,48 @@
       "name": "외국어교육학부(프랑스어교육전공)",
       "college": "사범대학",
       "campus": "서울",
-      "home_url": "https://fe.hufs.ac.kr/",
+      "home_url": "https://fe.hufs.ac.kr/fe/index.do",
       "sources": {
-        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://fe.hufs.ac.kr/" }] },
-        "career": { "pages": [], "fallback_url": "https://fe.hufs.ac.kr/" },
-        "graduation": { "pages": [], "fallback_url": "https://fe.hufs.ac.kr/" },
-        "double": { "pages": [], "fallback_url": "https://fe.hufs.ac.kr/" }
+        "intro": {
+          "pages": [
+            {
+              "label": "학과 소개",
+              "url": "https://fe.hufs.ac.kr/fe/4517/subview.do"
+            }
+          ],
+          "fallback_url": "https://fe.hufs.ac.kr/fe/index.do"
+        },
+        "career": {
+          "pages": [
+            {
+              "label": "한국외대 학과 소개",
+              "url": "https://www.hufs.ac.kr/hufs/11232/subview.do"
+            }
+          ],
+          "fallback_url": "https://fe.hufs.ac.kr/fe/index.do"
+        },
+        "graduation": {
+          "pages": [
+            {
+              "label": "학과 졸업 안내",
+              "url": "https://fe.hufs.ac.kr/fe/4526/subview.do"
+            }
+          ],
+          "fallback_url": "https://fe.hufs.ac.kr/fe/index.do"
+        },
+        "double": {
+          "pages": [
+            {
+              "label": "학과 전공필수 안내",
+              "url": "https://fe.hufs.ac.kr/fe/4526/subview.do"
+            },
+            {
+              "label": "학과 공식 홈페이지",
+              "url": "https://fe.hufs.ac.kr/fe/index.do"
+            }
+          ],
+          "fallback_url": "https://fe.hufs.ac.kr/fe/index.do"
+        }
       }
     },
     {
@@ -982,12 +1513,48 @@
       "name": "외국어교육학부(중국어교육전공)",
       "college": "사범대학",
       "campus": "서울",
-      "home_url": "https://cle.hufs.ac.kr/",
+      "home_url": "https://cle.hufs.ac.kr/cle/index.do",
       "sources": {
-        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://cle.hufs.ac.kr/" }] },
-        "career": { "pages": [], "fallback_url": "https://cle.hufs.ac.kr/" },
-        "graduation": { "pages": [], "fallback_url": "https://cle.hufs.ac.kr/" },
-        "double": { "pages": [], "fallback_url": "https://cle.hufs.ac.kr/" }
+        "intro": {
+          "pages": [
+            {
+              "label": "학과 소개",
+              "url": "https://cle.hufs.ac.kr/cle/m01_s01.do"
+            }
+          ],
+          "fallback_url": "https://cle.hufs.ac.kr/cle/index.do"
+        },
+        "career": {
+          "pages": [
+            {
+              "label": "한국외대 학과 소개",
+              "url": "https://www.hufs.ac.kr/hufs/11232/subview.do"
+            }
+          ],
+          "fallback_url": "https://cle.hufs.ac.kr/cle/index.do"
+        },
+        "graduation": {
+          "pages": [
+            {
+              "label": "학과 졸업 안내",
+              "url": "https://cle.hufs.ac.kr/cle/m03_s02.do"
+            }
+          ],
+          "fallback_url": "https://cle.hufs.ac.kr/cle/index.do"
+        },
+        "double": {
+          "pages": [
+            {
+              "label": "학과 전공필수 안내",
+              "url": "https://cle.hufs.ac.kr/cle/m03_s02.do"
+            },
+            {
+              "label": "학과 공식 홈페이지",
+              "url": "https://cle.hufs.ac.kr/cle/index.do"
+            }
+          ],
+          "fallback_url": "https://cle.hufs.ac.kr/cle/index.do"
+        }
       }
     },
     {
@@ -995,12 +1562,52 @@
       "name": "Language & AI 융합학부",
       "college": "AI융합대학",
       "campus": "서울",
-      "home_url": "https://langai.hufs.ac.kr/",
+      "home_url": "https://langai.hufs.ac.kr/langai/index.do",
       "sources": {
-        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://langai.hufs.ac.kr/" }] },
-        "career": { "pages": [], "fallback_url": "https://langai.hufs.ac.kr/" },
-        "graduation": { "pages": [], "fallback_url": "https://langai.hufs.ac.kr/" },
-        "double": { "pages": [], "fallback_url": "https://langai.hufs.ac.kr/" }
+        "intro": {
+          "pages": [
+            {
+              "label": "학과 소개",
+              "url": "https://langai.hufs.ac.kr/langai/10798/subview.do"
+            }
+          ],
+          "fallback_url": "https://langai.hufs.ac.kr/langai/index.do"
+        },
+        "career": {
+          "pages": [
+            {
+              "label": "졸업 후 진로",
+              "url": "https://langai.hufs.ac.kr/langai/10830/subview.do"
+            }
+          ],
+          "fallback_url": "https://langai.hufs.ac.kr/langai/index.do"
+        },
+        "graduation": {
+          "pages": [
+            {
+              "label": "학과 졸업 안내",
+              "url": "https://langai.hufs.ac.kr/langai/m03_s02.do"
+            },
+            {
+              "label": "학교·학과 추가 졸업 기준",
+              "url": "https://www.hufs.ac.kr/hufs/11373/subview.do"
+            }
+          ],
+          "fallback_url": "https://langai.hufs.ac.kr/langai/index.do"
+        },
+        "double": {
+          "pages": [
+            {
+              "label": "학과 전공필수 안내",
+              "url": "https://langai.hufs.ac.kr/langai/m03_s02.do"
+            },
+            {
+              "label": "학과 공식 홈페이지",
+              "url": "https://langai.hufs.ac.kr/langai/index.do"
+            }
+          ],
+          "fallback_url": "https://langai.hufs.ac.kr/langai/index.do"
+        }
       }
     },
     {
@@ -1008,12 +1615,52 @@
       "name": "Social Science & AI 융합학부",
       "college": "AI융합대학",
       "campus": "서울",
-      "home_url": "https://ssai.hufs.ac.kr/",
+      "home_url": "https://ssai.hufs.ac.kr/ssai/index.do",
       "sources": {
-        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://ssai.hufs.ac.kr/" }] },
-        "career": { "pages": [], "fallback_url": "https://ssai.hufs.ac.kr/" },
-        "graduation": { "pages": [], "fallback_url": "https://ssai.hufs.ac.kr/" },
-        "double": { "pages": [], "fallback_url": "https://ssai.hufs.ac.kr/" }
+        "intro": {
+          "pages": [
+            {
+              "label": "학과 소개",
+              "url": "https://ssai.hufs.ac.kr/ssai/10858/subview.do"
+            }
+          ],
+          "fallback_url": "https://ssai.hufs.ac.kr/ssai/index.do"
+        },
+        "career": {
+          "pages": [
+            {
+              "label": "졸업 후 진로",
+              "url": "https://ssai.hufs.ac.kr/ssai/10859/subview.do"
+            }
+          ],
+          "fallback_url": "https://ssai.hufs.ac.kr/ssai/index.do"
+        },
+        "graduation": {
+          "pages": [
+            {
+              "label": "학과 졸업 안내",
+              "url": "https://ssai.hufs.ac.kr/ssai/10868/subview.do"
+            },
+            {
+              "label": "학교·학과 추가 졸업 기준",
+              "url": "https://www.hufs.ac.kr/hufs/11373/subview.do"
+            }
+          ],
+          "fallback_url": "https://ssai.hufs.ac.kr/ssai/index.do"
+        },
+        "double": {
+          "pages": [
+            {
+              "label": "학과 전공필수 안내",
+              "url": "https://ssai.hufs.ac.kr/ssai/10867/subview.do"
+            },
+            {
+              "label": "학과 공식 홈페이지",
+              "url": "https://ssai.hufs.ac.kr/ssai/index.do"
+            }
+          ],
+          "fallback_url": "https://ssai.hufs.ac.kr/ssai/index.do"
+        }
       }
     },
     {
@@ -1074,12 +1721,52 @@
       "name": "Language & Diplomacy학부",
       "college": "서울캠퍼스",
       "campus": "서울",
-      "home_url": "https://ld.hufs.ac.kr/",
+      "home_url": "https://ld.hufs.ac.kr/ld/index.do",
       "sources": {
-        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://ld.hufs.ac.kr/" }] },
-        "career": { "pages": [], "fallback_url": "https://ld.hufs.ac.kr/" },
-        "graduation": { "pages": [], "fallback_url": "https://ld.hufs.ac.kr/" },
-        "double": { "pages": [], "fallback_url": "https://ld.hufs.ac.kr/" }
+        "intro": {
+          "pages": [
+            {
+              "label": "학과 소개",
+              "url": "https://ld.hufs.ac.kr/ld/m01_s01.do"
+            }
+          ],
+          "fallback_url": "https://ld.hufs.ac.kr/ld/index.do"
+        },
+        "career": {
+          "pages": [
+            {
+              "label": "졸업 후 진로",
+              "url": "https://ld.hufs.ac.kr/ld/m05_s03.do"
+            }
+          ],
+          "fallback_url": "https://ld.hufs.ac.kr/ld/index.do"
+        },
+        "graduation": {
+          "pages": [
+            {
+              "label": "학과 졸업 안내",
+              "url": "https://ld.hufs.ac.kr/ld/m03_s02.do"
+            }
+          ],
+          "fallback_url": "https://ld.hufs.ac.kr/ld/index.do"
+        },
+        "double": {
+          "pages": [
+            {
+              "label": "학과 이중전공 선발 안내",
+              "url": "https://ld.hufs.ac.kr/ld/m05_s03.do"
+            },
+            {
+              "label": "학과 전공필수 안내",
+              "url": "https://ld.hufs.ac.kr/ld/m03_s02.do"
+            },
+            {
+              "label": "학과 공식 홈페이지",
+              "url": "https://ld.hufs.ac.kr/ld/index.do"
+            }
+          ],
+          "fallback_url": "https://ld.hufs.ac.kr/ld/index.do"
+        }
       }
     },
     {
@@ -1087,12 +1774,39 @@
       "name": "Language & Trade학부",
       "college": "서울캠퍼스",
       "campus": "서울",
-      "home_url": "https://lt.hufs.ac.kr/",
+      "home_url": "https://lt.hufs.ac.kr/lt/index.do",
       "sources": {
-        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://lt.hufs.ac.kr/" }] },
-        "career": { "pages": [], "fallback_url": "https://lt.hufs.ac.kr/" },
-        "graduation": { "pages": [], "fallback_url": "https://lt.hufs.ac.kr/" },
-        "double": { "pages": [], "fallback_url": "https://lt.hufs.ac.kr/" }
+        "intro": {
+          "pages": [
+            {
+              "label": "학과 소개",
+              "url": "https://lt.hufs.ac.kr/lt/m01_s01.do"
+            }
+          ],
+          "fallback_url": "https://lt.hufs.ac.kr/lt/index.do"
+        },
+        "career": {
+          "pages": [
+            {
+              "label": "졸업 후 진로",
+              "url": "https://lt.hufs.ac.kr/lt/m01_s03.do"
+            }
+          ],
+          "fallback_url": "https://lt.hufs.ac.kr/lt/index.do"
+        },
+        "graduation": {
+          "pages": [],
+          "fallback_url": "https://lt.hufs.ac.kr/lt/index.do"
+        },
+        "double": {
+          "pages": [
+            {
+              "label": "학과 공식 홈페이지",
+              "url": "https://lt.hufs.ac.kr/lt/index.do"
+            }
+          ],
+          "fallback_url": "https://lt.hufs.ac.kr/lt/index.do"
+        }
       }
     },
     {
@@ -1100,12 +1814,48 @@
       "name": "KFL학부",
       "college": "서울캠퍼스",
       "campus": "서울",
-      "home_url": "https://hufskfl.hufs.ac.kr/",
+      "home_url": "https://hufskfl.hufs.ac.kr/hufskfl/index.do",
       "sources": {
-        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://hufskfl.hufs.ac.kr/" }] },
-        "career": { "pages": [], "fallback_url": "https://hufskfl.hufs.ac.kr/" },
-        "graduation": { "pages": [], "fallback_url": "https://hufskfl.hufs.ac.kr/" },
-        "double": { "pages": [], "fallback_url": "https://hufskfl.hufs.ac.kr/" }
+        "intro": {
+          "pages": [
+            {
+              "label": "학과 소개",
+              "url": "https://hufskfl.hufs.ac.kr/hufskfl/m01_s02.do"
+            }
+          ],
+          "fallback_url": "https://hufskfl.hufs.ac.kr/hufskfl/index.do"
+        },
+        "career": {
+          "pages": [
+            {
+              "label": "졸업 후 진로",
+              "url": "https://hufskfl.hufs.ac.kr/hufskfl/m01_s02.do"
+            }
+          ],
+          "fallback_url": "https://hufskfl.hufs.ac.kr/hufskfl/index.do"
+        },
+        "graduation": {
+          "pages": [
+            {
+              "label": "학과 졸업 안내",
+              "url": "https://hufskfl.hufs.ac.kr/hufskfl/m03_s02.do"
+            }
+          ],
+          "fallback_url": "https://hufskfl.hufs.ac.kr/hufskfl/index.do"
+        },
+        "double": {
+          "pages": [
+            {
+              "label": "학과 전공필수 안내",
+              "url": "https://hufskfl.hufs.ac.kr/hufskfl/m03_s02.do"
+            },
+            {
+              "label": "학과 공식 홈페이지",
+              "url": "https://hufskfl.hufs.ac.kr/hufskfl/index.do"
+            }
+          ],
+          "fallback_url": "https://hufskfl.hufs.ac.kr/hufskfl/index.do"
+        }
       }
     },
     {
@@ -1113,12 +1863,48 @@
       "name": "자유전공학부(서울)",
       "college": "미네르바대학",
       "campus": "서울",
-      "home_url": "https://somd.hufs.ac.kr/",
+      "home_url": "https://somd.hufs.ac.kr/somd/index.do",
       "sources": {
-        "intro": { "pages": [{ "label": "학과 홈페이지", "url": "https://somd.hufs.ac.kr/" }] },
-        "career": { "pages": [], "fallback_url": "https://somd.hufs.ac.kr/" },
-        "graduation": { "pages": [], "fallback_url": "https://somd.hufs.ac.kr/" },
-        "double": { "pages": [], "fallback_url": "https://somd.hufs.ac.kr/" }
+        "intro": {
+          "pages": [
+            {
+              "label": "학과 소개",
+              "url": "https://somd.hufs.ac.kr/somd/15235/subview.do"
+            }
+          ],
+          "fallback_url": "https://somd.hufs.ac.kr/somd/index.do"
+        },
+        "career": {
+          "pages": [
+            {
+              "label": "졸업 후 진로",
+              "url": "https://somd.hufs.ac.kr/somd/m03_s02.do"
+            }
+          ],
+          "fallback_url": "https://somd.hufs.ac.kr/somd/index.do"
+        },
+        "graduation": {
+          "pages": [
+            {
+              "label": "학과 졸업 안내",
+              "url": "https://somd.hufs.ac.kr/somd/m03_s02.do"
+            }
+          ],
+          "fallback_url": "https://somd.hufs.ac.kr/somd/index.do"
+        },
+        "double": {
+          "pages": [
+            {
+              "label": "학과 이중전공 선발 안내",
+              "url": "https://somd.hufs.ac.kr/somd/m03_s02.do"
+            },
+            {
+              "label": "학과 공식 홈페이지",
+              "url": "https://somd.hufs.ac.kr/somd/index.do"
+            }
+          ],
+          "fallback_url": "https://somd.hufs.ac.kr/somd/index.do"
+        }
       }
     }
   ]

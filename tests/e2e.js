@@ -212,7 +212,7 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
   record("서울캠퍼스 학과 확대", "새 학과를 비교하고, 미확인 학사정보는 공식 학과 링크로 안내",
     expandedNames.join(",") === "ELLT학과,경제학부,자유전공학부(서울)" &&
     await expanded.locator('[data-row="intro"] td .answer').count() === 3 &&
-    await expanded.locator('[data-row="graduation"] td a.btn-unknown').count() === 3);
+    await expanded.locator('[data-row="graduation"] td a.btn-unknown').count() === 1);
   await expanded.click("#add-btn");
   record("학과 목록", "서울캠퍼스 41개 학과·학부 제공",
     await expanded.locator("#picker [data-toggle]").count() === 41);
@@ -240,6 +240,25 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
       return d?.cells.intro.status === "unverified" && d.cells.graduation.summary &&
         d.cells.graduation.basis.sources.every(source => source.url.startsWith("https://"));
     }), ["hufsdis","neds","hufsrussia","deutsch","malayindo","mongolian","commu","vietnamese","scan","hufspain","arab","elc","hufsee","eicc","germanedu"]));
+  await expanded.goto(`${BASE}/index.html?d=chufs1,ssai,ellt`);
+  record("추가 22개 학과", "공식 홈페이지와 소개·진로·졸업·전공 신청 근거 연결",
+    await expanded.evaluate(expected => Object.entries(expected).every(([id, home]) => {
+      const dept = window.BASE_DATA.departments.find(value => value.id === id);
+      return dept?.home_url === home && ["intro", "career", "graduation", "double"].every(key => {
+        const cell = dept.cells[key];
+        return Boolean((cell.summary || cell.facts?.length) && cell.basis.sources.every(source => source.url.startsWith("https://")));
+      });
+    }), {"cle":"https://cle.hufs.ac.kr/cle/index.do","fe":"https://fe.hufs.ac.kr/fe/index.do","hufsjp":"https://hufsjp.hufs.ac.kr/hufsjp2/index.do","italiano":"https://italiano.hufs.ac.kr/italiano/index.do","india":"https://india.hufs.ac.kr/india/index.do","hufsjp1":"https://hufsjp1.hufs.ac.kr/hufsjp/index.do","somd":"https://somd.hufs.ac.kr/somd/index.do","hufspol":"https://hufspol.hufs.ac.kr/hufspol/index.do","chufs1":"https://chufs1.hufs.ac.kr/chufs/index.do","thai":"https://thai.hufs.ac.kr/thai/index.do","turkazeri":"https://turkazeri.hufs.ac.kr/turkazeri/index.do","iran":"https://iran.hufs.ac.kr/iran/index.do","portuguese":"https://portuguese.hufs.ac.kr/portuguese/index.do","hufsfr":"https://hufsfr.hufs.ac.kr/hufsfr/index.do","hufskle":"https://hufskle.hufs.ac.kr/hufskle/index.do","hufspa":"https://hufspa.hufs.ac.kr/hufspa/index.do","ellt":"https://ellt.hufs.ac.kr/ellt/index.do","hufskfl":"https://hufskfl.hufs.ac.kr/hufskfl/index.do","langai":"https://langai.hufs.ac.kr/langai/index.do","ld":"https://ld.hufs.ac.kr/ld/index.do","lt":"https://lt.hufs.ac.kr/lt/index.do","ssai":"https://ssai.hufs.ac.kr/ssai/index.do"}));
+  const updatedGraduation = await expanded.locator('[data-row="graduation"] td .answer').allTextContents();
+  const updatedSelection = await expanded.locator('[data-row="selection"] td .answer').allTextContents();
+  record("학과·시점별 예외", "중국언어문화학부 논문 폐지와 SSAI 2026-2 별도 선발 표시",
+    updatedGraduation[0].includes("2025년 9월 1일") && updatedGraduation[0].includes("폐지") &&
+    updatedSelection[1].includes("2026-2") && updatedSelection[1].includes("이메일"));
+  await expanded.goto(`${BASE}/index.html?d=ld,lt`);
+  await expanded.selectOption("#track","부전공");
+  record("LD·LT 부전공 제한", "학교 공통 행과 별개로 해당 학부의 부전공 제한 표시",
+    (await expanded.locator('[data-row="required"] td .answer').allTextContents())
+      .every(answer => answer === "이수 불가(부전공 미운영)"));
   await expanded.close();
   const p3 = await ctx.newPage();
   watch(p3);
