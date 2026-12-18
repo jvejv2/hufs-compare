@@ -23,6 +23,8 @@
       if (/전공\s*필수\s*과목\s*없음/.test(value(cell, track))) return "의무 없음";
       return value(cell, "부전공 필수 과목");
     }
+    const scoped = value(cell, "필수(" + year + ")");
+    if (scoped) return scoped;
     const text = value(cell, "필수");
     if (text.includes("학번") && !text.includes(year)) return "";
     return text.replace(/\s*\([^()]*학번[^()]*\)$/, "");

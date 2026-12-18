@@ -223,6 +223,23 @@ const todayDot = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, 
     (await ielText("graduation")).includes("134학점") && (await ielText("eligibility")).includes("1학년 2학기") &&
     (await ielText("selection")).includes("32학점 이상") && (await ielText("required")).includes("이중전공에 적용되는 과목과 예외는 학과 확인 필요") &&
     await expanded.locator('[data-row="required"] a[href*="H1_2026-2_manual.xls"]').count() === 1);
+  await expanded.goto(`${BASE}/index.html?d=hufsdis,hufsrussia,eicc`);
+  const firstRequired = () => expanded.locator('[data-row="required"] td .answer').allTextContents();
+  const recentRequired = await firstRequired();
+  await expanded.selectOption("#year","15~24학번");
+  const earlierRequired = await firstRequired();
+  record("학과별 전필의 학번 구분", "국제학부·노어과·EICC의 학번 및 전공 구분을 적용",
+    recentRequired.length === 3 && recentRequired[0].includes("26학번") && recentRequired[1].includes("초급러시아어") &&
+    recentRequired[2].includes("통번역기초실습") && earlierRequired[2] === "의무 없음");
+  await expanded.selectOption("#track","부전공");
+  record("부전공 전공필수 면제", "학과가 명시한 세 학과의 부전공 필수 면제 표시",
+    (await firstRequired()).join("|") === "의무 없음|의무 없음|의무 없음");
+  record("공식 홈페이지 15곳", "전달받은 학과를 유지하며 공식 출처를 연결",
+    await expanded.evaluate(ids => ids.every(id => {
+      const d = window.BASE_DATA.departments.find(value => value.id === id);
+      return d?.cells.intro.status === "unverified" && d.cells.graduation.summary &&
+        d.cells.graduation.basis.sources.every(source => source.url.startsWith("https://"));
+    }), ["hufsdis","neds","hufsrussia","deutsch","malayindo","mongolian","commu","vietnamese","scan","hufspain","arab","elc","hufsee","eicc","germanedu"]));
   await expanded.close();
   const p3 = await ctx.newPage();
   watch(p3);
