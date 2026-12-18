@@ -77,6 +77,41 @@
 
   const sharedApplicationRows = new Set(["method", "credits", "period"]);
 
+  const currentApplicationRows = new Set(["eligibility", "selection", "period", "method"]);
+
+  function applicationGuide(dept, row, year, track) {
+    const application = window.BASE_DATA.doubleApplication;
+    if (!application || dept.campus !== "서울" || track !== "이중전공" ||
+        !cohorts.includes(year) || !currentApplicationRows.has(row.id)) return;
+    const rule = application.departments[dept.id] || {};
+    const original = dept.cells.double;
+    const contact = rule.contact ? "학과 문의 · " + rule.contact : "";
+    const minimum = year === "25학번 이후" ? 32 : 34;
+    const sources = [application.notice];
+    if (row.id === "selection" || row.id === "eligibility") sources.push(application.workbook);
+    if (row.id === "selection" && rule.source) sources.push(rule.source);
+    if (row.id === "method") sources.push(...application.forms);
+    const qualification = value(original, "자격");
+    const rows = {
+      eligibility: {
+        summary: join(application.eligibility, qualification === "학교 공통 신청 자격" ? "" : qualification),
+        notes: [...(rule.eligibilityNotes || []), ...application.eligibilityNotes, contact]
+      },
+      selection: {
+        summary: value(original, "선발"),
+        notes: [...(rule.selectionNotes || []),
+          "배정 순서: 1지망 " + minimum + "학점 이상 → 1지망 미만 → 2지망 " + minimum + "학점 이상 → 2지망 미만.",
+          ...application.selectionNotes, contact]
+      },
+      period: {summary: application.period, notes: application.periodNotes},
+      method: {summary: application.method, notes: [...(rule.methodNotes || []), ...application.methodNotes]}
+    };
+    const {summary, notes} = rows[row.id];
+    return {status:"unverified", summary, applicationDetails:notes.filter(Boolean),
+      basis:{applies:application.term + " · " + year, source_label:application.notice.label,
+        sources, collected_at:application.collectedAt}};
+  }
+
   // 학교 공통 항목은 신청 자격을 충족하는 경우에 적용한다.
   function guide(dept, id, year, track) {
     if (!cohorts.includes(year) || !tracks.includes(track)) return;
@@ -125,10 +160,12 @@
       cell = {...cell, summary:lines.join("\n"), status:"unverified",
         basis:{...cell.basis, applies:applies || cell.basis.applies, sources:sources.length ? sources : cell.basis.sources}};
     }
-    let text = cell.status === "unavailable" ? "" : ((edit ? edit.summary : row.read(cell,year,track)) || "").trim();
+    const fullApplication = !edit && !cell._edited ? applicationGuide(dept, row, year, track) : null;
+    if (fullApplication) cell = fullApplication;
+    let text = cell.status === "unavailable" ? "" : ((edit || fullApplication ? cell.summary : row.read(cell,year,track)) || "").trim();
     if (/^(미확인|확인\s*불가)$/.test(text)) text = "";
     const commonRule = sharedApplicationRows.has(row.id);
-    if (!edit && !cell._edited && (commonRule || (cell.status === "unverified" && !text))) {
+    if (!edit && !fullApplication && !cell._edited && (commonRule || (cell.status === "unverified" && !text))) {
       const supplement = guide(dept, row.id, year, track);
       if (supplement) {
         if (row.id === "credits" && text && canonical(text) !== canonical(supplement.summary)) {

@@ -4658,3 +4658,294 @@ for (const [id, profile] of Object.entries({
     cell.basis.collected_at = "2026-12-18";
   }
 }
+// 서울캠퍼스 2026-2학기 최초 이중전공 공고와 첨부 배정 기준표.
+window.BASE_DATA.doubleApplication = {
+  "term": "2026-2학기 최초 이중전공 신청",
+  "collectedAt": "2026-12-18",
+  "notice": {
+    "label": "2026-2 이중전공 신청 공고(11월 26일 수정)",
+    "url": "https://www.hufs.ac.kr/hufs/11282/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGaHVmcyUyRjIxODElMkYyNzA4ODQlMkZhcnRjbFZpZXcuZG8lM0ZwYWdlJTNEMSUyNnNyY2hDb2x1bW4lM0RzaiUyNnNyY2hXcmQlM0QlRUMlOUQlQjQlRUMlQTQlOTElRUMlQTAlODQlRUElQjMlQjUrJUVDJThCJUEwJUVDJUIyJUFEJTI2YmJzQ2xTZXElM0QlMjZiYnNPcGVuV3JkU2VxJTNEJTI2cmdzQmduZGVTdHIlM0QlMjZyZ3NFbmRkZVN0ciUzRCUyNmlzVmlld01pbmUlM0RmYWxzZSUyNnBhc3N3b3JkJTNEJTI2"
+  },
+  "workbook": {
+    "label": "서울캠퍼스 학과별 배정 기준(LD 수정본)",
+    "url": "https://www.hufs.ac.kr/bbs/hufs/2181/153233/download.do"
+  },
+  "eligibility": "2학년 진급 예정 재학생(2026-2에 두 번째 학기 재학) 또는 2026학년도 후기 편입생(순수외국인전형 편입생 포함)",
+  "method": "종합정보시스템 → 전공/교직관리 → 이중전공 신청",
+  "period": "2026.11.24. 10:00 ~ 11.30. 16:00 (접수 종료)",
+  "forms": [
+    {
+      "label": "서울 이수구분 변경 신청서",
+      "url": "https://haksa.hufs.ac.kr/haksa/15914/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGaGFrc2ElMkYyODUzJTJGMjI1Mjk1JTJGYXJ0Y2xWaWV3LmRvJTNGcGFnZSUzRDElMjZzcmNoQ29sdW1uJTNEc2olMjZzcmNoV3JkJTNEJUVDJTlEJUI0JUVDJTg4JTk4JUVBJUI1JUFDJUVCJUI2JTg0JTI2YmJzQ2xTZXElM0QlMjZiYnNPcGVuV3JkU2VxJTNEJTI2cmdzQmduZGVTdHIlM0QlMjZyZ3NFbmRkZVN0ciUzRCUyNmlzVmlld01pbmUlM0RmYWxzZSUyNnBhc3N3b3JkJTNEJTI2"
+    },
+    {
+      "label": "글로벌 이수구분 변경 신청서",
+      "url": "https://haksa.hufs.ac.kr/haksa/15914/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGaGFrc2ElMkYyODUzJTJGMjI1Mjk3JTJGYXJ0Y2xWaWV3LmRvJTNGcGFnZSUzRDElMjZzcmNoQ29sdW1uJTNEc2olMjZzcmNoV3JkJTNEJUVDJTlEJUI0JUVDJTg4JTk4JUVBJUI1JUFDJUVCJUI2JTg0JTI2YmJzQ2xTZXElM0QlMjZiYnNPcGVuV3JkU2VxJTNEJTI2cmdzQmduZGVTdHIlM0QlMjZyZ3NFbmRkZVN0ciUzRCUyNmlzVmlld01pbmUlM0RmYWxzZSUyNnBhc3N3b3JkJTNEJTI2"
+    },
+    {
+      "label": "융합인재학부 세부모듈 신청서",
+      "url": "https://www.hufs.ac.kr/bbs/hufs/2181/152990/download.do"
+    }
+  ],
+  "eligibilityNotes": [
+    "폐지됐거나 본인 학번에 존재하지 않는 전공은 이수할 수 없음. 캠퍼스를 넘나들어 신청하는 경우 공지 4항의 제한표를 확인.",
+    "미신청 또는 탈락자는 다음 학기부터 별도 이중전공 변경 기간(통상 5월 초·11월 초)에 본인 학번 여석이 있을 때 신청 가능.",
+    "소속 학과·모듈별 중복 이수 제한은 공지 4항에 정리되어 있음. 융합인재학부로 지원하는 학생은 세부모듈 자격을 확인한 뒤 첨부 신청서를 제출."
+  ],
+  "methodNotes": [
+    "2지망은 선택 사항. 1지망 배정 뒤 여석이 있는 경우에 한해 배정될 수 있음. 자체 전형 학과는 2지망 지원자의 전형 응시를 제한할 수 있음.",
+    "2026-2 한국어집중과정의 순수외국인전형 2학년 진급 예정 재학생(두 번째 학기)은 기간 내 haksamajor@hufs.ac.kr로 별도 신청.",
+    "이수구분 변경 신청서는 학사종합지원센터에 상시 제출 가능. 양 캠퍼스에 개설된 동일 융합전공은 소속 캠퍼스에서 이수."
+  ],
+  "periodNotes": [
+    "기간 중 신청·수정·삭제가 가능했으며, 추가 접수 일정은 공지되지 않음.",
+    "배정 결과는 2027년 1월 중순~하순 발표 예정. 학과별 전형 일정에 따라 달라질 수 있음.",
+    "부전공·단일전공 신청 및 이중전공·부전공 취소 일정은 2027년 1월 중순 별도 공지 예정."
+  ],
+  "selectionNotes": [
+    "2026-2까지의 전체 성적 적용. 성적 산정 이후 변동 사항과 2026학년도 겨울 계절학기 성적은 제외.",
+    "후기 편입생은 전적대 인정학점에 본교 첫 학기 이수학점을 합산. 평점평균은 본교 첫 학기 성적을 사용.",
+    "평점이 같으면 이수학점이 높은 학생 우선. 이수학점까지 같으면 동점자 전원을 배정.",
+    "24학번까지의 LD·LT학부 학생이 학과별 배정 기준이 없는 전공에 지원하는 경우 우선 배정. 세부 자격은 대상 학과에 확인.",
+    "첨부표상 정원 제한이 있는 융합전공은 평점평균 100%, 정원 제한이 없는 융합전공은 희망자 전원 선발. 세부 대상은 배정표 참고."
+  ],
+  "gpaDepartments": [
+    "chufs2",
+    "ellt",
+    "elc",
+    "eicc",
+    "hufsfr",
+    "deutsch",
+    "hufspain",
+    "italiano",
+    "portuguese",
+    "neds",
+    "scan",
+    "malayindo",
+    "arab",
+    "thai",
+    "vietnamese",
+    "india",
+    "turkazeri",
+    "iran",
+    "mongolian",
+    "chufs1",
+    "hufsjp1",
+    "hufsjp",
+    "commu",
+    "iel",
+    "econ",
+    "hufsee",
+    "hufskle",
+    "fe",
+    "germanedu",
+    "cle",
+    "hufsdis"
+  ],
+  "departments": {
+    "hufsrussia": {
+      "selection": "1차 서류심사 → 2차 면접",
+      "selectionNotes": [
+        "학과 양식의 이력서·자기소개서와 성적증명서를 제출. 1차 통과자만 면접에 응시."
+      ],
+      "contact": "02-2173-2284 · hufsrussia@hufs.ac.kr"
+    },
+    "hufspol": {
+      "selection": "평점평균 60% + 교수 면접 30% + 자기소개서 10%",
+      "selectionNotes": [
+        "반영 비율은 학과가 결정."
+      ],
+      "contact": "02-2173-2312 · hufspsd@gmail.com"
+    },
+    "hufspa": {
+      "qualification": "평점평균 3.0 이상",
+      "selection": "기본 자격 충족자 중 평점평균 100%"
+    },
+    "biz": {
+      "qualification": "평점평균 3.5 이상 및 TOEIC 750·FLEX 654(iBT FLEX 포함)·TOEFL iBT 87 중 하나 이상",
+      "selection": "경영학 기초 필기고사 통과자 중 평점평균 순으로 배정",
+      "selectionNotes": [
+        "필기고사는 PASS/FAIL. 미응시 또는 불합격자는 미배정되며 통과 기준은 경영학부가 정함."
+      ],
+      "limitations": [
+        "글로벌캠퍼스 경상대학 및 융합인재학부 비즈니스 계열 모듈 학생은 신청 제한."
+      ],
+      "contact": "02-2173-2334 · cob@hufs.ac.kr"
+    },
+    "econ": {
+      "limitations": [
+        "글로벌캠퍼스 경제학과 및 융합인재학부 비즈니스 계열 모듈 학생은 신청 제한."
+      ]
+    },
+    "ld": {
+      "qualification": "17학번부터. 평점평균 3.8 이상 및 영어 기준 충족",
+      "selection": "지원 자격·자기소개서 심사 → 1차 합격자 면접",
+      "eligibilityNotes": [
+        "영어는 TOEIC 885·TOEFL 103·FLEX 870·TEPS 750 중 하나 이상."
+      ],
+      "contact": "02-2173-2478 · langdiplo@hufs.ac.kr"
+    },
+    "lt": {
+      "qualification": "17학번부터. 평점평균 4.0 이상 및 영어 기준 충족(어학 우수자 3.8 이상 예외)",
+      "selection": "지원 자격·자기소개서 심사 → 1차 합격자 면접",
+      "eligibilityNotes": [
+        "기본 영어 기준은 TOEIC 885·TOEFL 103·FLEX 870·TEPS 750 중 하나 이상.",
+        "우수 어학능력을 입증하면 평점평균 3.8 이상 지원 가능. 첨부 예시는 TOEIC 920·TOEFL 108·FLEX 900·TEPS 800 중 하나 이상."
+      ],
+      "limitations": [
+        "융합인재학부 비즈니스 계열 모듈 학생은 신청 제한."
+      ],
+      "contact": "02-2173-3350 · hufsdltta@hufs.ac.kr"
+    },
+    "hufskfl": {
+      "qualification": "두 세부전공 공통: 평점평균 3.5 이상 및 TOPIK 5급 이상",
+      "selection": "평점평균 3.5 이상 및 TOPIK 5급 이상",
+      "eligibilityNotes": [
+        "공고 본문은 순수외국인전형 입학생만 신청할 수 있다고 명시. 첨부표에는 ‘순수외국인 및 외국인전형 입학생’으로 기재되어 있어, 다른 외국인전형 학생은 학부에 확인해야 함.",
+        "외국어로서의 한국어통번역전공은 18학번부터 신청 가능."
+      ],
+      "contact": "02-2173-2477 · hufs_kfl@naver.com"
+    },
+    "langai": {
+      "qualification": "24학번부터. 컴퓨팅사고·컴퓨터프로그래밍 중 한 과목 이상 수강",
+      "selection": "평점과 프로그래밍 교과목 성적을 합산해 학부 내부 기준으로 선발",
+      "limitations": [
+        "Social Science & AI 융합학부, 컴퓨터공학부, AI데이터융합학부, Finance & AI 융합학부 및 융합인재학부 ICT·AI 계열 모듈 학생은 신청 제한."
+      ],
+      "contact": "02-2173-2278 · hufs_langai@hufs.ac.kr"
+    },
+    "ssai": {
+      "qualification": "24학번부터. 평점평균 3.5 이상 및 TOEIC 750·FLEX 654(iBT FLEX 포함)·TOEFL iBT 87 중 하나 이상",
+      "selection": "지원서·자기소개서·영어 점수 서류심사 → 1차 합격자 면접",
+      "eligibilityNotes": [
+        "영어성적은 접수 마감일 기준 유효해야 하며 입학 전 모의 FLEX는 불인정."
+      ],
+      "selectionNotes": [
+        "2026-2 학부 공지에 따라 종합정보시스템 신청 외에 지원서·자기소개서·영어성적 증빙을 학부 이메일로 제출."
+      ],
+      "limitations": [
+        "Language & AI 융합학부와 융합인재학부 ICT·AI 계열 모듈 학생은 신청 제한."
+      ],
+      "contact": "02-2173-2769 · ssai@hufs.ac.kr",
+      "source": {
+        "label": "SSAI 2026-2 이중전공 서류 제출",
+        "url": "https://ssai.hufs.ac.kr/ssai/10871/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGc3NhaSUyRjIxMDQlMkYyNzExODElMkZhcnRjbFZpZXcuZG8lM0Y%3D"
+      }
+    },
+    "vietnamese": {
+      "selectionNotes": [
+        "첨부 배정표는 단과대학 공통 평점평균 100%를 안내. 본문에는 베트남어과 전형 일정·자격 확인 연락처가 별도로 적혀 있음."
+      ],
+      "contact": "02-2173-2300 · vietnam.hufs@gmail.com"
+    },
+    "hufsfr": {
+      "methodNotes": [
+        "프랑스어학부 이중전공생은 3학년 진급 때 세부전공·트랙을 신청해 배정받음."
+      ],
+      "limitations": [
+        "프랑스어학부 소속 학생은 같은 학부의 세부전공을 이중전공으로 신청할 수 없음."
+      ]
+    },
+    "hufsjp1": {
+      "limitations": [
+        "융합일본지역학부 학생은 신청 제한."
+      ]
+    },
+    "hufsjp": {
+      "limitations": [
+        "일본언어문화학부 학생은 신청 제한."
+      ]
+    },
+    "eicc": {
+      "limitations": [
+        "융합인재학부 영어통번역·Global English Communication & Strategy 계열 모듈 학생은 신청 제한."
+      ]
+    },
+    "chufs1": {
+      "limitations": [
+        "융합인재학부 중국어통번역·중화권전략·중국아시아전략 계열 모듈 학생은 신청 제한."
+      ]
+    },
+    "chufs2": {
+      "limitations": [
+        "융합인재학부 중국어 관련 계열 모듈 및 비즈니스 계열 모듈 학생은 신청 제한."
+      ]
+    },
+    "arab": {
+      "limitations": [
+        "융합인재학부 아랍어통번역·중동이슬람전략 계열 모듈 학생은 신청 제한."
+      ]
+    },
+    "italiano": {
+      "limitations": [
+        "융합인재학부 이탈리아·EU전략 계열 모듈 학생은 신청 제한."
+      ]
+    },
+    "iel": {
+      "limitations": [
+        "융합인재학부 비즈니스 계열 모듈 학생은 신청 제한."
+      ],
+      "contact": "02-2173-2332"
+    },
+    "commu": {
+      "limitations": [
+        "융합인재학부 패션관광문화산업·Creative Industry 계열 모듈 학생은 방송·영상·뉴미디어 및 광고·PR·브랜딩전공 신청 제한."
+      ]
+    },
+    "somd": {
+      "qualification": "15~24학번 이수 불가. 25학번 이후 타 학과 학생의 신청 가능 여부는 학사종합지원센터 확인 필요.",
+      "selection": "첨부표에 서울 자유전공학부 배정 기준 없음",
+      "eligibilityNotes": [
+        "서울 자유전공학부는 2025학년도에 신설. 학부 공개 안내는 주로 소속 학생의 전공 선택 절차를 다룸."
+      ]
+    }
+  },
+  "crossCampusYears": {
+    "ellt": 2023,
+    "elc": 2023,
+    "eicc": 2023,
+    "hufsfr": 2023,
+    "deutsch": 2024,
+    "hufsrussia": 2023,
+    "hufspain": 2024,
+    "italiano": 2024,
+    "portuguese": 2023,
+    "malayindo": 2024,
+    "arab": 2021,
+    "thai": 2023,
+    "india": 2023,
+    "chufs1": 2023,
+    "chufs2": 2023,
+    "hufsjp1": 2023,
+    "hufsjp": 2023
+  },
+  "educationDepartments": [
+    "hufsee",
+    "hufskle",
+    "fe",
+    "germanedu",
+    "cle"
+  ]
+};
+{
+  const application = window.BASE_DATA.doubleApplication;
+  const currentFacts = new Set(["대상", "자격", "선발", "이중전공 시기", "방법"]);
+  for (const dept of window.BASE_DATA.departments) {
+    if (dept.campus !== "서울") continue;
+    const rule = application.departments[dept.id] || {};
+    const cell = dept.cells.double;
+    const minimum = application.crossCampusYears[dept.id];
+    const restrictions = [...(rule.limitations || [])];
+    if (application.educationDepartments.includes(dept.id)) restrictions.push("사범대학 소속 학생만 신청 가능");
+    if (minimum) restrictions.push("글로벌캠퍼스 학생은 " + String(minimum).slice(2) + "학번부터 신청 가능");
+    cell.facts = (cell.facts || []).filter(fact => !currentFacts.has(fact.label));
+    cell.facts.push(
+      {label:"대상", value:application.eligibility},
+      {label:"자격", value:[rule.qualification, ...restrictions].filter(Boolean).join(" · ") || "학교 공통 신청 자격"},
+      {label:"선발", value:rule.selection || (application.gpaDepartments.includes(dept.id) ? "평점평균 100%" : "학교 배정기준표에 별도 기준 없음")},
+      {label:"이중전공 시기", value:application.period, url:application.notice.url},
+      {label:"방법", value:application.method}
+    );
+    cell.basis.sources.push(application.notice, application.workbook);
+  }
+}
